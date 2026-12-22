@@ -1,8 +1,12 @@
 import { useEffect, useReducer, useState } from 'react'
 import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog'
 import { CourseList } from './components/CourseList'
+import { GoalPanel } from './components/GoalPanel'
+import { NineGradePanel } from './components/NineGradePanel'
+import { ScenarioPanel } from './components/ScenarioPanel'
 import { Summary } from './components/Summary'
 import { ThemeToggle } from './components/ThemeToggle'
+import { TrendChart } from './components/TrendChart'
 import { createAutosave } from './lib/autosave'
 import { createDefaultData } from './lib/defaults'
 import { DATA_KEY, loadData } from './lib/storage'
@@ -13,6 +17,9 @@ import { useTheme } from './theme'
 const SECTIONS = [
   ['summary', '요약'],
   ['input', '입력'],
+  ['trend', '추이'],
+  ['plan', '예측·목표'],
+  ['nine', '환산'],
 ] as const
 
 interface Boot {
@@ -96,6 +103,13 @@ export function App() {
         )}
         <Summary courses={data.courses} />
         <CourseList courses={data.courses} dispatch={dispatch} confirm={setConfirmation} />
+        <TrendChart courses={data.courses} />
+        <section id="plan" aria-labelledby="plan-title">
+          <h2 id="plan-title">예측·목표</h2>
+          <ScenarioPanel data={data} dispatch={dispatch} />
+          <GoalPanel data={data} dispatch={dispatch} />
+        </section>
+        <NineGradePanel courses={data.courses} />
       </main>
       <ConfirmDialog
         open={confirmation !== null}

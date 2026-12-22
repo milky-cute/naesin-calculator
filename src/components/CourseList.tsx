@@ -5,6 +5,7 @@ import { SEMESTERS, type Course } from '../lib/types'
 import type { Action } from '../state'
 import type { Confirmation } from './ConfirmDialog'
 import { CourseRow } from './CourseRow'
+import { SemesterTabs } from './SemesterTabs'
 
 interface Props {
   courses: Course[]
@@ -28,13 +29,7 @@ export function CourseList({ courses, dispatch, confirm }: Props) {
   return (
     <section id="input" aria-labelledby="input-title">
       <h2 id="input-title">성적 입력</h2>
-      <div className="semesters" role="group" aria-label="학기">
-        {SEMESTERS.map(s => (
-          <button key={s} type="button" aria-pressed={s === semester} onClick={() => setSemester(s)}>
-            {s}
-          </button>
-        ))}
-      </div>
+      <SemesterTabs label="입력할 학기" value={semester} onChange={setSemester} />
       <p className="semester-average">
         <span>
           {semester} 평균 <strong>{formatAverage(average(listed))}</strong>
