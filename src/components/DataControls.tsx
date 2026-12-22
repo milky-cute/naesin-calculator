@@ -82,7 +82,7 @@ export function DataControls({ data, confirm, onImport, onReset }: Props) {
       download(url, 'naesin-summary.png')
       say('요약을 이미지로 저장했어요.')
     } catch {
-      say('이미지를 만들지 못했어요. 다시 시도하거나 화면을 캡처해 주세요.', true)
+      say('이미지를 만들지 못했어요. 새로고침한 뒤 다시 시도하거나 화면을 캡처해 주세요.', true)
     } finally {
       setDrawing(false)
     }

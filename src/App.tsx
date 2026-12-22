@@ -57,14 +57,15 @@ export function App() {
   const [{ data: initial, autosave, corrupt }] = useState(boot)
   const [data, dispatch] = useReducer(reducer, initial)
   const [corruptReason, setCorruptReason] = useState(corrupt)
-  const [saveFailed, setSaveFailed] = useState(autosave === null)
+  /** lost는 저장하지 못한 입력이 다른 탭에서 받은 값으로 바뀐 상태 */
+  const [saveState, setSaveState] = useState<'ok' | 'failed' | 'lost'>(autosave === null ? 'failed' : 'ok')
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [theme, setTheme] = useTheme()
 
   useEffect(() => {
     if (!autosave || corruptReason !== null) return
     const result = autosave.save(data)
-    if (result !== 'skipped') setSaveFailed(result === 'failed')
+    if (result !== 'skipped') setSaveState(result === 'failed' ? 'failed' : 'ok')
   }, [autosave, corruptReason, data])
 
   useEffect(() => {
@@ -74,6 +75,7 @@ export function App() {
       if (!received) return
       dispatch({ type: 'replace', data: received })
       setCorruptReason(null)
+      setSaveState(state => (state === 'failed' ? 'lost' : state))
     }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
@@ -115,7 +117,12 @@ export function App() {
             <a href="#data">저장과 백업</a>에서 초기화하거나 백업 파일을 불러오면 다시 저장해요.
           </p>
         )}
-        {saveFailed && (
+        {saveState === 'lost' && (
+          <p className="notice" role="alert">
+            다른 탭에서 저장한 성적을 받았어요. 이 탭에서 저장하지 못했던 입력은 사라졌어요. 빠진 성적이 없는지 확인해 주세요.
+          </p>
+        )}
+        {saveState === 'failed' && (
           <p className="notice" role="alert">
             저장되지 않습니다. 브라우저의 저장 공간이 막혔거나 가득 찼어요. 창을 닫으면 입력한 성적이 사라져요.
           </p>

@@ -26,8 +26,38 @@ function tip(branch) {
   }
 }
 
+/** origin에 올라간 gh-pages 커밋을 받아 온다. origin이나 브랜치가 아직 없으면 null */
+function remoteTip() {
+  if (!git(['remote']).split(/\r?\n/).includes('origin')) return null
+  if (git(['ls-remote', 'origin', `refs/heads/${TARGET}`]) === '') return null
+  git(['fetch', '--quiet', 'origin', `refs/heads/${TARGET}`])
+  return git(['rev-parse', 'FETCH_HEAD'])
+}
+
+function isAncestor(older, newer) {
+  try {
+    git(['merge-base', '--is-ancestor', older, newer])
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** 이어서 커밋할 자리. 새로 받은 폴더나 다른 PC에서 배포한 뒤처럼 로컬이 뒤처졌으면 origin을 따른다 */
+function parentCommit(local) {
+  const remote = remoteTip()
+  return remote && (!local || isAncestor(local, remote)) ? remote : local
+}
+
+/** gh-pages를 옮긴다. commit이 null이면 브랜치를 지운다 */
+function moveTarget(commit) {
+  const ref = `refs/heads/${TARGET}`
+  if (commit) git(['update-ref', ref, commit])
+  else git(['update-ref', '-d', ref])
+}
+
 /** 작업 폴더와 현재 브랜치를 건드리지 않고 dist를 gh-pages에 커밋한다 */
-function commitDist() {
+function commitDist(parent) {
   const temp = mkdtempSync(join(tmpdir(), 'naesin-deploy-'))
   try {
     const gitDir = resolve(root, git(['rev-parse', '--git-dir']))
@@ -35,18 +65,20 @@ function commitDist() {
     const at = [`--git-dir=${gitDir}`, `--work-tree=${dist}`, '-c', 'core.autocrlf=false']
     git([...at, 'add', '-A', '-f', '.'], options)
     const tree = git([...at, 'write-tree'], options)
-    const parent = tip(TARGET)
     if (parent && git(['rev-parse', `${parent}^{tree}`]) === tree) {
       console.log('  빌드 결과가 지난 배포와 같아 새 커밋을 만들지 않았어요.')
+      moveTarget(parent)
       return
     }
     const message = `deploy: ${git(['rev-parse', '--short', SOURCE])}`
-    const commit = git(['commit-tree', tree, ...(parent ? ['-p', parent] : []), '-m', message])
-    git(['update-ref', `refs/heads/${TARGET}`, commit, parent ?? ''])
+    moveTarget(git(['commit-tree', tree, ...(parent ? ['-p', parent] : []), '-m', message]))
   } finally {
     rmSync(temp, { recursive: true, force: true })
   }
 }
+
+/** 이메일 검사에 걸리면 되돌아갈 자리 */
+let previous = null
 
 const steps = [
   [
@@ -66,7 +98,8 @@ const steps = [
       for (const file of ['index.html', '.nojekyll']) {
         if (!existsSync(join(dist, file))) throw new Stop(`dist/${file}이 없어요.`)
       }
-      commitDist()
+      previous = parentCommit(tip(TARGET))
+      commitDist(previous)
     },
   ],
   [
@@ -74,7 +107,11 @@ const steps = [
     () => {
       const log = git(['log', '--format=%h %ae %ce', SOURCE, TARGET])
       const bad = findBadEmails(log)
-      if (bad.length > 0) throw new Stop(`noreply가 아닌 이메일이 있어요.\n${bad.join('\n')}`)
+      if (bad.length > 0) {
+        // 잘못된 커밋을 남겨 두면 이메일을 고친 뒤의 배포도 계속 걸린다
+        moveTarget(previous)
+        throw new Stop(`noreply가 아닌 이메일이 있어요.\n${bad.join('\n')}`)
+      }
       console.log(log.replace(/^/gm, '  '))
     },
   ],
