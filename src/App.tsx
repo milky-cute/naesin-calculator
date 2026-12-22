@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useState } from 'react'
 import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog'
 import { CourseList } from './components/CourseList'
+import { DataControls } from './components/DataControls'
 import { GoalPanel } from './components/GoalPanel'
 import { NineGradePanel } from './components/NineGradePanel'
 import { ScenarioPanel } from './components/ScenarioPanel'
@@ -9,7 +10,7 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { TrendChart } from './components/TrendChart'
 import { createAutosave } from './lib/autosave'
 import { createDefaultData } from './lib/defaults'
-import { DATA_KEY, loadData } from './lib/storage'
+import { clearOwnKeys, DATA_KEY, loadData } from './lib/storage'
 import type { AppData } from './lib/types'
 import { reducer } from './state'
 import { useTheme } from './theme'
@@ -76,6 +77,22 @@ export function App() {
     return () => window.removeEventListener('storage', onStorage)
   }, [autosave])
 
+  /** 바꾼 데이터는 위의 자동 저장이 바로 저장하고, 다른 탭도 그 값을 받는다 */
+  const replaceAll = (next: AppData) => {
+    dispatch({ type: 'replace', data: next })
+    setCorruptReason(null)
+  }
+
+  const reset = () => {
+    try {
+      clearOwnKeys(window.localStorage)
+    } catch {
+      // 저장소가 막혀 있으면 지울 것도 없다. 화면만 처음으로 돌린다.
+    }
+    setTheme('system')
+    replaceAll(createDefaultData())
+  }
+
   return (
     <>
       <header className="top">
@@ -92,8 +109,8 @@ export function App() {
       <main>
         {corruptReason !== null && (
           <p className="notice" role="alert">
-            저장된 성적을 읽을 수 없어요. {corruptReason} 원래 값을 지우지 않으려고 자동 저장을 멈췄어요. 초기화하거나 백업 파일을
-            불러오면 다시 저장해요.
+            저장된 성적을 읽을 수 없어요. {corruptReason} 원래 값을 지우지 않으려고 자동 저장을 멈췄어요. {' '}
+            <a href="#data">저장과 백업</a>에서 초기화하거나 백업 파일을 불러오면 다시 저장해요.
           </p>
         )}
         {saveFailed && (
@@ -110,6 +127,7 @@ export function App() {
           <GoalPanel data={data} dispatch={dispatch} />
         </section>
         <NineGradePanel courses={data.courses} />
+        <DataControls data={data} confirm={setConfirmation} onImport={replaceAll} onReset={reset} />
       </main>
       <ConfirmDialog
         open={confirmation !== null}

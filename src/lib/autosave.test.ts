@@ -93,3 +93,13 @@ test('저장에 실패하면 failed이고, 다음에 다시 시도한다', () =>
   full = false
   expect(autosave.save(initial)).toBe('saved')
 })
+
+test('화면에 반영하기 전에 변경이 잇달아 와도 먼저 받은 값을 되저장하지 않는다', () => {
+  const s = makeStorage()
+  const autosave = createAutosave(s, initial)
+  const first = autosave.receive(JSON.stringify(reducer(initial, { type: 'setGoal', patch: { target: 2 } })))!
+  const second = autosave.receive(JSON.stringify(reducer(initial, { type: 'setGoal', patch: { target: 3 } })))!
+  expect(autosave.save(first)).toBe('skipped')
+  expect(autosave.save(second)).toBe('skipped')
+  expect(s.length).toBe(0)
+})
