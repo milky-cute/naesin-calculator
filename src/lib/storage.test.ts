@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { createDefaultData } from './defaults'
-import { clearOwnKeys, DATA_KEY, loadData, parseData, parseInteger, saveData } from './storage'
+import { clearOwnKeys, DATA_KEY, loadData, parseData, parseInteger, parseTarget, saveData } from './storage'
 import { makeCourse } from './testCourse'
 import { makeStorage } from './testStorage'
 import type { AppData } from './types'
@@ -86,4 +86,9 @@ test('정수 입력 해석', () => {
   expect(parseInteger(' 12 ', 1)).toBe(12)
   expect(['', '0', '1.5', '-1', 'abc', '1e3'].map(t => parseInteger(t, 1))).toEqual([null, null, null, null, null, null])
   expect(parseInteger('0', 0)).toBe(0)
+})
+
+test('목표 평균 입력 해석', () => {
+  expect(['1', '1.', '1.5', ' 5 ', '2.75'].map(parseTarget)).toEqual([1, 1, 1.5, 5, 2.75])
+  expect(['', '0.9', '5.1', '-1', 'abc', '1,5', '1.5.2'].map(parseTarget)).toEqual([null, null, null, null, null, null, null])
 })

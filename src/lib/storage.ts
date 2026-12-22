@@ -119,3 +119,11 @@ export function parseInteger(text: string, min: number): number | null {
   const n = Number(trimmed)
   return isInteger(n, min) ? n : null
 }
+
+/** 1부터 5까지의 목표 평균. 아니면 null */
+export function parseTarget(text: string): number | null {
+  const trimmed = text.trim()
+  if (!/^\d+(\.\d*)?$/.test(trimmed)) return null
+  const n = Number(trimmed)
+  return n >= 1 && n <= 5 ? n : null
+}
