@@ -44,4 +44,4 @@ npm run deploy
 
 ## 라이선스
 
-글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)이며 [SIL Open Font License 1.1](https://github.com/orioncactus/pretendard/blob/main/LICENSE)을 따릅니다.
+글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)이며 SIL Open Font License 1.1을 따릅니다. [라이선스 전문](public/pretendard-LICENSE.txt)을 사이트와 함께 배포합니다.

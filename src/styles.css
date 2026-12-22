@@ -197,7 +197,9 @@ input[aria-invalid='true'] {
   z-index: 1;
   display: flex;
   margin: 0 -1rem;
-  padding: 0 1rem;
+  /* 360px 화면에서도 메뉴 일곱 개가 한 줄에 들어간다. 더 좁으면 메뉴만 옆으로 밀린다 */
+  padding: 0 0.25rem;
+  overflow-x: auto;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
@@ -205,7 +207,7 @@ input[aria-invalid='true'] {
 .sections a {
   display: grid;
   place-items: center;
-  flex: 1;
+  flex: 1 0 auto;
   min-width: 2.75rem;
   min-height: 2.75rem;
   color: var(--ink);
@@ -257,6 +259,17 @@ main > section {
   font-weight: 750;
   line-height: 1;
   letter-spacing: -0.05em;
+}
+
+.no-average {
+  margin: 0.5rem 0 1.5rem;
+}
+
+.no-average a {
+  display: inline-block;
+  padding: 0.625rem 0;
+  font-weight: 650;
+  color: var(--accent);
 }
 
 .ruler {
@@ -848,6 +861,20 @@ th {
 
 .message.error {
   color: var(--error);
+}
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+footer a {
+  display: inline-block;
+  padding: 0.75rem 0;
+  color: var(--accent);
 }
 
 /* 확인창 */

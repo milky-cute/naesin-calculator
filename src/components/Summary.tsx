@@ -26,7 +26,13 @@ export function Summary({ courses }: { courses: Course[] }) {
     <section id="summary" aria-labelledby="summary-title">
       <div className="headline">
         <h2 id="summary-title">전 과목 평균</h2>
-        <p className="big">{formatAverage(all)}</p>
+        {all === null ? (
+          <p className="no-average">
+            <a href="#input">성적을 입력</a>하면 평균이 나와요
+          </p>
+        ) : (
+          <p className="big">{formatAverage(all)}</p>
+        )}
         <Ruler value={all} numbered />
       </div>
       <dl>

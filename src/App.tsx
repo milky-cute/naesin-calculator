@@ -23,6 +23,7 @@ const SECTIONS = [
   ['trend', '추이'],
   ['plan', '예측·목표'],
   ['nine', '환산'],
+  ['data', '백업'],
 ] as const
 
 interface Boot {
@@ -139,6 +140,10 @@ export function App() {
         <NineGradePanel courses={data.courses} />
         <DataControls data={data} confirm={setConfirmation} onImport={replaceAll} onReset={reset} />
       </main>
+      <footer>
+        글꼴 Pretendard는 SIL Open Font License 1.1을 따라요.{' '}
+        <a href={`${import.meta.env.BASE_URL}pretendard-LICENSE.txt`}>라이선스 전문</a>
+      </footer>
       <ConfirmDialog
         open={confirmation !== null}
         title={confirmation?.title ?? ''}
