@@ -41,3 +41,21 @@ test('차이는 부호와 함께 표시한다', () => {
   expect(formatDiff(-0.001)).toBe('0.00')
   expect(formatDiff(null)).toBe('–')
 })
+
+test('셋째 자리가 정확히 5면 올린다', () => {
+  // 1.075와 1.025는 이진수로 조금 작게 저장돼 toFixed만 쓰면 내려간다
+  expect(formatAverage(86 / 80)).toBe('1.08')
+  expect(formatAverage(82 / 80)).toBe('1.03')
+  expect(formatDiff(86 / 80 - 1)).toBe('+0.08')
+  expect(formatDiff(1 - 86 / 80)).toBe('−0.08')
+})
+
+test('가능한 모든 평균이 정수 계산으로 반올림한 값과 같다', () => {
+  for (let credits = 1; credits <= 200; credits++) {
+    for (let points = credits; points <= credits * 5; points++) {
+      const hundredths = Math.floor((points * 200 + credits) / (credits * 2))
+      const expected = `${Math.floor(hundredths / 100)}.${String(hundredths % 100).padStart(2, '0')}`
+      if (formatAverage(points / credits) !== expected) throw new Error(`${points}/${credits}: ${formatAverage(points / credits)} ≠ ${expected}`)
+    }
+  }
+})
