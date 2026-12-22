@@ -61,6 +61,8 @@ figure {
 
 body {
   background: var(--bg);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 #root {
@@ -229,6 +231,12 @@ main > section {
   border-radius: 0.375rem;
 }
 
+.notice a {
+  display: inline-block;
+  padding: 0.625rem 0;
+  color: inherit;
+}
+
 /* 요약 */
 #summary {
   display: grid;
@@ -340,6 +348,7 @@ main > section {
 
 .semester-average {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 1rem;
@@ -460,6 +469,7 @@ main > section {
 
 .add {
   width: 100%;
+  margin-top: 0.75rem;
   border-style: dashed;
 }
 
@@ -584,9 +594,12 @@ main > section {
 }
 
 /* 예측·목표 */
-.scenario,
-.goal {
+.scenario {
   margin-top: 1.5rem;
+}
+
+.scenario h3 {
+  margin-bottom: 0.25rem;
 }
 
 .goal {
@@ -633,13 +646,30 @@ th {
   font-weight: 400;
 }
 
-.choices th:not(:first-child),
-.choices td:not(:first-child) {
+.choices {
+  table-layout: fixed;
+}
+
+.choices th:nth-child(2) {
+  width: 3.5rem;
+}
+
+.choices th:nth-child(n + 3) {
   width: 5.75rem;
 }
 
-.choices td:nth-child(2) {
-  width: 4rem;
+.choices td:last-child,
+.choices th:last-child {
+  padding-right: 0;
+}
+
+.choices select {
+  padding: 0 0.25rem;
+}
+
+.choices tbody th {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .goal-inputs {
