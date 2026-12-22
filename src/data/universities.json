@@ -1,0 +1,3657 @@
+{
+ "version": 1,
+ "checkedAt": "2026-12-23",
+ "source": {
+  "publisher": "한국대학교육협의회(공공데이터포털)",
+  "title": "전국대학및전문대학정보표준데이터",
+  "url": "https://www.data.go.kr/data/15107736/standard.do",
+  "academicYear": 2025,
+  "dataDate": "2026-03-18",
+  "checkedAt": "2026-12-23"
+ },
+ "notes": [
+  "대학원, 전문대학, 사이버대학, 방송통신대학, 기술대학은 뺌",
+  "표준데이터에 남아 있지만 대교협 2028학년도 시행계획 명단에 없는 폐교·통합·이름 변경 학교와 옛 산업대 중복 행을 뺌",
+  "입학처 주소는 각 대학 공식 홈페이지의 입학 링크에서 찾고 접속을 확인함. 찾지 못하면 null",
+  "줄임말은 검색을 위한 통용 표현이며 공식 이름이 아님"
+ ],
+ "universities": [
+  {
+   "id": "kaya",
+   "name": "가야대학교",
+   "aliases": [
+    "가야대"
+   ],
+   "kind": "대학교",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "김해",
+     "region": "경남"
+    },
+    {
+     "name": "고령",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.kaya.ac.kr",
+   "admissionUrl": "https://ipsi.kaya.ac.kr/Home/Main.mbz"
+  },
+  {
+   "id": "gachon",
+   "name": "가천대학교",
+   "aliases": [
+    "가천대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.gachon.ac.kr",
+   "admissionUrl": "https://www.gachon.ac.kr/kor/909/subview.do"
+  },
+  {
+   "id": "cku",
+   "name": "가톨릭관동대학교",
+   "aliases": [
+    "가톨릭관동대"
+   ],
+   "kind": "대학교",
+   "region": "강원",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "강원"
+    }
+   ],
+   "homepageUrl": "http://www.cku.ac.kr",
+   "admissionUrl": "https://ipsi.cku.ac.kr/"
+  },
+  {
+   "id": "kkot",
+   "name": "가톨릭꽃동네대학교",
+   "aliases": [
+    "가톨릭꽃동네대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.kkot.ac.kr",
+   "admissionUrl": "http://www.kkot.ac.kr/ipsi/main/view/"
+  },
+  {
+   "id": "catholic",
+   "name": "가톨릭대학교",
+   "aliases": [
+    "가톨릭대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "서울"
+    },
+    {
+     "name": "제3캠퍼스",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.catholic.ac.kr",
+   "admissionUrl": "http://ipsi.catholic.ac.kr/"
+  },
+  {
+   "id": "mtu",
+   "name": "감리교신학대학교",
+   "aliases": [
+    "감리교신대",
+    "감리교신학대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.mtu.ac.kr",
+   "admissionUrl": "https://www.mtu.ac.kr/mtu/contents/view.do?mId=175"
+  },
+  {
+   "id": "kangnam",
+   "name": "강남대학교",
+   "aliases": [
+    "강남대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.kangnam.ac.kr",
+   "admissionUrl": "https://admission.kangnam.ac.kr/main.htm"
+  },
+  {
+   "id": "gangseo",
+   "name": "강서대학교",
+   "aliases": [
+    "강서대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://gangseo.ac.kr",
+   "admissionUrl": "http://entrance.gangseo.ac.kr/"
+  },
+  {
+   "id": "kangwon",
+   "name": "강원대학교",
+   "aliases": [
+    "강원대"
+   ],
+   "kind": "대학교",
+   "region": "강원",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "강원"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "강원"
+    }
+   ],
+   "homepageUrl": "http://www.kangwon.ac.kr",
+   "admissionUrl": "https://admission.kangwon.ac.kr/"
+  },
+  {
+   "id": "konkuk",
+   "name": "건국대학교",
+   "aliases": [
+    "건국대",
+    "건대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.konkuk.ac.kr",
+   "admissionUrl": "https://admission.konkuk.ac.kr/admission/index.do"
+  },
+  {
+   "id": "kku",
+   "name": "건국대학교(글로컬)",
+   "aliases": [
+    "건국대",
+    "건국대 글로컬"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "분교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.kku.ac.kr",
+   "admissionUrl": "https://enter.kku.ac.kr/"
+  },
+  {
+   "id": "konyang",
+   "name": "건양대학교",
+   "aliases": [
+    "건양대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.konyang.ac.kr",
+   "admissionUrl": "https://www.konyang.ac.kr/ipsi.do"
+  },
+  {
+   "id": "kyonggi",
+   "name": "경기대학교",
+   "aliases": [
+    "경기대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.kyonggi.ac.kr",
+   "admissionUrl": "https://enter.kyonggi.ac.kr/index.do"
+  },
+  {
+   "id": "kyungnam",
+   "name": "경남대학교",
+   "aliases": [
+    "경남대"
+   ],
+   "kind": "대학교",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경남"
+    }
+   ],
+   "homepageUrl": "http://www.kyungnam.ac.kr",
+   "admissionUrl": "https://ipsi.kyungnam.ac.kr/sites/ipsi/index..do"
+  },
+  {
+   "id": "kduniv",
+   "name": "경동대학교",
+   "aliases": [
+    "경동대"
+   ],
+   "kind": "대학교",
+   "region": "강원",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "강원"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "강원"
+    },
+    {
+     "name": "제3캠퍼스",
+     "region": "강원"
+    },
+    {
+     "name": "제4캠퍼스",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.kduniv.ac.kr",
+   "admissionUrl": "https://www.kduniv.ac.kr/iphak"
+  },
+  {
+   "id": "knu",
+   "name": "경북대학교",
+   "aliases": [
+    "경북대"
+   ],
+   "kind": "대학교",
+   "region": "대구",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대구"
+    }
+   ],
+   "homepageUrl": "http://www.knu.ac.kr",
+   "admissionUrl": "https://ipsi1.knu.ac.kr/"
+  },
+  {
+   "id": "gnu",
+   "name": "경상국립대학교",
+   "aliases": [
+    "경상국립대"
+   ],
+   "kind": "대학교",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경남"
+    }
+   ],
+   "homepageUrl": "http://www.gnu.ac.kr",
+   "admissionUrl": "https://new.gnu.ac.kr/"
+  },
+  {
+   "id": "ks",
+   "name": "경성대학교",
+   "aliases": [
+    "경성대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.ks.ac.kr",
+   "admissionUrl": "https://kscms.ks.ac.kr/ipsi"
+  },
+  {
+   "id": "ikw",
+   "name": "경운대학교",
+   "aliases": [
+    "경운대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.ikw.ac.kr",
+   "admissionUrl": "https://www.ikw.ac.kr/ipsi/main.tc"
+  },
+  {
+   "id": "ginue",
+   "name": "경인교육대학교",
+   "aliases": [
+    "경인교대",
+    "경인교육대"
+   ],
+   "kind": "교육대학",
+   "region": "인천",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "인천"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.ginue.ac.kr",
+   "admissionUrl": "https://ipsi.ginue.ac.kr/ipsi/Main.do"
+  },
+  {
+   "id": "kiu",
+   "name": "경일대학교",
+   "aliases": [
+    "경일대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.kiu.ac.kr",
+   "admissionUrl": "https://ibsi.kiu.ac.kr/admission/index.htm"
+  },
+  {
+   "id": "khu",
+   "name": "경희대학교",
+   "aliases": [
+    "경희대",
+    "KHU"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "서울캠퍼스",
+     "region": "서울"
+    },
+    {
+     "name": "국제캠퍼스",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.khu.ac.kr",
+   "admissionUrl": "https://iphak.khu.ac.kr/"
+  },
+  {
+   "id": "kmu",
+   "name": "계명대학교",
+   "aliases": [
+    "계명대"
+   ],
+   "kind": "대학교",
+   "region": "대구",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대구"
+    }
+   ],
+   "homepageUrl": "http://www.kmu.ac.kr",
+   "admissionUrl": "http://www.gokmu.ac.kr/"
+  },
+  {
+   "id": "korea",
+   "name": "고려대학교",
+   "aliases": [
+    "고려대",
+    "고대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.korea.ac.kr",
+   "admissionUrl": "https://oku.korea.ac.kr/oku/index.do"
+  },
+  {
+   "id": "korea-sejong",
+   "name": "고려대학교(세종)",
+   "aliases": [
+    "고려대",
+    "고려대 세종"
+   ],
+   "kind": "대학교",
+   "region": "세종",
+   "campuses": [
+    {
+     "name": "분교",
+     "region": "세종"
+    }
+   ],
+   "homepageUrl": "http://sejong.korea.ac.kr",
+   "admissionUrl": "https://oku.korea.ac.kr/sejong/index.do"
+  },
+  {
+   "id": "kosin",
+   "name": "고신대학교",
+   "aliases": [
+    "고신대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.kosin.ac.kr",
+   "admissionUrl": "https://www.kosin.ac.kr/dream/?ref=1"
+  },
+  {
+   "id": "gjue",
+   "name": "공주교육대학교",
+   "aliases": [
+    "공주교대",
+    "공주교육대"
+   ],
+   "kind": "교육대학",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.gjue.ac.kr",
+   "admissionUrl": "http://www.gjue.ac.kr/ipsi"
+  },
+  {
+   "id": "kwangshin",
+   "name": "광신대학교",
+   "aliases": [
+    "광신대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.kwangshin.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "kw",
+   "name": "광운대학교",
+   "aliases": [
+    "광운대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.kw.ac.kr",
+   "admissionUrl": "http://iphak.kw.ac.kr/"
+  },
+  {
+   "id": "gjc",
+   "name": "광주가톨릭대학교",
+   "aliases": [
+    "광주가톨릭대"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.gjc.ac.kr",
+   "admissionUrl": "https://admission.gjc.ac.kr/"
+  },
+  {
+   "id": "gist",
+   "name": "광주과학기술원",
+   "aliases": [
+    "지스트",
+    "GIST",
+    "광주과기원"
+   ],
+   "kind": "과학기술원",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.gist.ac.kr",
+   "admissionUrl": "https://www.gist.ac.kr/uadm/main.html"
+  },
+  {
+   "id": "gnue",
+   "name": "광주교육대학교",
+   "aliases": [
+    "광주교대",
+    "광주교육대"
+   ],
+   "kind": "교육대학",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.gnue.ac.kr",
+   "admissionUrl": "https://www.gnue.ac.kr/index.9is?contentUid=4a9f18ab96e22b860197bf47d9b14a29"
+  },
+  {
+   "id": "gwangju",
+   "name": "광주대학교",
+   "aliases": [
+    "광주대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.gwangju.ac.kr",
+   "admissionUrl": "https://iphak.gwangju.ac.kr/"
+  },
+  {
+   "id": "kwu",
+   "name": "광주여자대학교",
+   "aliases": [
+    "광주여대",
+    "광주여자대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.kwu.ac.kr",
+   "admissionUrl": "https://ipsi.kwu.ac.kr/"
+  },
+  {
+   "id": "gknu",
+   "name": "국립경국대학교",
+   "aliases": [
+    "국립경국대",
+    "경국대",
+    "경국대학교"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.andong.ac.kr",
+   "admissionUrl": "https://ipsi.gknu.ac.kr/"
+  },
+  {
+   "id": "kongju",
+   "name": "국립공주대학교",
+   "aliases": [
+    "국립공주대",
+    "공주대",
+    "공주대학교"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.kongju.ac.kr",
+   "admissionUrl": "https://ipsi.kongju.ac.kr/"
+  },
+  {
+   "id": "kunsan",
+   "name": "국립군산대학교",
+   "aliases": [
+    "국립군산대",
+    "군산대",
+    "군산대학교"
+   ],
+   "kind": "대학교",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.kunsan.ac.kr",
+   "admissionUrl": "https://www.kunsan.ac.kr/iphak/"
+  },
+  {
+   "id": "kumoh",
+   "name": "국립금오공과대학교",
+   "aliases": [
+    "국립금오공대",
+    "국립금오공과대",
+    "금오공대",
+    "금오공과대",
+    "금오공과대학교"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.kumoh.ac.kr",
+   "admissionUrl": "https://www.kumoh.ac.kr/ipsi/index.jsp"
+  },
+  {
+   "id": "mokpo",
+   "name": "국립목포대학교",
+   "aliases": [
+    "국립목포대",
+    "목포대",
+    "목포대학교"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.mokpo.ac.kr",
+   "admissionUrl": "https://ipsi.mokpo.ac.kr/"
+  },
+  {
+   "id": "mmu",
+   "name": "국립목포해양대학교",
+   "aliases": [
+    "국립목포해양대",
+    "목포해양대",
+    "목포해양대학교"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.mmu.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "pknu",
+   "name": "국립부경대학교",
+   "aliases": [
+    "국립부경대",
+    "부경대",
+    "부경대학교"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.pknu.ac.kr",
+   "admissionUrl": "http://iphak.pknu.ac.kr/"
+  },
+  {
+   "id": "scnu",
+   "name": "국립순천대학교",
+   "aliases": [
+    "국립순천대",
+    "순천대",
+    "순천대학교"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.scnu.ac.kr",
+   "admissionUrl": "https://www.scnu.ac.kr/iphak/main.do"
+  },
+  {
+   "id": "changwon",
+   "name": "국립창원대학교",
+   "aliases": [
+    "국립창원대",
+    "창원대",
+    "창원대학교"
+   ],
+   "kind": "대학교",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경남"
+    },
+    {
+     "name": "거창",
+     "region": "경남"
+    },
+    {
+     "name": "남해",
+     "region": "경남"
+    }
+   ],
+   "homepageUrl": "http://www.changwon.ac.kr",
+   "admissionUrl": "https://www.changwon.ac.kr/ipsi/main.do"
+  },
+  {
+   "id": "ut",
+   "name": "국립한국교통대학교",
+   "aliases": [
+    "국립한국교통대",
+    "한국교통대",
+    "한국교통대학교",
+    "교통대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.ut.ac.kr",
+   "admissionUrl": "http://www.ut.ac.kr/ipsi.do"
+  },
+  {
+   "id": "kmou",
+   "name": "국립한국해양대학교",
+   "aliases": [
+    "국립한국해양대",
+    "한국해양대",
+    "한국해양대학교",
+    "해양대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.kmou.ac.kr",
+   "admissionUrl": "https://ipsi.kmou.ac.kr/"
+  },
+  {
+   "id": "hanbat",
+   "name": "국립한밭대학교",
+   "aliases": [
+    "국립한밭대",
+    "한밭대",
+    "한밭대학교"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.hanbat.ac.kr",
+   "admissionUrl": "https://www.hanbat.ac.kr/admission/"
+  },
+  {
+   "id": "kookmin",
+   "name": "국민대학교",
+   "aliases": [
+    "국민대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.kookmin.ac.kr",
+   "admissionUrl": "http://admission.kookmin.ac.kr/"
+  },
+  {
+   "id": "kdu",
+   "name": "극동대학교",
+   "aliases": [
+    "극동대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.kdu.ac.kr",
+   "admissionUrl": "https://ipsi.kdu.ac.kr/"
+  },
+  {
+   "id": "ggu",
+   "name": "금강대학교",
+   "aliases": [
+    "금강대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.ggu.ac.kr",
+   "admissionUrl": "https://www.ggu.ac.kr/matriculation"
+  },
+  {
+   "id": "gimcheon",
+   "name": "김천대학교",
+   "aliases": [
+    "김천대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.gimcheon.ac.kr",
+   "admissionUrl": "http://ibhak.gimcheon.ac.kr/"
+  },
+  {
+   "id": "kornu",
+   "name": "나사렛대학교",
+   "aliases": [
+    "나사렛대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.kornu.ac.kr",
+   "admissionUrl": "https://ipsi.kornu.ac.kr/ipsi/index.do"
+  },
+  {
+   "id": "nambu",
+   "name": "남부대학교",
+   "aliases": [
+    "남부대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.nambu.ac.kr",
+   "admissionUrl": "https://ipsi.nambu.ac.kr/"
+  },
+  {
+   "id": "nsu",
+   "name": "남서울대학교",
+   "aliases": [
+    "남서울대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.nsu.ac.kr/",
+   "admissionUrl": "https://www.namseoul.net/main.do"
+  },
+  {
+   "id": "dankook",
+   "name": "단국대학교",
+   "aliases": [
+    "단국대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.dankook.ac.kr",
+   "admissionUrl": "https://www.dankook.ac.kr/web/kor/ipsi"
+  },
+  {
+   "id": "cu",
+   "name": "대구가톨릭대학교",
+   "aliases": [
+    "대구가톨릭대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.cu.ac.kr",
+   "admissionUrl": "http://ibsi.cu.ac.kr/"
+  },
+  {
+   "id": "dgist",
+   "name": "대구경북과학기술원",
+   "aliases": [
+    "디지스트",
+    "DGIST",
+    "대경과기원"
+   ],
+   "kind": "과학기술원",
+   "region": "대구",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대구"
+    }
+   ],
+   "homepageUrl": "http://www.dgist.ac.kr",
+   "admissionUrl": "https://www.dgist.ac.kr/adm/"
+  },
+  {
+   "id": "dnue",
+   "name": "대구교육대학교",
+   "aliases": [
+    "대구교대",
+    "대구교육대"
+   ],
+   "kind": "교육대학",
+   "region": "대구",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대구"
+    }
+   ],
+   "homepageUrl": "http://www.dnue.ac.kr",
+   "admissionUrl": "https://admission.dnue.ac.kr/ipsi/Main.do"
+  },
+  {
+   "id": "daegu",
+   "name": "대구대학교",
+   "aliases": [
+    "대구대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.daegu.ac.kr",
+   "admissionUrl": "http://ipsi.daegu.ac.kr/"
+  },
+  {
+   "id": "dgau",
+   "name": "대구예술대학교",
+   "aliases": [
+    "대구예술대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.dgau.ac.kr",
+   "admissionUrl": "https://ipsi.dgau.ac.kr/"
+  },
+  {
+   "id": "dhu",
+   "name": "대구한의대학교",
+   "aliases": [
+    "대구한의대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.dhu.ac.kr",
+   "admissionUrl": "https://www.dhu.ac.kr/admission/"
+  },
+  {
+   "id": "daeshin",
+   "name": "대신대학교",
+   "aliases": [
+    "대신대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.daeshin.ac.kr",
+   "admissionUrl": "http://www.daeshin.ac.kr/html/02_admission/"
+  },
+  {
+   "id": "dcatholic",
+   "name": "대전가톨릭대학교",
+   "aliases": [
+    "대전가톨릭대"
+   ],
+   "kind": "대학교",
+   "region": "세종",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "세종"
+    }
+   ],
+   "homepageUrl": "http://www.dcatholic.ac.kr",
+   "admissionUrl": "https://www.dcatholic.ac.kr/univ/s2/college.php"
+  },
+  {
+   "id": "dju",
+   "name": "대전대학교",
+   "aliases": [
+    "대전대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.dju.ac.kr",
+   "admissionUrl": "https://ipsi.dju.ac.kr/"
+  },
+  {
+   "id": "daejeon",
+   "name": "대전신학대학교",
+   "aliases": [
+    "대전신대",
+    "대전신학대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.daejeon.ac.kr",
+   "admissionUrl": "https://www.daejeon.ac.kr/contents_new/contents_200.php"
+  },
+  {
+   "id": "daejin",
+   "name": "대진대학교",
+   "aliases": [
+    "대진대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.daejin.ac.kr",
+   "admissionUrl": "https://admission.daejin.ac.kr/"
+  },
+  {
+   "id": "duksung",
+   "name": "덕성여자대학교",
+   "aliases": [
+    "덕성여대",
+    "덕성여자대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.duksung.ac.kr",
+   "admissionUrl": "https://enter.duksung.ac.kr/"
+  },
+  {
+   "id": "dongguk",
+   "name": "동국대학교",
+   "aliases": [
+    "동국대",
+    "동대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.dongguk.edu",
+   "admissionUrl": "https://ipsi.dongguk.edu/"
+  },
+  {
+   "id": "dongguk-wise",
+   "name": "동국대학교(WISE)",
+   "aliases": [
+    "동국대",
+    "동국대 WISE"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "분교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://wise.dongguk.ac.kr",
+   "admissionUrl": "https://ipsi.dongguk.ac.kr/"
+  },
+  {
+   "id": "dongduk",
+   "name": "동덕여자대학교",
+   "aliases": [
+    "동덕여대",
+    "동덕여자대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.dongduk.ac.kr",
+   "admissionUrl": "https://ipsi.dongduk.ac.kr/"
+  },
+  {
+   "id": "tu",
+   "name": "동명대학교",
+   "aliases": [
+    "동명대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.tu.ac.kr",
+   "admissionUrl": "https://www.tu.ac.kr/iphak/index.do"
+  },
+  {
+   "id": "dongseo",
+   "name": "동서대학교",
+   "aliases": [
+    "동서대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.dongseo.ac.kr",
+   "admissionUrl": "http://ipsi.dongseo.ac.kr/ipsi/"
+  },
+  {
+   "id": "dsu",
+   "name": "동신대학교",
+   "aliases": [
+    "동신대"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.dsu.ac.kr",
+   "admissionUrl": "https://ipsi.dsu.ac.kr/ipsi/?pCode=main"
+  },
+  {
+   "id": "donga",
+   "name": "동아대학교",
+   "aliases": [
+    "동아대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.donga.ac.kr",
+   "admissionUrl": "https://ent.donga.ac.kr/"
+  },
+  {
+   "id": "dyu",
+   "name": "동양대학교",
+   "aliases": [
+    "동양대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.dyu.ac.kr",
+   "admissionUrl": "https://ipsi.dyu.ac.kr/"
+  },
+  {
+   "id": "deu",
+   "name": "동의대학교",
+   "aliases": [
+    "동의대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.deu.ac.kr",
+   "admissionUrl": "https://ipsi.deu.ac.kr/"
+  },
+  {
+   "id": "ltu",
+   "name": "루터대학교",
+   "aliases": [
+    "루터대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.ltu.ac.kr",
+   "admissionUrl": "http://ltu-admission.ac.kr/"
+  },
+  {
+   "id": "mju",
+   "name": "명지대학교",
+   "aliases": [
+    "명지대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.mju.ac.kr",
+   "admissionUrl": "http://iphak.mju.ac.kr/"
+  },
+  {
+   "id": "mokwon",
+   "name": "목원대학교",
+   "aliases": [
+    "목원대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.mokwon.ac.kr",
+   "admissionUrl": "http://enter.mokwon.ac.kr/"
+  },
+  {
+   "id": "mcu",
+   "name": "목포가톨릭대학교",
+   "aliases": [
+    "목포가톨릭대"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.mcu.ac.kr",
+   "admissionUrl": "https://www.mcu.ac.kr/ipsi/"
+  },
+  {
+   "id": "pcu",
+   "name": "배재대학교",
+   "aliases": [
+    "배재대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.pcu.ac.kr",
+   "admissionUrl": "https://enter.pcu.ac.kr/enter"
+  },
+  {
+   "id": "bu",
+   "name": "백석대학교",
+   "aliases": [
+    "백석대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.bu.ac.kr",
+   "admissionUrl": "https://ipsi.bu.ac.kr/"
+  },
+  {
+   "id": "cup",
+   "name": "부산가톨릭대학교",
+   "aliases": [
+    "부산가톨릭대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.cup.ac.kr",
+   "admissionUrl": "https://ipsi.cup.ac.kr/"
+  },
+  {
+   "id": "bnue",
+   "name": "부산교육대학교",
+   "aliases": [
+    "부산교대",
+    "부산교육대"
+   ],
+   "kind": "교육대학",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.bnue.ac.kr",
+   "admissionUrl": "https://enter.bnue.ac.kr/"
+  },
+  {
+   "id": "pusan",
+   "name": "부산대학교",
+   "aliases": [
+    "부산대",
+    "부대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.pusan.ac.kr",
+   "admissionUrl": "https://go.pusan.ac.kr/"
+  },
+  {
+   "id": "bufs",
+   "name": "부산외국어대학교",
+   "aliases": [
+    "부산외대",
+    "부산외국어대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.bufs.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "bpu",
+   "name": "부산장신대학교",
+   "aliases": [
+    "부산장신대"
+   ],
+   "kind": "대학교",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경남"
+    }
+   ],
+   "homepageUrl": "http://www.bpu.ac.kr",
+   "admissionUrl": "https://ipsi.bpu.ac.kr/Default.aspx"
+  },
+  {
+   "id": "syu",
+   "name": "삼육대학교",
+   "aliases": [
+    "삼육대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.syu.ac.kr",
+   "admissionUrl": "http://ipsi.syu.ac.kr/intro.asp"
+  },
+  {
+   "id": "smu",
+   "name": "상명대학교",
+   "aliases": [
+    "상명대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.smu.ac.kr",
+   "admissionUrl": "https://admission.smu.ac.kr/"
+  },
+  {
+   "id": "sangji",
+   "name": "상지대학교",
+   "aliases": [
+    "상지대"
+   ],
+   "kind": "대학교",
+   "region": "강원",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "강원"
+    }
+   ],
+   "homepageUrl": "http://www.sangji.ac.kr",
+   "admissionUrl": "https://www.sangji.ac.kr/go/index.do"
+  },
+  {
+   "id": "sogang",
+   "name": "서강대학교",
+   "aliases": [
+    "서강대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.sogang.ac.kr",
+   "admissionUrl": "https://admission.sogang.ac.kr/"
+  },
+  {
+   "id": "skuniv",
+   "name": "서경대학교",
+   "aliases": [
+    "서경대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.skuniv.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "seoultech",
+   "name": "서울과학기술대학교",
+   "aliases": [
+    "서울과학기술대",
+    "과기대",
+    "서울과기대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.seoultech.ac.kr",
+   "admissionUrl": "https://admission.seoultech.ac.kr/"
+  },
+  {
+   "id": "snue",
+   "name": "서울교육대학교",
+   "aliases": [
+    "서울교대",
+    "서울교육대"
+   ],
+   "kind": "교육대학",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.snue.ac.kr",
+   "admissionUrl": "https://admission.snue.ac.kr/admission/main.do?mi=Y"
+  },
+  {
+   "id": "scu",
+   "name": "서울기독대학교",
+   "aliases": [
+    "서울기독대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.scu.ac.kr",
+   "admissionUrl": "https://admission.scu.ac.kr/main"
+  },
+  {
+   "id": "snu",
+   "name": "서울대학교",
+   "aliases": [
+    "서울대",
+    "SNU"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.snu.ac.kr",
+   "admissionUrl": "https://admission.snu.ac.kr/"
+  },
+  {
+   "id": "uos",
+   "name": "서울시립대학교",
+   "aliases": [
+    "서울시립대",
+    "시립대",
+    "UOS"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.uos.ac.kr",
+   "admissionUrl": "https://admission.uos.ac.kr/"
+  },
+  {
+   "id": "stu",
+   "name": "서울신학대학교",
+   "aliases": [
+    "서울신대",
+    "서울신학대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.stu.ac.kr",
+   "admissionUrl": "https://ipsi.stu.ac.kr/"
+  },
+  {
+   "id": "swu",
+   "name": "서울여자대학교",
+   "aliases": [
+    "서울여대",
+    "서울여자대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.swu.ac.kr",
+   "admissionUrl": "https://admission.swu.ac.kr/main.php"
+  },
+  {
+   "id": "sjs",
+   "name": "서울장신대학교",
+   "aliases": [
+    "서울장신대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.sjs.ac.kr",
+   "admissionUrl": "https://www.sjs.ac.kr/admission/main/index.php"
+  },
+  {
+   "id": "shyu",
+   "name": "서울한영대학교",
+   "aliases": [
+    "서울한영대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://shyu.ac.kr",
+   "admissionUrl": "https://ipsi.shyu.ac.kr/"
+  },
+  {
+   "id": "seowon",
+   "name": "서원대학교",
+   "aliases": [
+    "서원대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.seowon.ac.kr",
+   "admissionUrl": "https://www.seowon.ac.kr/iphak"
+  },
+  {
+   "id": "sunmoon",
+   "name": "선문대학교",
+   "aliases": [
+    "선문대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.sunmoon.ac.kr",
+   "admissionUrl": "https://ilove.sunmoon.ac.kr/"
+  },
+  {
+   "id": "sungkyul",
+   "name": "성결대학교",
+   "aliases": [
+    "성결대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.sungkyul.ac.kr",
+   "admissionUrl": "https://ipsi.sungkyul.ac.kr/"
+  },
+  {
+   "id": "skhu",
+   "name": "성공회대학교",
+   "aliases": [
+    "성공회대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.skhu.ac.kr",
+   "admissionUrl": "https://enter.skhu.ac.kr/enter/index.do"
+  },
+  {
+   "id": "skku",
+   "name": "성균관대학교",
+   "aliases": [
+    "성균관대",
+    "성대",
+    "성균관",
+    "SKKU"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.skku.edu",
+   "admissionUrl": "https://admission.skku.edu/"
+  },
+  {
+   "id": "sungshin",
+   "name": "성신여자대학교",
+   "aliases": [
+    "성신여대",
+    "성신여자대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.sungshin.ac.kr",
+   "admissionUrl": "http://ipsi.sungshin.ac.kr/"
+  },
+  {
+   "id": "semyung",
+   "name": "세명대학교",
+   "aliases": [
+    "세명대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.semyung.ac.kr",
+   "admissionUrl": "https://www.semyung.ac.kr/ipsi.do"
+  },
+  {
+   "id": "sejong",
+   "name": "세종대학교",
+   "aliases": [
+    "세종대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.sejong.ac.kr",
+   "admissionUrl": "https://www.sejong.ac.kr/kor/intro/admissions-office.do"
+  },
+  {
+   "id": "sehan",
+   "name": "세한대학교",
+   "aliases": [
+    "세한대"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.sehan.ac.kr",
+   "admissionUrl": "https://apply.sehan.ac.kr/apply/"
+  },
+  {
+   "id": "songwon",
+   "name": "송원대학교",
+   "aliases": [
+    "송원대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.songwon.ac.kr",
+   "admissionUrl": "https://iphak.songwon.ac.kr/"
+  },
+  {
+   "id": "suwoncatholic",
+   "name": "수원가톨릭대학교",
+   "aliases": [
+    "수원가톨릭대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.suwoncatholic.ac.kr",
+   "admissionUrl": "https://www.suwoncatholic.ac.kr/page/05_enter/enter_01.php"
+  },
+  {
+   "id": "suwon",
+   "name": "수원대학교",
+   "aliases": [
+    "수원대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.suwon.ac.kr",
+   "admissionUrl": "https://ipsi.suwon.ac.kr/"
+  },
+  {
+   "id": "sookmyung",
+   "name": "숙명여자대학교",
+   "aliases": [
+    "숙명여대",
+    "숙명여자대",
+    "숙대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.sookmyung.ac.kr",
+   "admissionUrl": "https://admission.sookmyung.ac.kr/"
+  },
+  {
+   "id": "sch",
+   "name": "순천향대학교",
+   "aliases": [
+    "순천향대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.sch.ac.kr",
+   "admissionUrl": "https://ipsi.sch.ac.kr/"
+  },
+  {
+   "id": "ssu",
+   "name": "숭실대학교",
+   "aliases": [
+    "숭실대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.ssu.ac.kr",
+   "admissionUrl": "https://iphak.ssu.ac.kr/"
+  },
+  {
+   "id": "sgu",
+   "name": "신경주대학교",
+   "aliases": [
+    "신경주대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://sgu.ac.kr/ko/main.php",
+   "admissionUrl": "https://sgu.ac.kr/admissions"
+  },
+  {
+   "id": "silla",
+   "name": "신라대학교",
+   "aliases": [
+    "신라대"
+   ],
+   "kind": "대학교",
+   "region": "부산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.silla.ac.kr",
+   "admissionUrl": "https://ipsi.silla.ac.kr/ipsi/"
+  },
+  {
+   "id": "shinhan",
+   "name": "신한대학교",
+   "aliases": [
+    "신한대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.shinhan.ac.kr/",
+   "admissionUrl": "http://ipsi.shinhan.ac.kr/"
+  },
+  {
+   "id": "acts",
+   "name": "아신대학교",
+   "aliases": [
+    "아신대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.acts.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "ajou",
+   "name": "아주대학교",
+   "aliases": [
+    "아주대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.ajou.ac.kr",
+   "admissionUrl": "https://www.iajou.ac.kr/"
+  },
+  {
+   "id": "anyang",
+   "name": "안양대학교",
+   "aliases": [
+    "안양대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "인천"
+    }
+   ],
+   "homepageUrl": "http://www.anyang.ac.kr/main/index.do",
+   "admissionUrl": "http://enter.anyang.ac.kr/"
+  },
+  {
+   "id": "yonsei",
+   "name": "연세대학교",
+   "aliases": [
+    "연세대",
+    "연대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.yonsei.ac.kr",
+   "admissionUrl": "https://admission.yonsei.ac.kr/seoul/admission/html/main/main.asp"
+  },
+  {
+   "id": "yonsei-mirae",
+   "name": "연세대학교(미래)",
+   "aliases": [
+    "연세대",
+    "연세대 미래"
+   ],
+   "kind": "대학교",
+   "region": "강원",
+   "campuses": [
+    {
+     "name": "분교",
+     "region": "강원"
+    }
+   ],
+   "homepageUrl": "http://mirae.yonsei.ac.kr/wj/index.do",
+   "admissionUrl": "https://mirae.yonsei.ac.kr/wj/2349/subview.do"
+  },
+  {
+   "id": "yu",
+   "name": "영남대학교",
+   "aliases": [
+    "영남대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.yu.ac.kr",
+   "admissionUrl": "https://enter.yu.ac.kr/"
+  },
+  {
+   "id": "ytus",
+   "name": "영남신학대학교",
+   "aliases": [
+    "영남신대",
+    "영남신학대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.ytus.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "ysu",
+   "name": "영산대학교",
+   "aliases": [
+    "영산대"
+   ],
+   "kind": "대학교",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "양산",
+     "region": "경남"
+    },
+    {
+     "name": "해운대",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.ysu.ac.kr",
+   "admissionUrl": "https://ipsi.ysu.ac.kr/"
+  },
+  {
+   "id": "youngsan",
+   "name": "영산선학대학교",
+   "aliases": [
+    "영산선학대"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.youngsan.ac.kr",
+   "admissionUrl": "https://youngsan.ac.kr/bbs/content.php?co_id=2_1_1"
+  },
+  {
+   "id": "jesus",
+   "name": "예수대학교",
+   "aliases": [
+    "예수대"
+   ],
+   "kind": "대학교",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.jesus.ac.kr",
+   "admissionUrl": "https://www.jesus.ac.kr/enter/"
+  },
+  {
+   "id": "yewon",
+   "name": "예원예술대학교",
+   "aliases": [
+    "예원예술대"
+   ],
+   "kind": "대학교",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.yewon.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "yongin",
+   "name": "용인대학교",
+   "aliases": [
+    "용인대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.yongin.ac.kr",
+   "admissionUrl": "https://ipsi.yongin.ac.kr/"
+  },
+  {
+   "id": "woosuk",
+   "name": "우석대학교",
+   "aliases": [
+    "우석대"
+   ],
+   "kind": "대학교",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.woosuk.ac.kr",
+   "admissionUrl": "https://enter.woosuk.ac.kr/main/"
+  },
+  {
+   "id": "wsu",
+   "name": "우송대학교",
+   "aliases": [
+    "우송대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.wsu.ac.kr",
+   "admissionUrl": "https://ent.wsu.ac.kr/"
+  },
+  {
+   "id": "unist",
+   "name": "울산과학기술원",
+   "aliases": [
+    "유니스트",
+    "UNIST",
+    "울산과기원"
+   ],
+   "kind": "과학기술원",
+   "region": "울산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "울산"
+    }
+   ],
+   "homepageUrl": "http://www.unist.ac.kr",
+   "admissionUrl": "https://adm-u.unist.ac.kr/admission/index.do"
+  },
+  {
+   "id": "ulsan",
+   "name": "울산대학교",
+   "aliases": [
+    "울산대"
+   ],
+   "kind": "대학교",
+   "region": "울산",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "울산"
+    }
+   ],
+   "homepageUrl": "http://www.ulsan.ac.kr",
+   "admissionUrl": "https://iphak.ulsan.ac.kr/main"
+  },
+  {
+   "id": "wku",
+   "name": "원광대학교",
+   "aliases": [
+    "원광대"
+   ],
+   "kind": "대학교",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.wku.ac.kr",
+   "admissionUrl": "https://ipsi.wku.ac.kr/"
+  },
+  {
+   "id": "uu",
+   "name": "위덕대학교",
+   "aliases": [
+    "위덕대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.uu.ac.kr",
+   "admissionUrl": "http://ipsi.uu.ac.kr/"
+  },
+  {
+   "id": "u1",
+   "name": "유원대학교",
+   "aliases": [
+    "유원대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.U1.ac.kr",
+   "admissionUrl": "https://www.u1.ac.kr/ipsi/index.do"
+  },
+  {
+   "id": "eulji",
+   "name": "을지대학교",
+   "aliases": [
+    "을지대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "경기"
+    },
+    {
+     "name": "제3캠퍼스",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.eulji.ac.kr",
+   "admissionUrl": "https://admission.eulji.ac.kr/?menuno=7187"
+  },
+  {
+   "id": "ewha",
+   "name": "이화여자대학교",
+   "aliases": [
+    "이화여대",
+    "이화여자대",
+    "이대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.ewha.ac.kr",
+   "admissionUrl": "https://www.ewha.ac.kr/ewha/admission/admission.do"
+  },
+  {
+   "id": "inje",
+   "name": "인제대학교",
+   "aliases": [
+    "인제대"
+   ],
+   "kind": "대학교",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경남"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "부산"
+    }
+   ],
+   "homepageUrl": "http://www.inje.ac.kr",
+   "admissionUrl": "https://iphak.inje.ac.kr/"
+  },
+  {
+   "id": "iccu",
+   "name": "인천가톨릭대학교",
+   "aliases": [
+    "인천가톨릭대"
+   ],
+   "kind": "대학교",
+   "region": "인천",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "인천"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "인천"
+    }
+   ],
+   "homepageUrl": "http://www.iccu.ac.kr",
+   "admissionUrl": "http://admission.iccu.ac.kr/"
+  },
+  {
+   "id": "inu",
+   "name": "인천대학교",
+   "aliases": [
+    "인천대"
+   ],
+   "kind": "대학교",
+   "region": "인천",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "인천"
+    }
+   ],
+   "homepageUrl": "http://www.inu.ac.kr/",
+   "admissionUrl": "https://admission.inu.ac.kr/"
+  },
+  {
+   "id": "inha",
+   "name": "인하대학교",
+   "aliases": [
+    "인하대"
+   ],
+   "kind": "대학교",
+   "region": "인천",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "인천"
+    }
+   ],
+   "homepageUrl": "http://www.inha.ac.kr",
+   "admissionUrl": "https://admission.inha.ac.kr/"
+  },
+  {
+   "id": "puts",
+   "name": "장로회신학대학교",
+   "aliases": [
+    "장로회신대",
+    "장로회신학대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.puts.ac.kr",
+   "admissionUrl": "https://www.puts.ac.kr/ipsi/db/db_admission_v1/"
+  },
+  {
+   "id": "chonnam",
+   "name": "전남대학교",
+   "aliases": [
+    "전남대",
+    "전대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.chonnam.ac.kr",
+   "admissionUrl": "https://admission.jnu.ac.kr/"
+  },
+  {
+   "id": "jbnu",
+   "name": "전북대학교",
+   "aliases": [
+    "전북대"
+   ],
+   "kind": "대학교",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.jbnu.ac.kr",
+   "admissionUrl": "https://enter.jbnu.ac.kr/main.do"
+  },
+  {
+   "id": "jnue",
+   "name": "전주교육대학교",
+   "aliases": [
+    "전주교대",
+    "전주교육대"
+   ],
+   "kind": "교육대학",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.jnue.kr",
+   "admissionUrl": "https://www.jnue.kr/portal/enter/main/main.do"
+  },
+  {
+   "id": "jj",
+   "name": "전주대학교",
+   "aliases": [
+    "전주대"
+   ],
+   "kind": "대학교",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.jj.ac.kr",
+   "admissionUrl": "https://www.jj.ac.kr/iphak"
+  },
+  {
+   "id": "jeju",
+   "name": "제주국제대학교",
+   "aliases": [
+    "제주국제대"
+   ],
+   "kind": "대학교",
+   "region": "제주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "제주"
+    }
+   ],
+   "homepageUrl": "http://www.jeju.ac.kr",
+   "admissionUrl": "http://apply.jeju.ac.kr/index.htm"
+  },
+  {
+   "id": "jejunu",
+   "name": "제주대학교",
+   "aliases": [
+    "제주대"
+   ],
+   "kind": "대학교",
+   "region": "제주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "제주"
+    }
+   ],
+   "homepageUrl": "http://www.jejunu.ac.kr",
+   "admissionUrl": "https://ibsi.jejunu.ac.kr/"
+  },
+  {
+   "id": "chosun",
+   "name": "조선대학교",
+   "aliases": [
+    "조선대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.chosun.ac.kr",
+   "admissionUrl": "https://i.chosun.ac.kr/"
+  },
+  {
+   "id": "joongbu",
+   "name": "중부대학교",
+   "aliases": [
+    "중부대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.joongbu.ac.kr",
+   "admissionUrl": "https://www.joongbu.ac.kr/ipsi"
+  },
+  {
+   "id": "cau",
+   "name": "중앙대학교",
+   "aliases": [
+    "중앙대",
+    "중대",
+    "CAU"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.cau.ac.kr",
+   "admissionUrl": "https://admission.cau.ac.kr/"
+  },
+  {
+   "id": "sangha",
+   "name": "중앙승가대학교",
+   "aliases": [
+    "중앙승가대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://admission.sangha.ac.kr",
+   "admissionUrl": "https://www.sangha.ac.kr/SANGHA/?ACT=ADMISSION_FRESH&FOR&APP_END"
+  },
+  {
+   "id": "jwu",
+   "name": "중원대학교",
+   "aliases": [
+    "중원대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.jwu.ac.kr",
+   "admissionUrl": "https://ipsi.jwu.ac.kr/"
+  },
+  {
+   "id": "cue",
+   "name": "진주교육대학교",
+   "aliases": [
+    "진주교대",
+    "진주교육대"
+   ],
+   "kind": "교육대학",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경남"
+    }
+   ],
+   "homepageUrl": "http://www.cue.ac.kr",
+   "admissionUrl": "https://www.cue.ac.kr/enter/"
+  },
+  {
+   "id": "cha",
+   "name": "차의과학대학교",
+   "aliases": [
+    "차의과학대",
+    "차의대",
+    "차의과대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.cha.ac.kr",
+   "admissionUrl": "https://admission.cha.ac.kr/"
+  },
+  {
+   "id": "cs",
+   "name": "창신대학교",
+   "aliases": [
+    "창신대"
+   ],
+   "kind": "대학교",
+   "region": "경남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경남"
+    }
+   ],
+   "homepageUrl": "http://www.cs.ac.kr",
+   "admissionUrl": "https://admission.cs.ac.kr/"
+  },
+  {
+   "id": "chungwoon",
+   "name": "청운대학교",
+   "aliases": [
+    "청운대"
+   ],
+   "kind": "산업대학",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.chungwoon.ac.kr",
+   "admissionUrl": "https://enter.chungwoon.ac.kr/enter/index.do"
+  },
+  {
+   "id": "cje",
+   "name": "청주교육대학교",
+   "aliases": [
+    "청주교대",
+    "청주교육대"
+   ],
+   "kind": "교육대학",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.cje.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "cju",
+   "name": "청주대학교",
+   "aliases": [
+    "청주대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.cju.ac.kr",
+   "admissionUrl": "https://www.cju.ac.kr/ipsi/index.do"
+  },
+  {
+   "id": "cdu",
+   "name": "초당대학교",
+   "aliases": [
+    "초당대"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.cdu.ac.kr",
+   "admissionUrl": "https://admission.cdu.ac.kr/index.do"
+  },
+  {
+   "id": "chongshin",
+   "name": "총신대학교",
+   "aliases": [
+    "총신대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.chongshin.ac.kr",
+   "admissionUrl": "https://admission.csu.ac.kr/"
+  },
+  {
+   "id": "chugye",
+   "name": "추계예술대학교",
+   "aliases": [
+    "추계예술대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.chugye.ac.kr",
+   "admissionUrl": "https://enter.chugye.ac.kr/"
+  },
+  {
+   "id": "cnue",
+   "name": "춘천교육대학교",
+   "aliases": [
+    "춘천교대",
+    "춘천교육대"
+   ],
+   "kind": "교육대학",
+   "region": "강원",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "강원"
+    }
+   ],
+   "homepageUrl": "http://www.cnue.ac.kr",
+   "admissionUrl": "https://www.cnue.ac.kr/enter/"
+  },
+  {
+   "id": "cnu",
+   "name": "충남대학교",
+   "aliases": [
+    "충남대",
+    "충대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.cnu.ac.kr",
+   "admissionUrl": "https://ipsi.cnu.ac.kr/"
+  },
+  {
+   "id": "chungbuk",
+   "name": "충북대학교",
+   "aliases": [
+    "충북대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.chungbuk.ac.kr",
+   "admissionUrl": "https://ipsi.chungbuk.ac.kr/"
+  },
+  {
+   "id": "calvin",
+   "name": "칼빈대학교",
+   "aliases": [
+    "칼빈대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.calvin.ac.kr",
+   "admissionUrl": "http://www.calvin.ac.kr/iphak/index.do?brd_mgrno=0&menu_no=1075"
+  },
+  {
+   "id": "ptu",
+   "name": "평택대학교",
+   "aliases": [
+    "평택대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.ptu.ac.kr",
+   "admissionUrl": "https://entrance.ptu.ac.kr/entrance/index.do"
+  },
+  {
+   "id": "postech",
+   "name": "포항공과대학교",
+   "aliases": [
+    "포항공대",
+    "포항공과대",
+    "포스텍",
+    "POSTECH",
+    "포공"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.postech.ac.kr",
+   "admissionUrl": "https://adm-u.postech.ac.kr/"
+  },
+  {
+   "id": "hknu",
+   "name": "한경국립대학교",
+   "aliases": [
+    "한경국립대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.hknu.ac.kr",
+   "admissionUrl": "https://ipsi.hknu.ac.kr/"
+  },
+  {
+   "id": "tukorea",
+   "name": "한국공학대학교",
+   "aliases": [
+    "한국공학대",
+    "한국공대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.tukorea.ac.kr",
+   "admissionUrl": "https://iphak.tukorea.ac.kr/intro.html"
+  },
+  {
+   "id": "kaist",
+   "name": "한국과학기술원",
+   "aliases": [
+    "카이스트",
+    "KAIST",
+    "과기원"
+   ],
+   "kind": "과학기술원",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.kaist.ac.kr",
+   "admissionUrl": "https://admission.kaist.ac.kr/"
+  },
+  {
+   "id": "knue",
+   "name": "한국교원대학교",
+   "aliases": [
+    "한국교원대",
+    "교원대"
+   ],
+   "kind": "대학교",
+   "region": "충북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충북"
+    }
+   ],
+   "homepageUrl": "http://www.knue.ac.kr",
+   "admissionUrl": "https://www.knue.ac.kr/ipsi_intro/index.jsp"
+  },
+  {
+   "id": "koreatech",
+   "name": "한국기술교육대학교",
+   "aliases": [
+    "한국기술교대",
+    "한국기술교육대",
+    "한기대",
+    "코리아텍",
+    "KOREATECH"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.koreatech.ac.kr",
+   "admissionUrl": "https://www.koreatech.ac.kr/ipsi"
+  },
+  {
+   "id": "bible",
+   "name": "한국성서대학교",
+   "aliases": [
+    "한국성서대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.bible.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "kentech",
+   "name": "한국에너지공과대학교",
+   "aliases": [
+    "한국에너지공대",
+    "한국에너지공과대",
+    "켄텍",
+    "KENTECH",
+    "에너지공대",
+    "한전공대"
+   ],
+   "kind": "대학교",
+   "region": "전남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전남"
+    }
+   ],
+   "homepageUrl": "http://www.kentech.ac.kr/",
+   "admissionUrl": "https://admission.kentech.ac.kr/"
+  },
+  {
+   "id": "karts",
+   "name": "한국예술종합학교",
+   "aliases": [
+    "한예종"
+   ],
+   "kind": "각종학교(대학)",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://Karts.ac.kr/",
+   "admissionUrl": "https://www.karts.ac.kr/main/appl.do"
+  },
+  {
+   "id": "hufs",
+   "name": "한국외국어대학교",
+   "aliases": [
+    "한국외대",
+    "한국외국어대",
+    "외대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.hufs.ac.kr",
+   "admissionUrl": "https://adms.hufs.ac.kr/"
+  },
+  {
+   "id": "knuh",
+   "name": "한국전통문화대학교",
+   "aliases": [
+    "한국전통문화대",
+    "전통문화대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.knuh.ac.kr",
+   "admissionUrl": "https://www.knuh.ac.kr/admission/"
+  },
+  {
+   "id": "knsu",
+   "name": "한국체육대학교",
+   "aliases": [
+    "한국체육대",
+    "한체대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.knsu.ac.kr/",
+   "admissionUrl": "https://www.knsu.ac.kr/knsu/unilife/an-entrance-examination-guide.do"
+  },
+  {
+   "id": "kbtus",
+   "name": "한국침례신학대학교",
+   "aliases": [
+    "한국침례신대",
+    "한국침례신학대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.kbtus.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "kau",
+   "name": "한국항공대학교",
+   "aliases": [
+    "한국항공대",
+    "항공대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.kau.ac.kr",
+   "admissionUrl": "https://ibhak.kau.ac.kr/admission/html/main/main.asp"
+  },
+  {
+   "id": "hannam",
+   "name": "한남대학교",
+   "aliases": [
+    "한남대"
+   ],
+   "kind": "대학교",
+   "region": "대전",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "대전"
+    }
+   ],
+   "homepageUrl": "http://www.hannam.ac.kr",
+   "admissionUrl": "https://ibsi.hannam.ac.kr/adms5/intro/index.asp?"
+  },
+  {
+   "id": "handong",
+   "name": "한동대학교",
+   "aliases": [
+    "한동대"
+   ],
+   "kind": "대학교",
+   "region": "경북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경북"
+    }
+   ],
+   "homepageUrl": "http://www.handong.edu",
+   "admissionUrl": "https://admissions.handong.edu/"
+  },
+  {
+   "id": "halla",
+   "name": "한라대학교",
+   "aliases": [
+    "한라대"
+   ],
+   "kind": "대학교",
+   "region": "강원",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "강원"
+    }
+   ],
+   "homepageUrl": "http://www.halla.ac.kr",
+   "admissionUrl": "http://ipsi.halla.ac.kr/"
+  },
+  {
+   "id": "hallym",
+   "name": "한림대학교",
+   "aliases": [
+    "한림대"
+   ],
+   "kind": "대학교",
+   "region": "강원",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "강원"
+    }
+   ],
+   "homepageUrl": "http://www.hallym.ac.kr",
+   "admissionUrl": "https://admission.hallym.ac.kr/"
+  },
+  {
+   "id": "hanseo",
+   "name": "한서대학교",
+   "aliases": [
+    "한서대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.hanseo.ac.kr",
+   "admissionUrl": "https://helper.hanseo.ac.kr/"
+  },
+  {
+   "id": "hansung",
+   "name": "한성대학교",
+   "aliases": [
+    "한성대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.hansung.ac.kr",
+   "admissionUrl": "https://enter.hansung.ac.kr/"
+  },
+  {
+   "id": "hansei",
+   "name": "한세대학교",
+   "aliases": [
+    "한세대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.hansei.ac.kr",
+   "admissionUrl": "https://ipsi.hansei.ac.kr/"
+  },
+  {
+   "id": "hs",
+   "name": "한신대학교",
+   "aliases": [
+    "한신대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.hs.ac.kr",
+   "admissionUrl": null
+  },
+  {
+   "id": "hanyang",
+   "name": "한양대학교",
+   "aliases": [
+    "한양대",
+    "한대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    }
+   ],
+   "homepageUrl": "http://www.hanyang.ac.kr",
+   "admissionUrl": "https://go.hanyang.ac.kr/"
+  },
+  {
+   "id": "hanyang-erica",
+   "name": "한양대학교(ERICA)",
+   "aliases": [
+    "한양대",
+    "한양대 ERICA",
+    "에리카",
+    "한양대에리카"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "분교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.hanyang.ac.kr",
+   "admissionUrl": "https://goerica.hanyang.ac.kr/"
+  },
+  {
+   "id": "hanil",
+   "name": "한일장신대학교",
+   "aliases": [
+    "한일장신대"
+   ],
+   "kind": "대학교",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.hanil.ac.kr",
+   "admissionUrl": "https://www.hanil.ac.kr/portal/ipsi/main/main.do"
+  },
+  {
+   "id": "uhs",
+   "name": "협성대학교",
+   "aliases": [
+    "협성대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.uhs.ac.kr",
+   "admissionUrl": "http://iphak.uhs.ac.kr/"
+  },
+  {
+   "id": "honam",
+   "name": "호남대학교",
+   "aliases": [
+    "호남대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.honam.ac.kr",
+   "admissionUrl": "https://enter.honam.ac.kr/"
+  },
+  {
+   "id": "htus",
+   "name": "호남신학대학교",
+   "aliases": [
+    "호남신대",
+    "호남신학대"
+   ],
+   "kind": "대학교",
+   "region": "광주",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "광주"
+    }
+   ],
+   "homepageUrl": "http://www.htus.ac.kr",
+   "admissionUrl": "http://ipsi.htus.ac.kr/"
+  },
+  {
+   "id": "hoseo",
+   "name": "호서대학교",
+   "aliases": [
+    "호서대"
+   ],
+   "kind": "대학교",
+   "region": "충남",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "충남"
+    }
+   ],
+   "homepageUrl": "http://www.hoseo.ac.kr",
+   "admissionUrl": "https://ipsi.hoseo.ac.kr/"
+  },
+  {
+   "id": "howon",
+   "name": "호원대학교",
+   "aliases": [
+    "호원대"
+   ],
+   "kind": "산업대학",
+   "region": "전북",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "전북"
+    }
+   ],
+   "homepageUrl": "http://www.howon.ac.kr",
+   "admissionUrl": "https://www.howon.ac.kr/web/_admission/"
+  },
+  {
+   "id": "hongik",
+   "name": "홍익대학교",
+   "aliases": [
+    "홍익대",
+    "홍대"
+   ],
+   "kind": "대학교",
+   "region": "서울",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "서울"
+    },
+    {
+     "name": "제2캠퍼스",
+     "region": "세종"
+    }
+   ],
+   "homepageUrl": "http://www.hongik.ac.kr/",
+   "admissionUrl": "https://www.hongik.ac.kr/kr/admission/notice-admission.do"
+  },
+  {
+   "id": "hsmu",
+   "name": "화성의과학대학교",
+   "aliases": [
+    "화성의과학대"
+   ],
+   "kind": "대학교",
+   "region": "경기",
+   "campuses": [
+    {
+     "name": "본교",
+     "region": "경기"
+    }
+   ],
+   "homepageUrl": "http://www.hsmu.ac.kr/",
+   "admissionUrl": "https://www.hsmu.ac.kr/admission/main/index.do"
+  }
+ ]
+}

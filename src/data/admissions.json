@@ -1,0 +1,1872 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-23",
+  "scope": "2028학년도 수시 학생부교과·학생부종합·과학기술원 전형 중 물리학 계열. 기회균형, 고른기회, 농어촌, 논술, 특기자, 정시, 계약학과는 조사하지 않음",
+  "pageNote": "page는 PDF 파일의 쪽 순서(표지 = 1)",
+  "sources": {
+    "snu-2028": {
+      "kind": "plan",
+      "publisher": "서울대학교 입학본부",
+      "title": "2028학년도 대학 신입학생 입학전형 시행계획",
+      "academicYear": 2028,
+      "url": "https://admission.snu.ac.kr/undergraduate/notice?md=v&bbsidx=168854",
+      "checkedAt": "2026-12-23"
+    },
+    "yonsei-2028": {
+      "kind": "plan",
+      "publisher": "연세대학교 입학처",
+      "title": "2028학년도 연세대학교 입학전형 시행계획(서울캠퍼스)",
+      "academicYear": 2028,
+      "url": "https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf",
+      "checkedAt": "2026-12-23"
+    },
+    "korea-2028": {
+      "kind": "plan",
+      "publisher": "고려대학교 입학처",
+      "title": "2028학년도 고려대학교(서울) 입학전형시행계획(2026.04.)",
+      "academicYear": 2028,
+      "url": "https://oku.korea.ac.kr/oku/cms/FR_BBS_CON/BoardView.do?MENU_ID=750&CONTENTS_NO=&SITE_NO=2&BOARD_SEQ=5&BBS_SEQ=1791",
+      "checkedAt": "2026-12-23"
+    },
+    "sogang-2028": {
+      "kind": "plan",
+      "publisher": "서강대학교 입학처",
+      "title": "2028학년도 신입학 전형시행계획(2026.04.30.)",
+      "academicYear": 2028,
+      "url": "https://admission.sogang.ac.kr/upload/GUIDES/20260430161704MS56GA.pdf",
+      "checkedAt": "2026-12-23"
+    },
+    "skku-2028": {
+      "kind": "plan",
+      "publisher": "성균관대학교 입학처",
+      "title": "2028학년도 성균관대학교 입학전형 시행계획",
+      "academicYear": 2028,
+      "url": "https://admission.skku.edu/admission/html/ipsi/noticeView.html?idx=59465",
+      "checkedAt": "2026-12-23"
+    },
+    "hanyang-2028": {
+      "kind": "plan",
+      "publisher": "한양대학교 입학처",
+      "title": "2028학년도 한양대학교 신입학 전형계획(4.30.)",
+      "academicYear": 2028,
+      "url": "https://site.hanyang.ac.kr/documents/11081467/664542580/2028%ED%95%99%EB%85%84%EB%8F%84+%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90+%EC%8B%A0%EC%9E%85%ED%95%99+%EC%A0%84%ED%98%95%EA%B3%84%ED%9A%8D(4.30.).pdf/76d2915e-2d98-32dd-191f-f61e5d458b3d?t=1777512208890",
+      "checkedAt": "2026-12-23"
+    },
+    "cau-2028": {
+      "kind": "plan",
+      "publisher": "중앙대학교 입학처",
+      "title": "2028학년도 중앙대학교 입학전형시행계획",
+      "academicYear": 2028,
+      "url": "https://admission.cau.ac.kr/detail.do?menuurl=n5%2FP1yX8Zyh%2Fvtvla1KeyA%3D%3D&board_seq=3310&pageNo=1&categoryid=65",
+      "checkedAt": "2026-12-23"
+    },
+    "khu-2028": {
+      "kind": "plan",
+      "publisher": "경희대학교 입학처",
+      "title": "2028학년도 경희대학교 대학입학전형시행계획(안)",
+      "academicYear": 2028,
+      "url": "https://kr.object.gov-ncloudstorage.com/khuiphakstorage/upload/20260429032446325_2028%ED%95%99%EB%85%84%EB%8F%84%20%EA%B2%BD%ED%9D%AC%EB%8C%80%ED%95%99%EA%B5%90%20%EB%8C%80%ED%95%99%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95%EA%B3%84%ED%9A%8D%28%EC%95%88%29.pdf",
+      "landingUrl": "https://iphak.khu.ac.kr/main.do",
+      "checkedAt": "2026-12-23"
+    },
+    "uos-2028": {
+      "kind": "plan",
+      "publisher": "서울시립대학교 입학처",
+      "title": "2028학년도 서울시립대학교 입학전형 시행계획",
+      "academicYear": 2028,
+      "url": "https://admission.uos.ac.kr/admissionNew/noticeBoard/view.do?seq=1300&list_id=OB1&sort=1&menuid=2002004001000000000",
+      "checkedAt": "2026-12-23"
+    },
+    "konkuk-2028": {
+      "kind": "plan",
+      "publisher": "건국대학교 입학처",
+      "title": "2028학년도 입학전형 시행계획(2026. 5. 26. 수정)",
+      "academicYear": 2028,
+      "url": "https://admission.konkuk.ac.kr/bbs/admission/6282/1201658/artclView.do?layout=unknown",
+      "checkedAt": "2026-12-23"
+    },
+    "postech-2028": {
+      "kind": "plan",
+      "publisher": "POSTECH 입학팀",
+      "title": "2028학년도 대학 입학전형 시행계획(2026년 3월)",
+      "academicYear": 2028,
+      "url": "https://adm-u.postech.ac.kr/wp-content/uploads/2026/03/2028%ED%95%99%EB%85%84%EB%8F%84_POSTECH_%EB%8C%80%ED%95%99%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95_%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D_%ED%86%B5%ED%95%A9.pdf",
+      "landingUrl": "https://adm-u.postech.ac.kr/admission-helper/notices/?pi=794",
+      "checkedAt": "2026-12-23"
+    },
+    "unist-2028": {
+      "kind": "plan",
+      "publisher": "UNIST 입학처",
+      "title": "2028학년도 대학입학전형 시행계획",
+      "academicYear": 2028,
+      "url": "https://adm-u.unist.ac.kr/admission/community/etc.do?mode=view&articleNo=280136",
+      "checkedAt": "2026-12-23"
+    },
+    "gist-2028": {
+      "kind": "plan",
+      "publisher": "GIST 입학학생처",
+      "title": "2028학년도 GIST 입학전형 안내(2026. 4.)",
+      "academicYear": 2028,
+      "url": "https://www.gist.ac.kr/uadm/html/sub03/0301.html?mode=V&no=221389&GotoPage=1",
+      "checkedAt": "2026-12-23"
+    },
+    "dgist-2028": {
+      "kind": "plan",
+      "publisher": "DGIST 입학팀",
+      "title": "2028학년도 학부 입학전형 시행 계획",
+      "academicYear": 2028,
+      "url": "https://www.dgist.ac.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000162410Lg8&fileSn=0",
+      "landingUrl": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000057/list.do",
+      "checkedAt": "2026-12-23"
+    },
+    "yonsei-2026-result": {
+      "kind": "result",
+      "publisher": "연세대학교 입학처",
+      "title": "2026학년도 수시모집 대입선발결과",
+      "academicYear": 2026,
+      "url": "https://admission.yonsei.ac.kr/seoul/admission/html/counsel/dataView.asp?BBS_NO=3492&s_code=BBS_SUBJECT&s_data=&s_page=1",
+      "checkedAt": "2026-12-23"
+    },
+    "sogang-2026-result": {
+      "kind": "result",
+      "publisher": "서강대학교 입학처",
+      "title": "2026학년도 서강대학교 입시결과(수시)",
+      "academicYear": 2026,
+      "url": "https://admission.sogang.ac.kr/upload/GUIDES/20260602150120JNQJPH.pdf",
+      "checkedAt": "2026-12-23"
+    },
+    "skku-2026-result": {
+      "kind": "result",
+      "publisher": "성균관대학교 입학처",
+      "title": "2026학년도 대입전형 결과(2026.12.01.)",
+      "academicYear": 2026,
+      "url": "https://admission.skku.edu/admission/html/ipsi/resultView.html?idx=59463",
+      "checkedAt": "2026-12-23"
+    },
+    "hanyang-2026-result": {
+      "kind": "result",
+      "publisher": "한양대학교 입학처",
+      "title": "2024-2026 전형별 입시결과(2027년 입시결과 가이드북)",
+      "academicYear": 2026,
+      "url": "https://go.hanyang.ac.kr/web/result/result.do?m_type=SUSI",
+      "checkedAt": "2026-12-23"
+    },
+    "cau-2026-result": {
+      "kind": "result",
+      "publisher": "중앙대학교 입학처",
+      "title": "2026학년도 수시모집 입시결과(2027 비카우스 뉴스)",
+      "academicYear": 2026,
+      "url": "https://admission.cau.ac.kr/files/2027/becaus_news_s_2027.pdf",
+      "checkedAt": "2026-12-23"
+    },
+    "khu-2026-result": {
+      "kind": "result",
+      "publisher": "경희대학교 입학처",
+      "title": "2026학년도 입학전형 통계자료",
+      "academicYear": 2026,
+      "url": "https://iphak.khu.ac.kr/detail.do?menuurl=CQ%2BtdVujMr8ZrNNooONqJw%3D%3D&board_seq=17321",
+      "checkedAt": "2026-12-23"
+    },
+    "uos-2026-result": {
+      "kind": "result",
+      "publisher": "서울시립대학교 입학처",
+      "title": "2026학년도 수시모집 전형별 성적 통계 자료",
+      "academicYear": 2026,
+      "url": "https://admission.uos.ac.kr/admissionNew/freeBoard/view.do?list_id=K7&seq=35&sort=1&pageIndex=1&menuid=2002001009000000000",
+      "checkedAt": "2026-12-23"
+    },
+    "konkuk-2026-result": {
+      "kind": "result",
+      "publisher": "건국대학교 입학처",
+      "title": "2026학년도 건국대학교 입시결과(2026.04.30.)",
+      "academicYear": 2026,
+      "url": "https://admission.konkuk.ac.kr/bbs/admission/6290/1195099/artclView.do",
+      "checkedAt": "2026-12-23"
+    }
+  },
+  "tracks": [
+    {
+      "id": "snu-1",
+      "universityId": "snu",
+      "unit": "물리·천문학부 물리학전공",
+      "campus": null,
+      "track": "지역균형전형",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 9,
+      "elements": "1단계 서류평가 100점(3배수), 2단계 1단계 성적 70점 + 면접 30점",
+      "minimum": {
+        "status": "none",
+        "text": "전 모집단위에서 수능 최저학력기준(수능 응시영역기준 포함)을 적용하지 않음",
+        "rule": null,
+        "page": 8,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "snu-2028",
+      "page": 8,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 고교별 3명 이내"
+      ]
+    },
+    {
+      "id": "snu-2",
+      "universityId": "snu",
+      "unit": "물리·천문학부 물리학전공",
+      "campus": null,
+      "track": "일반전형",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 21,
+      "elements": "1단계 서류평가 100점(2배수), 2단계 1단계 성적 50점 + 면접 50점",
+      "minimum": {
+        "status": "none",
+        "text": "전 모집단위에서 수능 최저학력기준(수능 응시영역기준 포함)을 적용하지 않음",
+        "rule": null,
+        "page": 9,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "snu-2028",
+      "page": 9,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "yonsei-1",
+      "universityId": "yonsei",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "추천형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 5,
+      "elements": "1단계 학생부교과 100(5배수), 2단계 학생부교과 80 + 서류평가 20",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 사회탐구, 과학탐구 중 2개 과목 등급 합 5 이내(수학 포함), 영어 3등급 이내, 한국사 4등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "사회탐구",
+            "과학탐구"
+          ],
+          "inquiry": "separate",
+          "count": 2,
+          "sumMax": 5,
+          "required": [
+            "수학"
+          ],
+          "limits": {
+            "영어": 3,
+            "한국사": 4
+          }
+        },
+        "page": 16,
+        "notes": []
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "전 과목. 공통·일반·진로 선택은 등급점수 70% + 성취도 30%, 융합 선택과 체육·예술/과학탐구실험은 감점 요소",
+        "groups": null,
+        "computable": true,
+        "page": 15,
+        "notes": [
+          "성취도 30%는 이 앱에서 계산하지 못해 석차등급 평균만 비교함"
+        ]
+      },
+      "result": {
+        "sourceId": "yonsei-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부교과[추천형]",
+        "unit": "물리학과",
+        "cut50": 1.12,
+        "cut70": 1.12,
+        "average": null,
+        "basis": "최종등록자 학생부 교과등급",
+        "page": 1,
+        "notes": []
+      },
+      "sourceId": "yonsei-2028",
+      "page": 15,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 고교별 최대 10명"
+      ]
+    },
+    {
+      "id": "yonsei-2",
+      "universityId": "yonsei",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "종합인재형",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 5,
+      "elements": "1단계 서류평가 100(4배수), 2단계 서류평가 70 + 면접평가 30",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 사회탐구, 과학탐구 중 2개 과목 등급 합 5 이내(수학 포함), 영어 3등급 이내, 한국사 4등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "사회탐구",
+            "과학탐구"
+          ],
+          "inquiry": "separate",
+          "count": 2,
+          "sumMax": 5,
+          "required": [
+            "수학"
+          ],
+          "limits": {
+            "영어": 3,
+            "한국사": 4
+          }
+        },
+        "page": 17,
+        "notes": []
+      },
+      "subjects": null,
+      "result": {
+        "sourceId": "yonsei-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부종합[활동우수형]",
+        "unit": "물리학과",
+        "cut50": 1.46,
+        "cut70": 1.58,
+        "average": null,
+        "basis": "최종등록자 학생부 교과등급",
+        "page": 1,
+        "notes": [
+          "2026학년도 활동우수형의 결과. 2028학년도에 전형 이름과 방법이 바뀜"
+        ]
+      },
+      "sourceId": "yonsei-2028",
+      "page": 17,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "yonsei-3",
+      "universityId": "yonsei",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "탐구인재형(일반)",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 4,
+      "elements": "1단계 서류평가 100(4배수), 2단계 서류평가 60 + 면접평가 40",
+      "minimum": {
+        "status": "none",
+        "text": "적용하지 않음",
+        "rule": null,
+        "page": 18,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "yonsei-2028",
+      "page": 18,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "2028학년도 전형 개편으로 비교할 과거 결과가 없음"
+      ]
+    },
+    {
+      "id": "korea-1",
+      "universityId": "korea",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "학교추천전형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 8,
+      "elements": "학생부(교과) 80% + 서류 20%",
+      "minimum": {
+        "status": "none",
+        "text": "인문·자연계열(의학과 제외): 적용하지 않음",
+        "rule": null,
+        "page": 12,
+        "notes": []
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "전 교과. 원점수, 평균, 석차등급(또는 성취도)이 기재된 모든 과목. 3학년 1학기까지",
+        "groups": null,
+        "computable": true,
+        "page": 11,
+        "notes": []
+      },
+      "result": null,
+      "sourceId": "korea-2028",
+      "page": 11,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 고교별 최대 12명"
+      ]
+    },
+    {
+      "id": "korea-2",
+      "universityId": "korea",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "학업우수전형",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 9,
+      "elements": "1단계 서류 100%(5배수), 2단계 1단계 성적 80% + 면접 20%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 탐구(상위 1과목) 4개 영역 등급의 합이 9 이내 및 한국사 4등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 4,
+          "sumMax": 9,
+          "required": [],
+          "limits": {
+            "한국사": 4
+          }
+        },
+        "page": 13,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "korea-2028",
+      "page": 13,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "korea-3",
+      "universityId": "korea",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "계열적합전형",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 6,
+      "elements": "서류 100%",
+      "minimum": {
+        "status": "none",
+        "text": "적용하지 않음",
+        "rule": null,
+        "page": 14,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "korea-2028",
+      "page": 14,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "sogang-1",
+      "universityId": "sogang",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "지역균형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 6,
+      "elements": "교과 90%(석차등급 80% + 성취도 10%) + 출결 10%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 탐구(1과목) 4개 영역 중 3개 영역 각 3등급 이내이고 한국사 4등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 3,
+          "eachMax": 3,
+          "required": [],
+          "limits": {
+            "한국사": 4
+          }
+        },
+        "page": 10,
+        "notes": []
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "체육·예술 과목을 제외한 전 과목",
+        "groups": null,
+        "computable": true,
+        "page": 28,
+        "notes": [
+          "앱의 교과군에는 체육·예술이 따로 없음"
+        ]
+      },
+      "result": {
+        "sourceId": "sogang-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부교과(지역균형)",
+        "unit": "물리학과",
+        "cut50": 1.5,
+        "cut70": 1.53,
+        "average": null,
+        "basis": "최종등록자 석차등급 평균, 전 과목",
+        "page": 1,
+        "notes": []
+      },
+      "sourceId": "sogang-2028",
+      "page": 10,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 인원 제한 없음"
+      ]
+    },
+    {
+      "id": "sogang-2",
+      "universityId": "sogang",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "일반Ⅰ",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 14,
+      "elements": "서류평가 100%",
+      "minimum": {
+        "status": "none",
+        "text": "적용하지 않음",
+        "rule": null,
+        "page": 11,
+        "notes": []
+      },
+      "subjects": null,
+      "result": {
+        "sourceId": "sogang-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부종합(일반)",
+        "unit": "물리학과",
+        "cut50": 3.05,
+        "cut70": 3.19,
+        "average": null,
+        "basis": "최종등록자 석차등급 평균, 전 과목",
+        "page": 2,
+        "notes": [
+          "2026학년도에는 일반전형 하나였음"
+        ]
+      },
+      "sourceId": "sogang-2028",
+      "page": 11,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "skku-1",
+      "universityId": "skku",
+      "unit": "자연과학계열",
+      "campus": null,
+      "track": "추천인재",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 20,
+      "elements": "학생부 100%(정량 70% + 정성 30%)",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 사회탐구, 과학탐구 5개 영역(과목) 중 3개 등급합 7등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "사회탐구",
+            "과학탐구"
+          ],
+          "inquiry": "separate",
+          "count": 3,
+          "sumMax": 7,
+          "required": [],
+          "limits": {}
+        },
+        "page": 24,
+        "notes": [
+          "필수 응시: 국어, 수학, 영어, 사회·과학탐구, 한국사(한국사 등급 조건은 없음)"
+        ]
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "원점수, 평균, 석차등급이 모두 기재된 전 교과. 공통과목 35% + 선택과목 35% + 정성평가 30%. 3학년 1학기까지",
+        "groups": null,
+        "computable": true,
+        "page": 23,
+        "notes": [
+          "공통과목과 선택과목을 따로 반영하지만 앱에서는 전 과목 평균으로 비교함"
+        ]
+      },
+      "result": {
+        "sourceId": "skku-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부교과(학교장추천)",
+        "unit": "자연과학계열",
+        "cut50": 1.38,
+        "cut70": 1.44,
+        "average": null,
+        "basis": "최종등록자 학생부 교과성적",
+        "page": 7,
+        "notes": []
+      },
+      "sourceId": "skku-2028",
+      "page": 23,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "1학년 뒤 물리학과 등 7개 학과 중 진입하는 모집단위",
+        "학교장 추천, 인원 제한 없음"
+      ]
+    },
+    {
+      "id": "skku-2",
+      "universityId": "skku",
+      "unit": "물리학과(전공예약)",
+      "campus": null,
+      "track": "추천인재",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 6,
+      "elements": "학생부 100%(정량 70% + 정성 30%)",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 사회탐구, 과학탐구 5개 영역(과목) 중 3개 등급합 7등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "사회탐구",
+            "과학탐구"
+          ],
+          "inquiry": "separate",
+          "count": 3,
+          "sumMax": 7,
+          "required": [],
+          "limits": {}
+        },
+        "page": 24,
+        "notes": [
+          "필수 응시: 국어, 수학, 영어, 사회·과학탐구, 한국사(한국사 등급 조건은 없음)"
+        ]
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "원점수, 평균, 석차등급이 모두 기재된 전 교과. 공통과목 35% + 선택과목 35% + 정성평가 30%. 3학년 1학기까지",
+        "groups": null,
+        "computable": true,
+        "page": 23,
+        "notes": [
+          "공통과목과 선택과목을 따로 반영하지만 앱에서는 전 과목 평균으로 비교함"
+        ]
+      },
+      "result": {
+        "sourceId": "skku-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부교과(학교장추천)",
+        "unit": "물리학과",
+        "cut50": 1.65,
+        "cut70": 1.66,
+        "average": null,
+        "basis": "최종등록자 학생부 교과성적",
+        "page": 7,
+        "notes": []
+      },
+      "sourceId": "skku-2028",
+      "page": 23,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 인원 제한 없음"
+      ]
+    },
+    {
+      "id": "skku-3",
+      "universityId": "skku",
+      "unit": "자연과학계열",
+      "campus": null,
+      "track": "융합인재",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 34,
+      "elements": "학생부 100%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 사회탐구, 과학탐구 5개 영역(과목) 중 3개 등급합 6등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "사회탐구",
+            "과학탐구"
+          ],
+          "inquiry": "separate",
+          "count": 3,
+          "sumMax": 6,
+          "required": [],
+          "limits": {}
+        },
+        "page": 17,
+        "notes": [
+          "필수 응시: 국어, 수학, 영어, 사회·과학탐구, 한국사(한국사 등급 조건은 없음)"
+        ]
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "skku-2028",
+      "page": 17,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처 2026학년도 결과에 종합전형 등급이 없음"
+      ]
+    },
+    {
+      "id": "skku-4",
+      "universityId": "skku",
+      "unit": "자연과학계열",
+      "campus": null,
+      "track": "탐구인재",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 23,
+      "elements": "학생부 100%",
+      "minimum": {
+        "status": "none",
+        "text": "최저학력기준 ×",
+        "rule": null,
+        "page": 14,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "skku-2028",
+      "page": 14,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처 2026학년도 결과에 종합전형 등급이 없음"
+      ]
+    },
+    {
+      "id": "skku-5",
+      "universityId": "skku",
+      "unit": "물리학과(전공예약)",
+      "campus": null,
+      "track": "탐구인재",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 6,
+      "elements": "학생부 100%",
+      "minimum": {
+        "status": "none",
+        "text": "최저학력기준 ×",
+        "rule": null,
+        "page": 14,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "skku-2028",
+      "page": 14,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처 2026학년도 결과에 종합전형 등급이 없음"
+      ]
+    },
+    {
+      "id": "skku-6",
+      "universityId": "skku",
+      "unit": "자연과학계열",
+      "campus": null,
+      "track": "과학인재",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 20,
+      "elements": "1단계 학생부 100, 2단계 학생부 70 + 면접 30",
+      "minimum": {
+        "status": "none",
+        "text": "최저학력기준 ×",
+        "rule": null,
+        "page": 14,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "skku-2028",
+      "page": 14,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처 2026학년도 결과에 종합전형 등급이 없음"
+      ]
+    },
+    {
+      "id": "hanyang-1",
+      "universityId": "hanyang",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "추천형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 9,
+      "elements": "학생부교과 60% + 학생부종합평가 40%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 탐구(상위 1개 과목) 중 3개 영역(수학 포함) 각 3등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 3,
+          "eachMax": 3,
+          "required": [
+            "수학"
+          ],
+          "limits": {}
+        },
+        "page": 13,
+        "notes": [
+          "필수 응시: 국어, 수학, 영어, 사회, 과학, 한국사(한국사 등급 조건은 없음)"
+        ]
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "국어, 영어, 수학, 사회, 과학, 한국사 중 석차등급이 기재된 전 과목",
+        "groups": [
+          "국어",
+          "영어",
+          "수학",
+          "사회",
+          "과학"
+        ],
+        "computable": true,
+        "page": 34,
+        "notes": []
+      },
+      "result": {
+        "sourceId": "hanyang-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부교과(추천형)",
+        "unit": "물리학과",
+        "cut50": null,
+        "cut70": null,
+        "average": 1.54,
+        "basis": "최종등록자 내신등급 평균: 국어, 영어, 수학, 사회(한국사 포함), 과학",
+        "page": 5,
+        "notes": [
+          "입학처가 50%·70% 컷을 공개하지 않고 평균만 공개함"
+        ]
+      },
+      "sourceId": "hanyang-2028",
+      "page": 13,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 인원 제한 없음"
+      ]
+    },
+    {
+      "id": "hanyang-2",
+      "universityId": "hanyang",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "학업형",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 10,
+      "elements": "학생부종합평가 100%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 사회, 과학 중 3개 영역(수학 포함) 등급합 7 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "사회탐구",
+            "과학탐구"
+          ],
+          "inquiry": "separate",
+          "count": 3,
+          "sumMax": 7,
+          "required": [
+            "수학"
+          ],
+          "limits": {}
+        },
+        "page": 14,
+        "notes": [
+          "필수 응시: 국어, 수학, 영어, 사회, 과학, 한국사(한국사 등급 조건은 없음)"
+        ]
+      },
+      "subjects": null,
+      "result": {
+        "sourceId": "hanyang-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부종합(서류형)",
+        "unit": "물리학과",
+        "cut50": null,
+        "cut70": null,
+        "average": 2.53,
+        "basis": "최종등록자 내신등급 평균",
+        "page": 7,
+        "notes": [
+          "2026학년도 서류형의 결과. 서류형은 2028학년도에 폐지되고 학업형으로 합쳐짐",
+          "입학처가 평균만 공개함"
+        ]
+      },
+      "sourceId": "hanyang-2028",
+      "page": 14,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "cau-1",
+      "universityId": "cau",
+      "unit": "물리학과",
+      "campus": "서울",
+      "track": "지역균형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 5,
+      "elements": "학생부 100%(교과 90% + 출결 10%)",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 사탐, 과탐 중 3개 영역 등급 합 7 이내, 한국사 4등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "사회탐구",
+            "과학탐구"
+          ],
+          "inquiry": "separate",
+          "count": 3,
+          "sumMax": 7,
+          "required": [],
+          "limits": {
+            "한국사": 4
+          }
+        },
+        "page": 15,
+        "notes": [
+          "영어 2등급 누적 비율이 20% 미만이면 1·2등급을 1등급으로 본다. 수능 뒤에 정해지는 조건이라 계산에 넣지 않음"
+        ]
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "석차등급이 산출되는 전 교과의 전 과목",
+        "groups": null,
+        "computable": true,
+        "page": 15,
+        "notes": []
+      },
+      "result": {
+        "sourceId": "cau-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "지역균형",
+        "unit": "자연과학대학(단과대학 단위)",
+        "cut50": 1.57,
+        "cut70": 1.59,
+        "average": null,
+        "basis": "등록자 교과등급",
+        "page": 2,
+        "notes": [
+          "2026학년도에는 물리학과가 아니라 자연과학대학 단위로 선발함"
+        ]
+      },
+      "sourceId": "cau-2028",
+      "page": 15,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 고교별 20명 이내",
+        "2028년 졸업예정자, 최소 이수과목 요건은 모집요강에서 공지"
+      ]
+    },
+    {
+      "id": "cau-2",
+      "universityId": "cau",
+      "unit": "물리학과",
+      "campus": "서울",
+      "track": "탐구하는 학종(Core)",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 7,
+      "elements": "1단계 서류 100%(6배수), 2단계 1단계 성적 60% + 면접 40%",
+      "minimum": {
+        "status": "none",
+        "text": "없음",
+        "rule": null,
+        "page": 16,
+        "notes": []
+      },
+      "subjects": null,
+      "result": {
+        "sourceId": "cau-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "CAU탐구형인재",
+        "unit": "물리학과",
+        "cut50": 2.18,
+        "cut70": 2.23,
+        "average": null,
+        "basis": "등록자 교과등급",
+        "page": 2,
+        "notes": [
+          "2026학년도 CAU탐구형인재의 결과. 전형 이름이 바뀜"
+        ]
+      },
+      "sourceId": "cau-2028",
+      "page": 16,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "cau-3",
+      "universityId": "cau",
+      "unit": "물리학과",
+      "campus": "서울",
+      "track": "모두의 학종(All)",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 5,
+      "elements": "1단계 서류 100%(6배수), 2단계 1단계 성적 60% + 면접 40%",
+      "minimum": {
+        "status": "none",
+        "text": "없음",
+        "rule": null,
+        "page": 17,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "cau-2028",
+      "page": 17,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "2026학년도 CAU융합형인재에서 물리학과를 뽑지 않아 결과가 없음"
+      ]
+    },
+    {
+      "id": "khu-1",
+      "universityId": "khu",
+      "unit": "물리학과",
+      "campus": "서울",
+      "track": "지역균형전형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 6,
+      "elements": "학생부 교과·비교과 70% + 교과종합평가 30%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 통합사회/통합과학(상위 1과목) 중 2개 영역 등급의 합이 5 이내이고, 한국사 5등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 2,
+          "sumMax": 5,
+          "required": [],
+          "limits": {
+            "한국사": 5
+          }
+        },
+        "page": 22,
+        "notes": []
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 과학, 한국사1·2의 전체 과목",
+        "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "computable": true,
+        "page": 57,
+        "notes": [
+          "한국사1·2도 반영함. 앱에서 한국사는 사회 교과군이라 과목 이름으로 찾아야 함"
+        ]
+      },
+      "result": {
+        "sourceId": "khu-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부교과(지역균형전형)",
+        "unit": "물리학과",
+        "cut50": 1.58,
+        "cut70": 1.62,
+        "average": null,
+        "basis": "최종등록자 등급: 국어, 영어, 수학, 사회, 과학, 한국사 전 과목 평균",
+        "page": 5,
+        "notes": [
+          "2026학년도에는 사회 교과도 반영했음"
+        ]
+      },
+      "sourceId": "khu-2028",
+      "page": 22,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 인원 제한 없음",
+        "시행계획 제목이 (안)이며 원서접수 전에 바뀔 수 있다고 적혀 있음"
+      ]
+    },
+    {
+      "id": "khu-2",
+      "universityId": "khu",
+      "unit": "물리학과",
+      "campus": "서울",
+      "track": "네오르네상스전형(면접형)",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 9,
+      "elements": "1단계 서류평가 100%, 2단계 1단계 성적 70% + 면접 30%",
+      "minimum": {
+        "status": "none",
+        "text": "최저학력기준 X",
+        "rule": null,
+        "page": 19,
+        "notes": []
+      },
+      "subjects": null,
+      "result": {
+        "sourceId": "khu-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부종합(네오르네상스전형)",
+        "unit": "물리학과",
+        "cut50": 1.89,
+        "cut70": 2.05,
+        "average": null,
+        "basis": "최종등록자 등급: 국어, 영어, 수학, 과학 전 과목 평균",
+        "page": 9,
+        "notes": []
+      },
+      "sourceId": "khu-2028",
+      "page": 20,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "시행계획 제목이 (안)이며 원서접수 전에 바뀔 수 있다고 적혀 있음"
+      ]
+    },
+    {
+      "id": "khu-3",
+      "universityId": "khu",
+      "unit": "물리학과",
+      "campus": "서울",
+      "track": "네오르네상스전형(서류형)",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 4,
+      "elements": "서류평가 100%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 통합사회/통합과학(상위 1과목) 중 2개 영역 등급의 합이 5 이내이고, 한국사 5등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 2,
+          "sumMax": 5,
+          "required": [],
+          "limits": {
+            "한국사": 5
+          }
+        },
+        "page": 28,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "khu-2028",
+      "page": 28,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "2028학년도에 새로 생겨 비교할 과거 결과가 없음",
+        "시행계획 제목이 (안)이며 원서접수 전에 바뀔 수 있다고 적혀 있음"
+      ]
+    },
+    {
+      "id": "khu-4",
+      "universityId": "khu",
+      "unit": "응용물리학과",
+      "campus": "국제",
+      "track": "지역균형전형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 3,
+      "elements": "학생부 교과·비교과 70% + 교과종합평가 30%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 통합사회/통합과학(상위 1과목) 중 2개 영역 등급의 합이 5 이내이고, 한국사 5등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 2,
+          "sumMax": 5,
+          "required": [],
+          "limits": {
+            "한국사": 5
+          }
+        },
+        "page": 22,
+        "notes": []
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 과학, 한국사1·2의 전체 과목",
+        "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학"
+        ],
+        "computable": true,
+        "page": 57,
+        "notes": [
+          "한국사1·2도 반영함. 앱에서 한국사는 사회 교과군이라 과목 이름으로 찾아야 함"
+        ]
+      },
+      "result": {
+        "sourceId": "khu-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부교과(지역균형전형)",
+        "unit": "응용물리학과",
+        "cut50": 1.85,
+        "cut70": 1.92,
+        "average": null,
+        "basis": "최종등록자 등급: 국어, 영어, 수학, 사회, 과학, 한국사 전 과목 평균",
+        "page": 6,
+        "notes": [
+          "2026학년도에는 사회 교과도 반영했음"
+        ]
+      },
+      "sourceId": "khu-2028",
+      "page": 22,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 인원 제한 없음",
+        "시행계획 제목이 (안)이며 원서접수 전에 바뀔 수 있다고 적혀 있음"
+      ]
+    },
+    {
+      "id": "khu-5",
+      "universityId": "khu",
+      "unit": "응용물리학과",
+      "campus": "국제",
+      "track": "네오르네상스전형(면접형)",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 3,
+      "elements": "1단계 서류평가 100%, 2단계 1단계 성적 70% + 면접 30%",
+      "minimum": {
+        "status": "none",
+        "text": "최저학력기준 X",
+        "rule": null,
+        "page": 19,
+        "notes": []
+      },
+      "subjects": null,
+      "result": {
+        "sourceId": "khu-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부종합(네오르네상스전형)",
+        "unit": "응용물리학과",
+        "cut50": 1.87,
+        "cut70": 1.91,
+        "average": null,
+        "basis": "최종등록자 등급: 국어, 영어, 수학, 과학 전 과목 평균",
+        "page": 10,
+        "notes": []
+      },
+      "sourceId": "khu-2028",
+      "page": 20,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "시행계획 제목이 (안)이며 원서접수 전에 바뀔 수 있다고 적혀 있음"
+      ]
+    },
+    {
+      "id": "khu-6",
+      "universityId": "khu",
+      "unit": "응용물리학과",
+      "campus": "국제",
+      "track": "네오르네상스전형(서류형)",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 2,
+      "elements": "서류평가 100%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 통합사회/통합과학(상위 1과목) 중 2개 영역 등급의 합이 5 이내이고, 한국사 5등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 2,
+          "sumMax": 5,
+          "required": [],
+          "limits": {
+            "한국사": 5
+          }
+        },
+        "page": 28,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "khu-2028",
+      "page": 28,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "2028학년도에 새로 생겨 비교할 과거 결과가 없음",
+        "시행계획 제목이 (안)이며 원서접수 전에 바뀔 수 있다고 적혀 있음"
+      ]
+    },
+    {
+      "id": "uos-1",
+      "universityId": "uos",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "지역균형선발전형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 3,
+      "elements": "학생부 교과 60% + 서류평가 40%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 탐구(사회/과학 중 상위 1과목) 중 3개 영역 등급합 7 이내 및 한국사 4등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 3,
+          "sumMax": 7,
+          "required": [],
+          "limits": {
+            "한국사": 4
+          }
+        },
+        "page": 6,
+        "notes": []
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "석차등급으로 평가된 전 학년, 전 과목",
+        "groups": null,
+        "computable": true,
+        "page": 6,
+        "notes": []
+      },
+      "result": {
+        "sourceId": "uos-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "지역균형선발전형",
+        "unit": "물리학과",
+        "cut50": null,
+        "cut70": null,
+        "average": 1.72,
+        "basis": "최종등록자 학생부 전 교과 등급 평균",
+        "page": 1,
+        "notes": [
+          "입학처가 50%·70% 컷을 공개하지 않고 평균만 공개함"
+        ]
+      },
+      "sourceId": "uos-2028",
+      "page": 6,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 인원 제한 없음"
+      ]
+    },
+    {
+      "id": "uos-2",
+      "universityId": "uos",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "학생부종합전형",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 7,
+      "elements": "1단계 서류평가 100%(3배수), 2단계 서류평가 50% + 면접평가 50%",
+      "minimum": {
+        "status": "none",
+        "text": "없음",
+        "rule": null,
+        "page": 6,
+        "notes": []
+      },
+      "subjects": null,
+      "result": {
+        "sourceId": "uos-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부종합전형Ⅰ",
+        "unit": "물리학과",
+        "cut50": null,
+        "cut70": null,
+        "average": 2.03,
+        "basis": "최종등록자 전 과목 평균등급",
+        "page": 1,
+        "notes": [
+          "입학처가 평균만 공개함"
+        ]
+      },
+      "sourceId": "uos-2028",
+      "page": 6,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "konkuk-1",
+      "universityId": "konkuk",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "KU지역균형",
+      "type": "교과",
+      "academicYear": 2028,
+      "recruits": 8,
+      "elements": "학생부(교과정량) 70% + 학생부(교과정성) 30%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "한국사, 국어, 수학, 영어, 탐구(사탐·과탐 중 상위 1과목) 5개 영역 중 3개 등급 합 8 이내",
+        "rule": {
+          "pool": [
+            "한국사",
+            "국어",
+            "수학",
+            "영어",
+            "탐구"
+          ],
+          "inquiry": "best1",
+          "count": 3,
+          "sumMax": 8,
+          "required": [],
+          "limits": {}
+        },
+        "page": 18,
+        "notes": [
+          "모든 반영 영역에 응시해야 함",
+          "한국사 등급도 3개 영역에 고를 수 있음"
+        ]
+      },
+      "subjects": {
+        "status": "confirmed",
+        "text": "국어, 수학, 영어, 과학, 사회, 한국사의 공통·일반선택·진로선택 과목 중 상위 20개 과목",
+        "groups": [
+          "국어",
+          "수학",
+          "영어",
+          "과학",
+          "사회"
+        ],
+        "computable": false,
+        "page": 47,
+        "notes": [
+          "상위 20개 과목만 반영하고 과목 종류를 구분해야 해서 지금 앱의 입력만으로는 정확히 계산할 수 없음"
+        ]
+      },
+      "result": {
+        "sourceId": "konkuk-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부교과(KU지역균형)",
+        "unit": "물리학과",
+        "cut50": 1.8,
+        "cut70": 1.89,
+        "average": null,
+        "basis": "최종등록자 국어, 수학, 영어, 사회, 과학, 한국사 전 과목 산술평균",
+        "page": 1,
+        "notes": []
+      },
+      "sourceId": "konkuk-2028",
+      "page": 18,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "학교장 추천, 인원 제한 없음"
+      ]
+    },
+    {
+      "id": "konkuk-2",
+      "universityId": "konkuk",
+      "unit": "물리학과",
+      "campus": null,
+      "track": "KU자기추천",
+      "type": "종합",
+      "academicYear": 2028,
+      "recruits": 13,
+      "elements": "1단계 서류 100%(3배수), 2단계 1단계 성적 70% + 면접 30%",
+      "minimum": {
+        "status": "none",
+        "text": "없음",
+        "rule": null,
+        "page": 20,
+        "notes": []
+      },
+      "subjects": null,
+      "result": {
+        "sourceId": "konkuk-2026-result",
+        "academicYear": 2026,
+        "gradeScale": 9,
+        "track": "학생부종합(KU자기추천)",
+        "unit": "물리학과",
+        "cut50": 2.32,
+        "cut70": 2.42,
+        "average": null,
+        "basis": "최종등록자 국어, 수학, 영어, 사회, 과학, 한국사 전 과목 산술평균",
+        "page": 3,
+        "notes": []
+      },
+      "sourceId": "konkuk-2028",
+      "page": 20,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": []
+    },
+    {
+      "id": "kaist-1",
+      "universityId": "kaist",
+      "unit": "무학과(확인 필요)",
+      "campus": null,
+      "track": "2028학년도 전형(확인 필요)",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": null,
+      "elements": null,
+      "minimum": {
+        "status": "unknown",
+        "text": null,
+        "rule": null,
+        "page": null,
+        "notes": [
+          "입학처의 2028학년도 세부 선발계획 원문을 찾지 못함"
+        ]
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": null,
+      "page": null,
+      "checkedAt": "2026-12-23",
+      "status": "unknown",
+      "notes": [
+        "교내 신문은 2028학년도에 특기자전형과 수능우수자전형을 폐지한다고 보도했지만 원문으로 확인하지 못함"
+      ]
+    },
+    {
+      "id": "postech-1",
+      "universityId": "postech",
+      "unit": "단일계열(무학과)",
+      "campus": null,
+      "track": "일반전형Ⅰ",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": 220,
+      "elements": "1단계 서류평가 100%(3.5배수), 2단계 서류평가 40% + 면접평가 60%",
+      "minimum": {
+        "status": "none",
+        "text": "미적용",
+        "rule": null,
+        "page": 3,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "postech-2028",
+      "page": 3,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처에서 공개된 합격자 등급을 찾지 못함"
+      ]
+    },
+    {
+      "id": "postech-2",
+      "universityId": "postech",
+      "unit": "단일계열(무학과)",
+      "campus": null,
+      "track": "일반전형Ⅱ",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": 70,
+      "elements": "1단계 서류평가 100%(3배수), 2단계 서류평가 70% + 면접평가 30%",
+      "minimum": {
+        "status": "confirmed",
+        "text": "수학 영역 등급(A)과 국어/영어/탐구(과학) 영역 중 1개 영역 등급(B)의 합(A+B)이 4등급 이내",
+        "rule": {
+          "pool": [
+            "국어",
+            "수학",
+            "영어",
+            "과학탐구"
+          ],
+          "inquiry": "separate",
+          "count": 2,
+          "sumMax": 4,
+          "required": [
+            "수학"
+          ],
+          "limits": {}
+        },
+        "page": 11,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "postech-2028",
+      "page": 4,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처에서 공개된 합격자 등급을 찾지 못함"
+      ]
+    },
+    {
+      "id": "unist-1",
+      "universityId": "unist",
+      "unit": "이공계열(무학과)",
+      "campus": null,
+      "track": "일반전형",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": 300,
+      "elements": "서류평가 100%",
+      "minimum": {
+        "status": "none",
+        "text": "수시모집에서 대학수학능력시험 최저학력기준 미적용",
+        "rule": null,
+        "page": 4,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "unist-2028",
+      "page": 6,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처에서 공개된 합격자 등급을 찾지 못함"
+      ]
+    },
+    {
+      "id": "unist-2",
+      "universityId": "unist",
+      "unit": "이공계열(무학과)",
+      "campus": null,
+      "track": "탐구우수전형",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": 90,
+      "elements": "1단계 서류평가, 2단계 서류평가 50% + 면접평가 50%",
+      "minimum": {
+        "status": "none",
+        "text": "수시모집에서 대학수학능력시험 최저학력기준 미적용",
+        "rule": null,
+        "page": 4,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "unist-2028",
+      "page": 8,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처에서 공개된 합격자 등급을 찾지 못함"
+      ]
+    },
+    {
+      "id": "gist-1",
+      "universityId": "gist",
+      "unit": "도전탐색과정(무학과)",
+      "campus": null,
+      "track": "일반전형",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": 200,
+      "elements": "1단계 서류 종합평가 100%(4~6배수), 최종 서류평가 50% + 면접평가 50%",
+      "minimum": {
+        "status": "unknown",
+        "text": null,
+        "rule": null,
+        "page": null,
+        "notes": [
+          "시행계획 원문에 수능 최저학력기준 언급이 없어 \"없음\"으로 단정하지 않음"
+        ]
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "gist-2028",
+      "page": 4,
+      "checkedAt": "2026-12-23",
+      "status": "partial",
+      "notes": [
+        "입학처에서 공개된 합격자 등급을 찾지 못함"
+      ]
+    },
+    {
+      "id": "gist-2",
+      "universityId": "gist",
+      "unit": "도전탐색과정(무학과)",
+      "campus": null,
+      "track": "학교장추천전형",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": 65,
+      "elements": "1단계 서류 종합평가 100%(4~6배수), 최종 서류평가 50% + 면접평가 50%",
+      "minimum": {
+        "status": "unknown",
+        "text": null,
+        "rule": null,
+        "page": null,
+        "notes": [
+          "시행계획 원문에 수능 최저학력기준 언급이 없어 \"없음\"으로 단정하지 않음"
+        ]
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "gist-2028",
+      "page": 4,
+      "checkedAt": "2026-12-23",
+      "status": "partial",
+      "notes": [
+        "고교별 최대 2명 추천",
+        "입학처에서 공개된 합격자 등급을 찾지 못함"
+      ]
+    },
+    {
+      "id": "dgist-1",
+      "universityId": "dgist",
+      "unit": "기초학부(무학과)",
+      "campus": null,
+      "track": "일반전형",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": 105,
+      "elements": "서류 100%",
+      "minimum": {
+        "status": "none",
+        "text": "없음",
+        "rule": null,
+        "page": 2,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "dgist-2028",
+      "page": 2,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "입학처에서 공개된 합격자 등급을 찾지 못함"
+      ]
+    },
+    {
+      "id": "dgist-2",
+      "universityId": "dgist",
+      "unit": "기초학부(무학과)",
+      "campus": null,
+      "track": "학교장추천전형",
+      "type": "과기원",
+      "academicYear": 2028,
+      "recruits": 55,
+      "elements": "서류 100%",
+      "minimum": {
+        "status": "none",
+        "text": "없음",
+        "rule": null,
+        "page": 2,
+        "notes": []
+      },
+      "subjects": null,
+      "result": null,
+      "sourceId": "dgist-2028",
+      "page": 2,
+      "checkedAt": "2026-12-23",
+      "status": "confirmed",
+      "notes": [
+        "고교별 최대 2명 추천",
+        "입학처에서 공개된 합격자 등급을 찾지 못함"
+      ]
+    }
+  ]
+}
