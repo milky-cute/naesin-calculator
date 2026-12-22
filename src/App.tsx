@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useState } from 'react'
+import { BreakdownChart } from './components/BreakdownChart'
 import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog'
 import { CourseList } from './components/CourseList'
 import { DataControls } from './components/DataControls'
@@ -18,6 +19,7 @@ import { useTheme } from './theme'
 const SECTIONS = [
   ['summary', '요약'],
   ['input', '입력'],
+  ['breakdown', '비교'],
   ['trend', '추이'],
   ['plan', '예측·목표'],
   ['nine', '환산'],
@@ -120,6 +122,7 @@ export function App() {
         )}
         <Summary courses={data.courses} />
         <CourseList courses={data.courses} dispatch={dispatch} confirm={setConfirmation} />
+        <BreakdownChart courses={data.courses} />
         <TrendChart courses={data.courses} />
         <section id="plan" aria-labelledby="plan-title">
           <h2 id="plan-title">예측·목표</h2>

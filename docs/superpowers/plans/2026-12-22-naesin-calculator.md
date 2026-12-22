@@ -480,6 +480,19 @@ Run: `npm test` / Expected: 구현 전 FAIL, 구현 후 PASS
 
 ---
 
+### Task 9-1: 등급 비교 막대 그래프 (디자인 확인 때 추가된 요청)
+
+**Files:**
+- Create: `src/lib/breakdown.ts`, `src/components/BreakdownChart.tsx`
+- Test: `src/lib/breakdown.test.ts`
+- Modify: `src/App.tsx`, `src/styles.css`
+
+- [ ] 설계 5절 "등급 비교"의 계산을 테스트부터 쓰고 구현한다. 가상 값만 쓴다.
+- [ ] 기존 디자인은 바꾸지 않고 성적 입력과 추이 사이에 구역을 넣는다. 상단 메뉴에 "비교"를 더한다.
+- [ ] Task 9의 네 화면 측정을 다시 하고 캡처를 보여준다.
+
+---
+
 ### Task 10: 배포 스크립트, README, 공개
 
 **Files:**
