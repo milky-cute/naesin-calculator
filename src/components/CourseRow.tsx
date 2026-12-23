@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { CUTS5, gradeFromRank, rankStatus } from '../lib/rankGrade'
 import { parseInteger } from '../lib/storage'
 import { GRADES, GROUPS, type Course, type Grade5, type GradeValue, type SubjectGroup } from '../lib/types'
+import { CreditsField } from './CreditsField'
 import { NumberField } from './NumberField'
 
 export interface Expansion {
@@ -39,9 +40,10 @@ export function CourseRow({ course, expansion, onExpand, onCollapse, onChange, o
           aria-expanded={expansion !== null}
           onClick={() => (expansion ? onCollapse() : onExpand(null))}
         >
-          {label}
-          {hasRank && course.grade !== 'none' && <span className="rank-mark">석차</span>}
+          <span>{label}</span>
         </button>
+        <CreditsField course={label} value={course.credits} onCommit={credits => onChange({ credits })} />
+        {hasRank && course.grade !== 'none' && <span className="rank-mark">석차</span>}
         {!hasRank && course.grade !== 'none' && (
           <button type="button" className="text rank-add" aria-label={`${label} 석차 넣기`} onClick={() => onExpand('rank')}>
             + 석차
@@ -81,12 +83,6 @@ export function CourseRow({ course, expansion, onExpand, onCollapse, onChange, o
             value={course.headcount}
             parse={parseCount}
             onCommit={headcount => onChange({ headcount })}
-          />
-          <NumberField
-            label="학점"
-            value={course.credits}
-            parse={parseCount}
-            onCommit={credits => credits !== null && onChange({ credits })}
           />
           <label className="field">
             <span>교과군</span>
