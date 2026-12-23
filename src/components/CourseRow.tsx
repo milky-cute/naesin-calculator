@@ -16,13 +16,16 @@ interface Props {
   onExpand(focus: Expansion['focus']): void
   onCollapse(): void
   onChange(patch: Partial<Omit<Course, 'id'>>): void
+  isFirst: boolean
+  isLast: boolean
+  onMove(delta: -1 | 1): void
   onRemove(): void
 }
 
 const CHOICES: Exclude<GradeValue, null>[] = [...GRADES, 'none']
 const parseCount = (text: string) => parseInteger(text, 1)
 
-export function CourseRow({ course, expansion, onExpand, onCollapse, onChange, onRemove }: Props) {
+export function CourseRow({ course, expansion, onExpand, onCollapse, onChange, isFirst, isLast, onMove, onRemove }: Props) {
   const label = course.name || '이름 없는 과목'
   const more = useRef<HTMLDivElement>(null)
   const hasRank = !['empty', 'incomplete'].includes(rankStatus(course))
@@ -30,6 +33,17 @@ export function CourseRow({ course, expansion, onExpand, onCollapse, onChange, o
   useEffect(() => {
     if (expansion?.focus) more.current?.querySelector<HTMLInputElement>(`input[name="${expansion.focus}"]`)?.focus()
   }, [expansion])
+
+  const move = (delta: -1 | 1) => {
+    onMove(delta)
+    // 줄이 옮겨지면 초점이 풀릴 수 있고, 끝에 닿으면 누른 단추를 더 누를 수 없다
+    setTimeout(() => {
+      const [up, down] = more.current?.querySelectorAll<HTMLButtonElement>('.move') ?? []
+      const [pressed, opposite] = delta === -1 ? [up, down] : [down, up]
+      const target = pressed?.disabled ? opposite : pressed
+      target?.focus()
+    })
+  }
 
   return (
     <li className="course">
@@ -96,9 +110,17 @@ export function CourseRow({ course, expansion, onExpand, onCollapse, onChange, o
               ))}
             </select>
           </label>
-          <button type="button" className="text danger remove" aria-label={`${label} 삭제`} onClick={onRemove}>
-            삭제
-          </button>
+          <div className="course-actions">
+            <button type="button" className="text move" disabled={isFirst} aria-label={`${label} 위로`} onClick={() => move(-1)}>
+              위로
+            </button>
+            <button type="button" className="text move" disabled={isLast} aria-label={`${label} 아래로`} onClick={() => move(1)}>
+              아래로
+            </button>
+            <button type="button" className="text danger" aria-label={`${label} 삭제`} onClick={onRemove}>
+              삭제
+            </button>
+          </div>
         </div>
       )}
       <RankResult course={course} expanded={expansion !== null} onApply={grade => onChange({ grade })} />

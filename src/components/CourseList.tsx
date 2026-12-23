@@ -59,7 +59,7 @@ export function CourseList({ courses, dispatch, confirm }: Props) {
       </div>
       {listed.length === 0 && <p className="empty">아직 과목이 없어요. 과목을 추가하고 등급을 골라 보세요.</p>}
       <ul className="courses">
-        {listed.map(course => (
+        {listed.map((course, i) => (
           <CourseRow
             key={course.id}
             course={course}
@@ -67,6 +67,9 @@ export function CourseList({ courses, dispatch, confirm }: Props) {
             onExpand={focus => setExpanded({ id: course.id, focus })}
             onCollapse={() => setExpanded(null)}
             onChange={patch => dispatch({ type: 'updateCourse', id: course.id, patch })}
+            isFirst={i === 0}
+            isLast={i === listed.length - 1}
+            onMove={delta => dispatch({ type: 'moveCourse', id: course.id, delta })}
             onRemove={() => remove(course)}
           />
         ))}

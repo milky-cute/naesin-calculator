@@ -133,3 +133,31 @@ test('과목을 추가하면서 id를 정할 수 있다', () => {
   const next = reducer(createDefaultData(), { type: 'addCourse', semester: '3-1', id: 'new' })
   expect(next.courses.at(-1)).toMatchObject({ id: 'new', semester: '3-1', name: '' })
 })
+
+describe('과목 순서', () => {
+  const course = (id: string, semester: '1-1' | '1-2') => makeCourse({ id, semester })
+  // 학기가 섞여 저장돼 있어도 같은 학기 안에서만 움직인다
+  const mixed: AppData = { ...state, courses: [course('a', '1-1'), course('x', '1-2'), course('b', '1-1'), course('c', '1-1')] }
+  const move = (id: string, delta: -1 | 1) => reducer(mixed, { type: 'moveCourse', id, delta })
+  const ids = (s: AppData, semester: string) => s.courses.filter(c => c.semester === semester).map(c => c.id)
+
+  test('같은 학기의 앞뒤 과목과 자리를 바꾼다', () => {
+    expect(ids(move('b', -1), '1-1')).toEqual(['b', 'a', 'c'])
+    expect(ids(move('a', 1), '1-1')).toEqual(['b', 'a', 'c'])
+    expect(ids(move('b', 1), '1-1')).toEqual(['a', 'c', 'b'])
+    expect(ids(move('b', -1), '1-2')).toEqual(['x'])
+  })
+
+  test('끝에서는 더 움직이지 않는다', () => {
+    expect(move('a', -1)).toBe(mixed)
+    expect(move('c', 1)).toBe(mixed)
+    expect(move('x', 1)).toBe(mixed)
+    expect(move('gone', 1)).toBe(mixed)
+  })
+
+  test('성적과 예측은 그대로다', () => {
+    const next = move('b', -1)
+    expect(next.courses.toSorted((p, q) => p.id.localeCompare(q.id))).toEqual(mixed.courses.toSorted((p, q) => p.id.localeCompare(q.id)))
+    expect({ ...next, courses: [] }).toEqual({ ...mixed, courses: [] })
+  })
+})

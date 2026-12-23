@@ -19,6 +19,8 @@ export type Action =
   | { type: 'addCourse'; semester: SemesterId; id?: string }
   | { type: 'updateCourse'; id: string; patch: Partial<Omit<Course, 'id'>> }
   | { type: 'removeCourse'; id: string }
+  /** 같은 학기 안에서 한 칸 옮긴다 */
+  | { type: 'moveCourse'; id: string; delta: -1 | 1 }
   | { type: 'setOverride'; scenario: ScenarioId; id: string; grade: Grade5 | null }
   | { type: 'setGoal'; patch: Partial<Goal> }
   | { type: 'addUniversity'; universityId: string }
@@ -76,6 +78,16 @@ export function reducer(state: AppData, action: Action): AppData {
         courses: state.courses.filter(c => c.id !== action.id),
         scenarios: { A: without(state.scenarios.A, action.id), B: without(state.scenarios.B, action.id) },
       }
+    case 'moveCourse': {
+      const { courses } = state
+      const from = courses.findIndex(c => c.id === action.id)
+      if (from === -1) return state
+      // 배열에는 다른 학기의 과목이 사이에 끼어 있을 수 있다
+      let to = from + action.delta
+      while (courses[to] && courses[to].semester !== courses[from].semester) to += action.delta
+      if (!courses[to]) return state
+      return { ...state, courses: courses.with(from, courses[to]).with(to, courses[from]) }
+    }
     case 'setOverride': {
       const current = state.scenarios[action.scenario]
       const next = action.grade === null ? without(current, action.id) : { ...current, [action.id]: action.grade }

@@ -861,8 +861,9 @@ legend {
   padding: 0.25rem 0 1rem;
 }
 
-.course-more .remove {
-  justify-self: start;
+.course-actions {
+  display: flex;
+  white-space: nowrap;
 }
 
 .rank-result {
@@ -1632,6 +1633,11 @@ dialog::backdrop {
 
   .course-more .wide {
     grid-column: 1 / -1;
+  }
+
+  .course-actions {
+    grid-column: span 2;
+    justify-content: flex-end;
   }
 
   .rank-result {
