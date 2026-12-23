@@ -1,4 +1,16 @@
-import type { AppData, Course, Goal, Grade5, Overrides, ScenarioId, SemesterId } from './lib/types'
+import type {
+  AppData,
+  College,
+  CollegeEntry,
+  Course,
+  CustomTrack,
+  ExamArea,
+  Goal,
+  Grade5,
+  Overrides,
+  ScenarioId,
+  SemesterId,
+} from './lib/types'
 
 export type Action =
   | { type: 'addCourse'; semester: SemesterId }
@@ -6,12 +18,32 @@ export type Action =
   | { type: 'removeCourse'; id: string }
   | { type: 'setOverride'; scenario: ScenarioId; id: string; grade: Grade5 | null }
   | { type: 'setGoal'; patch: Partial<Goal> }
+  | { type: 'addUniversity'; universityId: string }
+  | { type: 'removeUniversity'; universityId: string }
+  | { type: 'moveUniversity'; universityId: string; delta: -1 | 1 }
+  | { type: 'setBasis'; basis: College['basis'] }
+  | { type: 'setExam'; area: ExamArea; grade: number | null }
+  | { type: 'addCustomTrack'; universityId: string }
+  | { type: 'updateCustomTrack'; universityId: string; id: string; patch: Partial<Omit<CustomTrack, 'id'>> }
+  | { type: 'removeCustomTrack'; universityId: string; id: string }
   | { type: 'replace'; data: AppData }
 
 function without(overrides: Overrides, id: string): Overrides {
   const { [id]: _, ...rest } = overrides
   return rest
 }
+
+const withCollege = (state: AppData, patch: Partial<College>): AppData => ({
+  ...state,
+  college: { ...state.college, ...patch },
+})
+
+const withCustom = (state: AppData, universityId: string, change: (custom: CustomTrack[]) => CustomTrack[]): AppData =>
+  withCollege(state, {
+    list: state.college.list.map(
+      (e): CollegeEntry => (e.universityId === universityId ? { ...e, custom: change(e.custom) } : e),
+    ),
+  })
 
 export function reducer(state: AppData, action: Action): AppData {
   switch (action.type) {
@@ -44,6 +76,43 @@ export function reducer(state: AppData, action: Action): AppData {
     }
     case 'setGoal':
       return { ...state, goal: { ...state.goal, ...action.patch } }
+    case 'addUniversity': {
+      const { list } = state.college
+      if (list.some(e => e.universityId === action.universityId)) return state
+      return withCollege(state, { list: [...list, { universityId: action.universityId, custom: [] }] })
+    }
+    case 'removeUniversity':
+      return withCollege(state, { list: state.college.list.filter(e => e.universityId !== action.universityId) })
+    case 'moveUniversity': {
+      const { list } = state.college
+      const from = list.findIndex(e => e.universityId === action.universityId)
+      const to = from + action.delta
+      if (from === -1 || to < 0 || to >= list.length) return state
+      return withCollege(state, { list: list.with(from, list[to]).with(to, list[from]) })
+    }
+    case 'setBasis':
+      return withCollege(state, { basis: action.basis })
+    case 'setExam':
+      return withCollege(state, { exam: { ...state.college.exam, [action.area]: action.grade } })
+    case 'addCustomTrack': {
+      const track: CustomTrack = {
+        id: crypto.randomUUID(),
+        unit: '',
+        name: '',
+        type: '교과',
+        cut50: null,
+        cut70: null,
+        resultYear: null,
+        minimumMemo: '',
+      }
+      return withCustom(state, action.universityId, custom => [...custom, track])
+    }
+    case 'updateCustomTrack':
+      return withCustom(state, action.universityId, custom =>
+        custom.map(t => (t.id === action.id ? { ...t, ...action.patch } : t)),
+      )
+    case 'removeCustomTrack':
+      return withCustom(state, action.universityId, custom => custom.filter(t => t.id !== action.id))
     case 'replace':
       return action.data
   }

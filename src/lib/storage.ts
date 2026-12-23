@@ -1,4 +1,20 @@
-import { GRADES, GROUPS, SEMESTERS, type AppData, type Course, type Goal, type GradeValue, type Overrides } from './types'
+import { createEmptyCollege } from './defaults'
+import {
+  EXAM_AREAS,
+  GRADES,
+  GROUPS,
+  SEMESTERS,
+  TRACK_TYPES,
+  type AppData,
+  type College,
+  type CollegeEntry,
+  type Course,
+  type CustomTrack,
+  type ExamArea,
+  type Goal,
+  type GradeValue,
+  type Overrides,
+} from './types'
 
 export const PREFIX = 'naesin-calculator:'
 export const DATA_KEY = `${PREFIX}data`
@@ -53,7 +69,49 @@ function readGoal(v: unknown): Goal {
   return { target, thirdYearCredits }
 }
 
-function readData(text: string): AppData {
+const isCut = (v: unknown): v is number | null => v === null || (typeof v === 'number' && v >= 1 && v <= 9)
+const isUnique = (ids: string[]) => new Set(ids).size === ids.length
+
+function readCustomTrack(v: unknown): CustomTrack {
+  check(isDict(v), '직접 입력한 전형을 읽을 수 없어요.')
+  const { id, unit, name, type, cut50, cut70, resultYear, minimumMemo } = v
+  check(typeof id === 'string' && id !== '', '직접 입력한 전형의 id가 잘못됐어요.')
+  check(
+    typeof unit === 'string' && typeof name === 'string' && typeof minimumMemo === 'string',
+    '직접 입력한 전형의 이름이나 메모가 잘못됐어요.',
+  )
+  check(isOneOf(TRACK_TYPES, type), '직접 입력한 전형의 유형이 잘못됐어요.')
+  check(isCut(cut50) && isCut(cut70), '직접 입력한 입결은 1부터 9 사이의 숫자여야 해요.')
+  check(resultYear === null || isInteger(resultYear, 1), '직접 입력한 입결 학년도가 잘못됐어요.')
+  return { id, unit, name, type, cut50, cut70, resultYear, minimumMemo }
+}
+
+function readCollegeEntry(v: unknown): CollegeEntry {
+  check(isDict(v) && typeof v.universityId === 'string' && v.universityId !== '', '대학 목록이 잘못됐어요.')
+  check(Array.isArray(v.custom), '직접 입력한 전형 목록이 없어요.')
+  const custom = v.custom.map(readCustomTrack)
+  check(isUnique(custom.map(t => t.id)), 'id가 같은 직접 입력 전형이 있어요.')
+  return { universityId: v.universityId, custom }
+}
+
+function readCollege(v: unknown): College {
+  check(isDict(v), '대학 정보가 없어요.')
+  check(Array.isArray(v.list), '대학 목록이 없어요.')
+  const list = v.list.map(readCollegeEntry)
+  check(isUnique(list.map(e => e.universityId)), '같은 대학이 두 번 들어 있어요.')
+  check(isOneOf(['average', 'rank'] as const, v.basis), '환산 방법이 잘못됐어요.')
+  const { exam } = v
+  check(isDict(exam), '수능 예상 등급이 없어요.')
+  const grades = EXAM_AREAS.map(area => {
+    const grade = exam[area] ?? null
+    check(grade === null || (isInteger(grade, 1) && grade <= 9), '수능 예상 등급은 1부터 9까지의 정수여야 해요.')
+    return [area, grade]
+  })
+  return { list, basis: v.basis, exam: Object.fromEntries(grades) as Record<ExamArea, number | null> }
+}
+
+/** migrated는 버전 1을 버전 2로 바꿔 읽었다는 뜻이다 */
+function readData(text: string): { data: AppData; migrated: boolean } {
   let v: unknown
   try {
     v = JSON.parse(text)
@@ -61,22 +119,27 @@ function readData(text: string): AppData {
     throw new InvalidData('파일이 깨졌거나 JSON 형식이 아니에요.')
   }
   check(isDict(v), '내신 계산기 데이터가 아니에요.')
-  check(v.version === 1, '이 앱이 모르는 버전의 데이터예요.')
+  check(v.version === 1 || v.version === 2, '이 앱이 모르는 버전의 데이터예요.')
   check(Array.isArray(v.courses), '과목 목록이 없어요.')
   const courses = v.courses.map(readCourse)
-  check(new Set(courses.map(c => c.id)).size === courses.length, 'id가 같은 과목이 있어요.')
+  check(isUnique(courses.map(c => c.id)), 'id가 같은 과목이 있어요.')
   check(isDict(v.scenarios), '예측 정보가 없어요.')
+  const migrated = v.version === 1
   return {
-    version: 1,
-    courses,
-    scenarios: { A: readOverrides(v.scenarios.A), B: readOverrides(v.scenarios.B) },
-    goal: readGoal(v.goal),
+    migrated,
+    data: {
+      version: 2,
+      courses,
+      scenarios: { A: readOverrides(v.scenarios.A), B: readOverrides(v.scenarios.B) },
+      goal: readGoal(v.goal),
+      college: migrated ? createEmptyCollege() : readCollege(v.college),
+    },
   }
 }
 
-export function parseData(text: string): { ok: true; data: AppData } | { ok: false; reason: string } {
+export function parseData(text: string): { ok: true; data: AppData; migrated: boolean } | { ok: false; reason: string } {
   try {
-    return { ok: true, data: readData(text) }
+    return { ok: true, ...readData(text) }
   } catch (e) {
     if (e instanceof InvalidData) return { ok: false, reason: e.message }
     throw e
@@ -126,4 +189,12 @@ export function parseTarget(text: string): number | null {
   if (!/^\d+(\.\d*)?$/.test(trimmed)) return null
   const n = Number(trimmed)
   return n >= 1 && n <= 5 ? n : null
+}
+
+/** 1부터 9까지, 소수 둘째 자리까지의 입결 컷. 아니면 null */
+export function parseCut(text: string): number | null {
+  const trimmed = text.trim()
+  if (!/^\d(\.\d{0,2})?$/.test(trimmed)) return null
+  const n = Number(trimmed)
+  return n >= 1 && n <= 9 ? n : null
 }

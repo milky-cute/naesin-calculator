@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import { BreakdownChart } from './components/BreakdownChart'
 import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog'
 import { CourseList } from './components/CourseList'
@@ -63,6 +63,12 @@ export function App() {
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [theme, setTheme] = useTheme()
 
+  /** 다른 탭의 값을 받을 때 이 탭의 최신 대학 정보를 넘기기 위해 둔다 */
+  const latest = useRef(data)
+  useEffect(() => {
+    latest.current = data
+  }, [data])
+
   useEffect(() => {
     if (!autosave || corruptReason !== null) return
     const result = autosave.save(data)
@@ -72,7 +78,7 @@ export function App() {
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== DATA_KEY || e.newValue === null) return
-      const received = autosave?.receive(e.newValue)
+      const received = autosave?.receive(e.newValue, latest.current)
       if (!received) return
       dispatch({ type: 'replace', data: received })
       setCorruptReason(null)

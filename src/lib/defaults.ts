@@ -1,4 +1,4 @@
-import type { AppData, Course, SemesterId, SubjectGroup } from './types'
+import type { AppData, College, Course, SemesterId, SubjectGroup } from './types'
 
 type Row = [name: string, group: SubjectGroup, credits: number, grade?: 'none']
 
@@ -43,6 +43,14 @@ const ROWS: Partial<Record<SemesterId, Row[]>> = {
   ],
 }
 
+export function createEmptyCollege(): College {
+  return {
+    list: [],
+    basis: 'average',
+    exam: { 국어: null, 수학: null, 영어: null, 사회탐구: null, 과학탐구: null, 한국사: null },
+  }
+}
+
 export function createDefaultData(): AppData {
   const courses = Object.entries(ROWS).flatMap(([semester, rows]) =>
     rows.map(([name, group, credits, grade], i): Course => ({
@@ -58,9 +66,10 @@ export function createDefaultData(): AppData {
     })),
   )
   return {
-    version: 1,
+    version: 2,
     courses,
     scenarios: { A: {}, B: {} },
     goal: { target: null, thirdYearCredits: null },
+    college: createEmptyCollege(),
   }
 }

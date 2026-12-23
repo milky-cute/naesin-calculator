@@ -1,14 +1,15 @@
-import { expect, test } from 'vitest'
-import { createDefaultData } from './lib/defaults'
+import { describe, expect, test } from 'vitest'
+import { createDefaultData, createEmptyCollege } from './lib/defaults'
 import { makeCourse } from './lib/testCourse'
 import type { AppData } from './lib/types'
 import { reducer } from './state'
 
 const state: AppData = {
-  version: 1,
+  version: 2,
   courses: [makeCourse({ id: 'a', grade: 2 }), makeCourse({ id: 'b', grade: 3 })],
   scenarios: { A: { a: 1, b: 2 }, B: { a: 3 } },
   goal: { target: 1.5, thirdYearCredits: null },
+  college: createEmptyCollege(),
 }
 
 test('과목을 추가한다', () => {
@@ -47,4 +48,42 @@ test('목표를 일부만 고친다', () => {
 test('전체를 교체한다', () => {
   const data = createDefaultData()
   expect(reducer(state, { type: 'replace', data })).toBe(data)
+})
+
+describe('대학 목록', () => {
+  const ids = (s: AppData) => s.college.list.map(e => e.universityId)
+  const three = ['ajou', 'inha', 'sejong'].reduce((s, universityId) => reducer(s, { type: 'addUniversity', universityId }), state)
+
+  test('맨 뒤에 추가하고 이미 있으면 그대로 둔다', () => {
+    expect(ids(three)).toEqual(['ajou', 'inha', 'sejong'])
+    expect(three.courses).toBe(state.courses)
+    expect(reducer(three, { type: 'addUniversity', universityId: 'inha' })).toBe(three)
+  })
+
+  test('순서를 바꾸고, 끝에서 더 옮기면 그대로 둔다', () => {
+    expect(ids(reducer(three, { type: 'moveUniversity', universityId: 'inha', delta: -1 }))).toEqual(['inha', 'ajou', 'sejong'])
+    expect(ids(reducer(three, { type: 'moveUniversity', universityId: 'inha', delta: 1 }))).toEqual(['ajou', 'sejong', 'inha'])
+    expect(reducer(three, { type: 'moveUniversity', universityId: 'ajou', delta: -1 })).toBe(three)
+    expect(reducer(three, { type: 'moveUniversity', universityId: 'sejong', delta: 1 })).toBe(three)
+    expect(reducer(three, { type: 'moveUniversity', universityId: 'gone', delta: 1 })).toBe(three)
+  })
+
+  test('직접 입력한 전형을 더하고 고치고 지운다', () => {
+    const added = reducer(three, { type: 'addCustomTrack', universityId: 'inha' })
+    const track = added.college.list[1].custom[0]
+    expect(track).toEqual({ id: expect.any(String), unit: '', name: '', type: '교과', cut50: null, cut70: null, resultYear: null, minimumMemo: '' })
+    const updated = reducer(added, { type: 'updateCustomTrack', universityId: 'inha', id: track.id, patch: { cut70: 2.3 } })
+    expect(updated.college.list[1].custom).toEqual([{ ...track, cut70: 2.3 }])
+    expect(updated.college.list[0]).toBe(added.college.list[0])
+    const removed = reducer(updated, { type: 'removeCustomTrack', universityId: 'inha', id: track.id })
+    expect(removed.college.list[1].custom).toEqual([])
+    // 대학을 빼면 직접 입력도 함께 빠진다
+    expect(reducer(updated, { type: 'removeUniversity', universityId: 'inha' }).college.list).toEqual([three.college.list[0], three.college.list[2]])
+  })
+
+  test('환산 방법과 수능 등급', () => {
+    expect(reducer(state, { type: 'setBasis', basis: 'rank' }).college.basis).toBe('rank')
+    const exam = reducer(state, { type: 'setExam', area: '수학', grade: 2 }).college.exam
+    expect(exam).toEqual({ ...state.college.exam, 수학: 2 })
+  })
 })
