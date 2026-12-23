@@ -128,3 +128,8 @@ describe('관심 전형', () => {
     expect(s.college.starred).toEqual([])
   })
 })
+
+test('과목을 추가하면서 id를 정할 수 있다', () => {
+  const next = reducer(createDefaultData(), { type: 'addCourse', semester: '3-1', id: 'new' })
+  expect(next.courses.at(-1)).toMatchObject({ id: 'new', semester: '3-1', name: '' })
+})

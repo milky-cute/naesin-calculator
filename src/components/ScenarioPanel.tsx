@@ -4,6 +4,7 @@ import { formatAverage, formatDiff } from '../lib/format'
 import { compareScenarios } from '../lib/scenario'
 import { GRADES, SEMESTERS, type AppData, type Grade5, type ScenarioId } from '../lib/types'
 import type { Action } from '../state'
+import { Info } from './Info'
 import { SemesterTabs } from './SemesterTabs'
 
 const SCENARIOS: ScenarioId[] = ['A', 'B']
@@ -27,12 +28,17 @@ export function ScenarioPanel({ data, dispatch }: { data: AppData; dispatch: Dis
   const comparison = compareScenarios(data.courses, data.scenarios)
 
   return (
-    <div className="scenario">
-      <h3>예측</h3>
-      <p className="lead">
-        과목마다 A와 B에 다른 등급을 골라 평균을 비교해요. 원래 성적은 바뀌지 않아요. 지금 A는 {changed('A')}과목, B는 {changed('B')}
-        과목을 바꿨어요.
-      </p>
+    <section className="scenario" aria-labelledby="scenario-title">
+      <div className="head start">
+        <h2 id="scenario-title">A/B 예측</h2>
+        <Info label="A/B 예측">
+          <p className="popover-title">A/B 예측</p>
+          <p>과목마다 A와 B에 다른 등급을 골라 평균을 비교해요. 원래 성적은 바뀌지 않아요.</p>
+        </Info>
+        <small>
+          A {changed('A')}과목, B {changed('B')}과목 바꿈
+        </small>
+      </div>
 
       {/* 좁은 화면에서 display를 바꿔도 표로 읽히도록 role을 직접 쓴다 */}
       <table className="compare" role="table">
@@ -79,7 +85,7 @@ export function ScenarioPanel({ data, dispatch }: { data: AppData; dispatch: Dis
 
       <SemesterTabs label="예측할 학기" value={semester} onChange={setSemester} />
       {listed.length === 0 ? (
-        <p className="empty">이 학기에는 예측할 과목이 없어요. 성적 입력에서 과목을 추가해 주세요.</p>
+        <p className="empty">이 학기에는 예측할 과목이 없어요. 성적 탭에서 과목을 추가해 주세요.</p>
       ) : (
         <table className="choices">
           <thead>
@@ -126,6 +132,6 @@ export function ScenarioPanel({ data, dispatch }: { data: AppData; dispatch: Dis
           </tbody>
         </table>
       )}
-    </div>
+    </section>
   )
 }

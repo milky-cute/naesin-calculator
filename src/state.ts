@@ -15,7 +15,8 @@ import type {
 } from './lib/types'
 
 export type Action =
-  | { type: 'addCourse'; semester: SemesterId }
+  /** 만들자마자 펼칠 수 있게 id를 정해 넘길 수 있다 */
+  | { type: 'addCourse'; semester: SemesterId; id?: string }
   | { type: 'updateCourse'; id: string; patch: Partial<Omit<Course, 'id'>> }
   | { type: 'removeCourse'; id: string }
   | { type: 'setOverride'; scenario: ScenarioId; id: string; grade: Grade5 | null }
@@ -55,7 +56,7 @@ export function reducer(state: AppData, action: Action): AppData {
   switch (action.type) {
     case 'addCourse': {
       const course: Course = {
-        id: crypto.randomUUID(),
+        id: action.id ?? crypto.randomUUID(),
         semester: action.semester,
         name: '',
         group: '기타',
