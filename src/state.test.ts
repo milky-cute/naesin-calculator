@@ -100,3 +100,31 @@ test('받은 성적과 대학 정보는 서로를 건드리지 않는다', () =>
   expect(cleared).toEqual({ ...mine, college: createEmptyCollege() })
   expect(cleared.courses).toBe(mine.courses)
 })
+
+describe('관심 전형', () => {
+  const add = (s: AppData, universityId: string) => reducer(s, { type: 'addUniversity', universityId })
+  const star = (s: AppData, id: string) => reducer(s, { type: 'toggleStar', id })
+
+  test('누를 때마다 켜고 끈다', () => {
+    const on = star(star(add(createDefaultData(), 'sogang'), 'sogang-1'), 'sogang-2')
+    expect(on.college.starred).toEqual(['sogang-1', 'sogang-2'])
+    expect(star(on, 'sogang-1').college.starred).toEqual(['sogang-2'])
+  })
+
+  test('대학을 빼면 그 대학의 별만 사라지고 다시 넣어도 돌아오지 않는다', () => {
+    let s = add(add(createDefaultData(), 'korea'), 'korea-sejong')
+    s = reducer(s, { type: 'addCustomTrack', universityId: 'korea-sejong', id: 'mine' })
+    s = star(star(s, 'korea-1'), 'mine')
+    const removed = reducer(s, { type: 'removeUniversity', universityId: 'korea-sejong' })
+    expect(removed.college.starred).toEqual(['korea-1'])
+    expect(add(removed, 'korea-sejong').college.starred).toEqual(['korea-1'])
+    expect(reducer(s, { type: 'removeUniversity', universityId: 'korea' }).college.starred).toEqual(['mine'])
+  })
+
+  test('직접 입력한 전형을 지우면 별도 사라진다', () => {
+    let s = reducer(add(createDefaultData(), 'ajou'), { type: 'addCustomTrack', universityId: 'ajou', id: 'mine' })
+    expect(s.college.list[0].custom[0].id).toBe('mine')
+    s = reducer(star(s, 'mine'), { type: 'removeCustomTrack', universityId: 'ajou', id: 'mine' })
+    expect(s.college.starred).toEqual([])
+  })
+})

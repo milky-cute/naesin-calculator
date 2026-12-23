@@ -1,3 +1,4 @@
+import { tracksOf } from './lib/college/data'
 import type {
   AppData,
   College,
@@ -24,7 +25,9 @@ export type Action =
   | { type: 'moveUniversity'; universityId: string; delta: -1 | 1 }
   | { type: 'setBasis'; basis: College['basis'] }
   | { type: 'setExam'; area: ExamArea; grade: number | null }
-  | { type: 'addCustomTrack'; universityId: string }
+  | { type: 'toggleStar'; id: string }
+  /** 만들자마자 상세 창을 열 수 있게 id를 정해 넘길 수 있다 */
+  | { type: 'addCustomTrack'; universityId: string; id?: string }
   | { type: 'updateCustomTrack'; universityId: string; id: string; patch: Partial<Omit<CustomTrack, 'id'>> }
   | { type: 'removeCustomTrack'; universityId: string; id: string }
   | { type: 'replaceGrades'; grades: Grades }
@@ -84,8 +87,21 @@ export function reducer(state: AppData, action: Action): AppData {
       if (list.some(e => e.universityId === action.universityId)) return state
       return withCollege(state, { list: [...list, { universityId: action.universityId, custom: [] }] })
     }
-    case 'removeUniversity':
-      return withCollege(state, { list: state.college.list.filter(e => e.universityId !== action.universityId) })
+    case 'removeUniversity': {
+      const { list, starred } = state.college
+      const custom = list.find(e => e.universityId === action.universityId)?.custom ?? []
+      const gone = new Set([...tracksOf(action.universityId), ...custom].map(t => t.id))
+      return withCollege(state, {
+        list: list.filter(e => e.universityId !== action.universityId),
+        starred: starred.filter(id => !gone.has(id)),
+      })
+    }
+    case 'toggleStar': {
+      const { starred } = state.college
+      return withCollege(state, {
+        starred: starred.includes(action.id) ? starred.filter(id => id !== action.id) : [...starred, action.id],
+      })
+    }
     case 'moveUniversity': {
       const { list } = state.college
       const from = list.findIndex(e => e.universityId === action.universityId)
@@ -99,7 +115,7 @@ export function reducer(state: AppData, action: Action): AppData {
       return withCollege(state, { exam: { ...state.college.exam, [action.area]: action.grade } })
     case 'addCustomTrack': {
       const track: CustomTrack = {
-        id: crypto.randomUUID(),
+        id: action.id ?? crypto.randomUUID(),
         unit: '',
         name: '',
         type: '교과',
@@ -114,8 +130,10 @@ export function reducer(state: AppData, action: Action): AppData {
       return withCustom(state, action.universityId, custom =>
         custom.map(t => (t.id === action.id ? { ...t, ...action.patch } : t)),
       )
-    case 'removeCustomTrack':
-      return withCustom(state, action.universityId, custom => custom.filter(t => t.id !== action.id))
+    case 'removeCustomTrack': {
+      const next = withCustom(state, action.universityId, custom => custom.filter(t => t.id !== action.id))
+      return withCollege(next, { starred: next.college.starred.filter(id => id !== action.id) })
+    }
     case 'replaceGrades':
       return { ...state, ...action.grades }
     case 'setCollege':
