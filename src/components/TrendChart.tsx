@@ -68,7 +68,7 @@ export function TrendChart({ courses }: { courses: Course[] }) {
         <h2 id="trend-title">추이</h2>
         <Info label="추이">
           <p className="popover-title">추이</p>
-          <p>학기별 평균이 그리는 선의 기울기로 판정해요. 등급 숫자가 작아지는 쪽이 상승이에요. 학기별 숫자는 아래 자세히 보기의 표에 있어요.</p>
+          <p>학기별 평균이 그리는 선의 기울기로 판정해요. 등급 숫자가 작아지는 쪽이 상승이에요. 학기별 숫자는 홈 아래쪽 표에 있어요.</p>
         </Info>
       </div>
       <div className="plot" ref={plot} onPointerLeave={() => setActive(null)}>

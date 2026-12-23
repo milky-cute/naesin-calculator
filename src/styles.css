@@ -825,12 +825,26 @@ legend {
 
 .rank-mark {
   flex: none;
+  padding: 0;
+  border-color: transparent;
+}
+
+.rank-mark:hover {
+  background: transparent;
+}
+
+.rank-mark span {
+  display: inline-block;
   padding: 0.0625rem 0.5rem;
   font-size: 0.8125rem;
-  font-weight: 400;
   color: var(--accent);
+  white-space: nowrap;
   border: 1px solid currentColor;
   border-radius: 1rem;
+}
+
+.rank-mark:hover span {
+  background: var(--tint);
 }
 
 .rank-add {
@@ -1799,6 +1813,11 @@ dialog::backdrop {
 
   .more-body {
     grid-template-columns: 1fr 1fr;
+  }
+
+  div.more {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
   }
 
   .popover .methods {

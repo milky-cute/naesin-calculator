@@ -43,7 +43,11 @@ export function CourseRow({ course, expansion, onExpand, onCollapse, onChange, o
           <span>{label}</span>
         </button>
         <CreditsField course={label} value={course.credits} onCommit={credits => onChange({ credits })} />
-        {hasRank && course.grade !== 'none' && <span className="rank-mark">석차</span>}
+        {hasRank && course.grade !== 'none' && (
+          <button type="button" className="rank-mark" aria-label={`${label} 석차 고치기`} onClick={() => onExpand('rank')}>
+            <span>석차</span>
+          </button>
+        )}
         {!hasRank && course.grade !== 'none' && (
           <button type="button" className="text rank-add" aria-label={`${label} 석차 넣기`} onClick={() => onExpand('rank')}>
             + 석차

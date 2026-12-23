@@ -6,6 +6,7 @@ import { formatAverage } from '../lib/format'
 import type { Route } from '../lib/route'
 import type { AppData } from '../lib/types'
 import type { Action } from '../state'
+import { useMinWidth } from '../useMinWidth'
 import { BreakdownChart } from './BreakdownChart'
 import { TrackLine } from './college/TrackLine'
 import { Info } from './Info'
@@ -29,6 +30,7 @@ interface Props {
 
 export function Home({ data, dispatch, go }: Props) {
   const { courses, college } = data
+  const isWide = useMinWidth(64)
   const picks = useRef<HTMLElement>(null)
   if (!courses.some(isGraded)) {
     return (
@@ -64,6 +66,13 @@ export function Home({ data, dispatch, go }: Props) {
       target?.focus()
     })
   }
+
+  const comparison = (
+    <div className="more-body">
+      <BreakdownChart courses={courses} />
+      <TrendTable courses={courses} />
+    </div>
+  )
 
   return (
     <>
@@ -126,13 +135,14 @@ export function Home({ data, dispatch, go }: Props) {
         )}
       </section>
 
-      <details className="more">
-        <summary>자세히 보기: 등급 비교, 학기별 표</summary>
-        <div className="more-body">
-          <BreakdownChart courses={courses} />
-          <TrendTable courses={courses} />
-        </div>
-      </details>
+      {isWide ? (
+        <div className="more">{comparison}</div>
+      ) : (
+        <details className="more">
+          <summary>자세히 보기: 등급 비교, 학기별 표</summary>
+          {comparison}
+        </details>
+      )}
     </>
   )
 }

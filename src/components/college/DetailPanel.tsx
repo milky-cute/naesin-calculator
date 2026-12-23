@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type Dispatch } from 'react'
+import { useEffect, useLayoutEffect, useRef, type Dispatch } from 'react'
 import { NINE_TABLE_MIN } from '../../lib/nineGrade'
 import { COMFORTABLE_MAX, SIMILAR_MAX } from '../../lib/college/criteria'
 import { admissions, type Track } from '../../lib/college/data'
@@ -8,16 +8,11 @@ import { subjectsText, viewItem, type TrackView } from '../../lib/college/view'
 import { formatAverage, formatDiff } from '../../lib/format'
 import type { AppData } from '../../lib/types'
 import type { Action } from '../../state'
+import { useMinWidth } from '../../useMinWidth'
 import type { Confirmation } from '../ConfirmDialog'
 import { Badge } from './Badge'
 import { CustomFields } from './CustomFields'
 import { Scale } from './Scale'
-
-const wide = matchMedia('(min-width: 48rem)')
-const watchWide = (onChange: () => void) => {
-  wide.addEventListener('change', onChange)
-  return () => wide.removeEventListener('change', onChange)
-}
 
 interface Props {
   item: Item
@@ -31,7 +26,7 @@ interface Props {
 export function DetailPanel({ item, data, dispatch, confirm, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
-  const isWide = useSyncExternalStore(watchWide, () => wide.matches)
+  const isWide = useMinWidth(48)
   const view = viewItem(item, data)
 
   useLayoutEffect(() => {
