@@ -8,6 +8,9 @@ const TABLE = [
   4.21, 4.34, 4.48, 4.61, 4.75,
 ]
 
+/** 평균 기준 환산값의 최솟값. 전 과목 1등급일 때다 */
+export const NINE_TABLE_MIN = TABLE[0]
+
 /** 석차와 수강자 수로 구한 9등급의 학점 가중평균. 등급이 없는 과목은 세지 않는다 */
 export function nineByRank(courses: Course[]): { average: number | null; used: number; excluded: number } {
   let credits = 0
