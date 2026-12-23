@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { CollegeSection } from './components/college/CollegeSection'
+import { CollegeTab } from './components/college/CollegeTab'
 import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog'
 import { CourseList } from './components/CourseList'
 import { GoalPanel } from './components/GoalPanel'
@@ -61,7 +61,7 @@ export function App() {
   const [saveState, setSaveState] = useState<'ok' | 'failed' | 'lost'>(autosave === null ? 'failed' : 'ok')
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [theme, setTheme] = useTheme()
-  const { route, go } = useRoute()
+  const { route, go, closeDetail } = useRoute()
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   const shownTab = useRef(route.tab)
@@ -158,7 +158,14 @@ export function App() {
           <ScenarioPanel data={data} dispatch={dispatch} />
         </div>
         <div hidden={route.tab !== 'college'}>
-          <CollegeSection data={data} dispatch={dispatch} confirm={setConfirmation} />
+          <CollegeTab
+            data={data}
+            dispatch={dispatch}
+            confirm={setConfirmation}
+            detail={route.detail}
+            onOpen={id => go({ tab: 'college', detail: id })}
+            onClose={closeDetail}
+          />
         </div>
       </main>
       <div className="picture" aria-hidden="true" inert>

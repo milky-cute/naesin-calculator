@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest'
-import { searchUniversities } from './search'
+import { describe, expect, test } from 'vitest'
+import { keepWhileComposing, searchUniversities } from './search'
 
 const names = (query: string) => searchUniversities(query).map(u => u.name)
 
@@ -37,4 +37,18 @@ test('빈 검색어와 없는 이름은 결과가 없고, 많으면 10개까지�
   expect(names('   ')).toEqual([])
   expect(names('없는이름')).toEqual([])
   expect(names('대')).toHaveLength(10)
+})
+
+describe('한글을 조합하는 동안', () => {
+  const [ajou] = searchUniversities('아주대')
+
+  test('잠깐 맞는 대학이 없으면 직전 결과를 유지한다', () => {
+    expect(keepWhileComposing([], [ajou], true)).toEqual([ajou])
+  })
+
+  test('새 결과가 있거나 조합이 끝나면 지금 결과를 쓴다', () => {
+    const [sogang] = searchUniversities('서강대')
+    expect(keepWhileComposing([sogang], [ajou], true)).toEqual([sogang])
+    expect(keepWhileComposing([], [ajou], false)).toEqual([])
+  })
 })

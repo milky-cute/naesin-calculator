@@ -705,7 +705,7 @@ legend {
   font-weight: 700;
 }
 
-.reference {
+.methods .reference {
   font-weight: 650;
   color: var(--accent);
 }
@@ -1056,6 +1056,12 @@ small.mine {
   min-height: 2.75rem;
 }
 
+.hint {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
 .condition-edit {
   display: grid;
   gap: 1rem;
@@ -1083,6 +1089,7 @@ small.mine {
 }
 
 .tools .segmented button {
+  flex: 1 0 auto;
   padding: 0 0.875rem;
 }
 
@@ -1134,6 +1141,11 @@ small.mine {
   min-width: 0;
   padding: 0.5rem 0 0.25rem;
   font-weight: 700;
+}
+
+.group h3 button {
+  margin-left: auto;
+  font-weight: 400;
 }
 
 .group > p {
@@ -1264,6 +1276,7 @@ small.mine {
 .scale-mine {
   position: absolute;
   top: 0;
+  transform: translateX(-50%);
   font-size: 0.875rem;
   line-height: 1.3;
   color: var(--accent);
@@ -1622,6 +1635,7 @@ dialog::backdrop {
   }
 
   .tools .segmented button {
+    flex: 1;
     padding: 0;
   }
 

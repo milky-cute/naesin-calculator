@@ -49,3 +49,8 @@ export function searchUniversities(query: string, all: readonly University[] = u
     .slice(0, LIMIT)
     .map(({ university }) => university)
 }
+
+/** '강'을 치는 도중의 '가'처럼 글자가 완성되기 전에는 맞는 대학이 잠깐 없을 수 있다. 그동안 직전 결과를 보여준다 */
+export function keepWhileComposing(found: University[], previous: University[], composing: boolean): University[] {
+  return composing && found.length === 0 ? previous : found
+}

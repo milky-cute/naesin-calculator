@@ -44,6 +44,7 @@ export function CollegeSection({ data, dispatch, confirm }: CollegeProps) {
       <UniversitySearch
         added={new Set(list.map(e => e.universityId))}
         onAdd={u => dispatch({ type: 'addUniversity', universityId: u.id })}
+        onClose={() => {}}
       />
 
       {list.length === 0 ? (
