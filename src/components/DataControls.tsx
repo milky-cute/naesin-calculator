@@ -6,7 +6,8 @@ import type { Confirmation } from './ConfirmDialog'
 interface Props {
   data: AppData
   confirm(confirmation: Confirmation): void
-  onImport(data: AppData): void
+  /** false면 저장하지 못해 아무것도 바꾸지 않았다는 뜻이다 */
+  onImport(data: AppData): boolean
   onReset(): void
 }
 
@@ -50,8 +51,8 @@ export function DataControls({ data, confirm, onImport, onReset }: Props) {
       body: `지금 성적과 대학 목록을 모두 바꿉니다. 파일에는 ${parsed.data.courses.length}과목과 대학 ${parsed.data.college.list.length}곳이 있어요.`,
       confirmLabel: '불러오기',
       onConfirm: () => {
-        onImport(parsed.data)
-        say('백업 파일을 불러왔어요.')
+        if (onImport(parsed.data)) say('백업 파일을 불러왔어요.')
+        else say('불러오지 못했어요. 브라우저의 저장 공간이 모자라요. 지금 성적과 대학 목록은 그대로예요.', true)
       },
     })
   }

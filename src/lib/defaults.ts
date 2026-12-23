@@ -46,8 +46,9 @@ const ROWS: Partial<Record<SemesterId, Row[]>> = {
 export function createEmptyCollege(): College {
   return {
     list: [],
-    basis: 'average',
+    basis: 'auto',
     exam: { 국어: null, 수학: null, 영어: null, 사회탐구: null, 과학탐구: null, 한국사: null },
+    starred: [],
   }
 }
 

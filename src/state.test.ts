@@ -83,7 +83,20 @@ describe('대학 목록', () => {
 
   test('환산 방법과 수능 등급', () => {
     expect(reducer(state, { type: 'setBasis', basis: 'rank' }).college.basis).toBe('rank')
+    expect(reducer(state, { type: 'setBasis', basis: 'auto' }).college.basis).toBe('auto')
     const exam = reducer(state, { type: 'setExam', area: '수학', grade: 2 }).college.exam
     expect(exam).toEqual({ ...state.college.exam, 수학: 2 })
   })
+})
+
+test('받은 성적과 대학 정보는 서로를 건드리지 않는다', () => {
+  const mine = reducer(state, { type: 'addUniversity', universityId: 'ajou' })
+  const other = createDefaultData()
+  const { courses, scenarios, goal } = other
+  const graded = reducer(mine, { type: 'replaceGrades', grades: { courses, scenarios, goal } })
+  expect(graded).toEqual({ ...other, college: mine.college })
+  expect(graded.college).toBe(mine.college)
+  const cleared = reducer(mine, { type: 'setCollege', college: createEmptyCollege() })
+  expect(cleared).toEqual({ ...mine, college: createEmptyCollege() })
+  expect(cleared.courses).toBe(mine.courses)
 })

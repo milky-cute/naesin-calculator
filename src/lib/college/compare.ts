@@ -1,6 +1,6 @@
 import { average, isGraded } from '../average'
 import { NINE_TABLE_MIN, nineByAverage, nineByRank } from '../nineGrade'
-import type { College, Course, TrackType } from '../types'
+import type { Basis, Course, TrackType } from '../types'
 import { COMFORTABLE_MAX, SIMILAR_MAX } from './criteria'
 import type { Subjects } from './data'
 
@@ -20,7 +20,7 @@ export type Comparison =
 export function myNineGrade(
   courses: Course[],
   subjects: Subjects | null,
-  basis: College['basis'],
+  basis: Basis,
   extraCourses: readonly string[] = [],
 ): MyNineGrade {
   const groups = subjects?.groups ?? null
@@ -51,7 +51,7 @@ export function compareTrack(input: {
   type: TrackType
   cut70: number | null
   average: number | null
-  basis: College['basis']
+  basis: Basis
   mine: MyNineGrade
 }): Comparison {
   const { type, cut70, basis, mine } = input

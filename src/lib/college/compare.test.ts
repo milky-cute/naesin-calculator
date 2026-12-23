@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { NINE_TABLE_MIN, nineByAverage } from '../nineGrade'
 import { makeCourse } from '../testCourse'
-import type { College } from '../types'
+import type { Basis } from '../types'
 import { compareTrack, myNineGrade, verdict } from './compare'
 import { admissions, extraCoursesOf } from './data'
 
@@ -67,7 +67,7 @@ describe('전형 비교', () => {
   const base = { type: '교과', cut70: 2, average: null, basis: 'average', mine } as const
 
   test('평균 기준에서 컷이 환산표의 최솟값보다 낮으면 판정하지 않는다', () => {
-    const at = (basis: College['basis'], cut70: number) => compareTrack({ ...base, basis, cut70 })
+    const at = (basis: Basis, cut70: number) => compareTrack({ ...base, basis, cut70 })
     expect(at('average', 1.12)).toEqual({ kind: 'notJudged', why: 'belowTable' })
     expect(at('average', 1.38)).toEqual({ kind: 'notJudged', why: 'belowTable' })
     expect(at('average', 1.39)).toEqual({ kind: 'judged', d: 0, label: '입결과 비슷' })

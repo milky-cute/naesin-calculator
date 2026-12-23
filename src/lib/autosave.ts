@@ -1,34 +1,67 @@
-import { parseData, saveData } from './storage'
-import type { AppData } from './types'
+import { createEmptyCollege } from './defaults'
+import { parseCollege, parseGrades, saveBoth, saveCollege, saveGrades } from './storage'
+import type { AppData, College, Grades } from './types'
 
 /**
- * 이 탭에서 바뀐 데이터만 저장한다. synced는 저장소와 이미 같은 데이터다.
+ * 이 탭에서 바뀐 칸만 저장한다. synced는 저장소와 이미 같은 데이터다. null이면 두 칸을 함께 써야 한다.
  *
  * 저장했거나 받은 객체를 모두 기억한다. 마지막 하나만 기억하면, 변경 두 개가 잇달아 왔을 때 늦게 그려진
  * 먼저 온 값을 이 탭의 변경으로 착각해 다른 탭의 새 성적을 옛 값으로 덮어쓴다.
+ *
+ * holdCollege는 대학 칸을 읽지 못했을 때 쓴다. saveAll이 성공할 때까지 그 칸을 덮어쓰지 않는다.
  */
-export function createAutosave(s: Storage, synced: AppData | null) {
-  const known = new WeakSet<AppData>()
-  if (synced) known.add(synced)
+export function createAutosave(s: Storage, synced: AppData | null, { holdCollege = false } = {}) {
+  const known = new WeakSet<object>()
+  const knowGrades = ({ courses, scenarios, goal }: Grades) => void known.add(courses).add(scenarios).add(goal)
+  const knowsGrades = ({ courses, scenarios, goal }: Grades) => [courses, scenarios, goal].every(part => known.has(part))
+  if (synced) {
+    knowGrades(synced)
+    known.add(synced.college)
+  }
+
+  const saveAll = (data: AppData): boolean => {
+    if (!saveBoth(s, data)) return false
+    knowGrades(data)
+    known.add(data.college)
+    holdCollege = false
+    return true
+  }
+
   return {
     save(data: AppData): 'skipped' | 'saved' | 'failed' {
-      if (known.has(data)) return 'skipped'
-      if (!saveData(s, data)) return 'failed'
-      known.add(data)
-      return 'saved'
+      const gradesChanged = !knowsGrades(data)
+      const collegeChanged = !holdCollege && !known.has(data.college)
+      if (gradesChanged && collegeChanged) return saveAll(data) ? 'saved' : 'failed'
+      if (gradesChanged) {
+        if (!saveGrades(s, data)) return 'failed'
+        knowGrades(data)
+        return 'saved'
+      }
+      if (collegeChanged) {
+        if (!saveCollege(s, data.college)) return 'failed'
+        known.add(data.college)
+        return 'saved'
+      }
+      return 'skipped'
     },
-    /**
-     * 다른 탭이 저장한 글자를 검증한다. 돌려준 객체는 save에 넘겨도 저장하지 않는다.
-     *
-     * 업데이트 전부터 열려 있던 탭은 대학 정보 없이 버전 1로 저장한다. 그때만 이 탭의 대학 정보를 합치고,
-     * 저장소에서 사라진 것을 되살리도록 save가 한 번 저장하게 둔다. 예전 탭은 버전 2를 읽지 못해 되풀이되지 않는다.
-     */
-    receive(text: string, current: AppData): AppData | null {
-      const parsed = parseData(text)
+
+    /** 두 칸을 모두 쓴다. false면 두 칸이 모두 그대로다. 불러오기와 초기화가 쓴다 */
+    saveAll,
+
+    /** 다른 탭이 저장한 성적. 돌려준 값은 save에 넘겨도 저장하지 않는다 */
+    receiveGrades(text: string): Grades | null {
+      const grades = parseGrades(text)
+      if (grades) knowGrades(grades)
+      return grades
+    },
+
+    /** 다른 탭이 저장한 대학 정보. null은 다른 탭이 초기화해 칸을 지웠다는 뜻이다 */
+    receiveCollege(text: string | null): College | null {
+      const parsed = text === null ? { ok: true as const, college: createEmptyCollege() } : parseCollege(text)
       if (!parsed.ok) return null
-      if (parsed.migrated) return { ...parsed.data, college: current.college }
-      known.add(parsed.data)
-      return parsed.data
+      known.add(parsed.college)
+      holdCollege = false
+      return parsed.college
     },
   }
 }

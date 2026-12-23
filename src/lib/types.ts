@@ -49,15 +49,21 @@ export interface CollegeEntry {
   custom: CustomTrack[]
 }
 
+/** 비교에 쓰는 9등급 환산 방법 */
+export type Basis = 'average' | 'rank'
+
 export interface College {
   /** 배열 순서가 화면 순서다 */
   list: CollegeEntry[]
-  /** 비교에 쓸 9등급 환산 방법 */
-  basis: 'average' | 'rank'
+  /** auto는 석차를 넣은 과목이 있으면 석차, 없으면 평균 */
+  basis: Basis | 'auto'
   /** 수능 예상 등급 1~9 */
   exam: Record<ExamArea, number | null>
+  /** 관심 전형 id. 배열 순서가 화면 순서다 */
+  starred: string[]
 }
 
+/** 메모리와 백업 파일의 모양. 브라우저에는 성적과 대학 정보를 두 칸에 나눠 저장한다(storage.ts) */
 export interface AppData {
   version: 2
   courses: Course[]
@@ -65,6 +71,8 @@ export interface AppData {
   goal: Goal
   college: College
 }
+
+export type Grades = Pick<AppData, 'courses' | 'scenarios' | 'goal'>
 
 export const SEMESTERS: readonly SemesterId[] = ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2']
 export const GROUPS: readonly SubjectGroup[] = ['국어', '수학', '영어', '사회', '과학', '기타']

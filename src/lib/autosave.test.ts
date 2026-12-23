@@ -1,143 +1,275 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { reducer, type Action } from '../state'
 import { createAutosave } from './autosave'
 import { createDefaultData } from './defaults'
-import { DATA_KEY, parseData, saveData } from './storage'
+import { COLLEGE_KEY, DATA_KEY, loadData, saveBoth } from './storage'
 import { makeStorage } from './testStorage'
 import type { AppData } from './types'
 
 const initial: AppData = createDefaultData()
+const ids = initial.courses.map(c => c.id)
+const gradeOf = (i: number, grade: 1 | 2 | 3 | 4 | 5): Action => ({ type: 'updateCourse', id: ids[i], patch: { grade } })
+const ajou: Action = { type: 'addUniversity', universityId: 'ajou' }
+const grades = (data: AppData) => data.courses.slice(0, 4).map(c => c.grade)
+const list = (data: AppData) => data.college.list.map(e => e.universityId)
 
-/** 저장소 하나를 함께 쓰는 탭들. 한 탭이 쓰면 다른 탭은 받은 값을 앱처럼 곧바로 자동 저장에 넘긴다 */
-function openTabs(count: number) {
-  const shared = makeStorage()
-  saveData(shared, initial)
-  const writes: number[] = []
-  const tabs = Array.from({ length: count }, (_, me) => {
-    const storage: Storage = {
+function read(s: Storage): AppData {
+  const loaded = loadData(s)
+  if (loaded.kind !== 'ok') throw new Error(loaded.kind)
+  return loaded.data
+}
+
+/** 저장소 하나를 함께 쓰는 탭들. 한 탭이 쓰면 열려 있는 다른 탭이 받는다 */
+function browser(start: Record<string, string> = {}) {
+  const shared = makeStorage(start)
+  const writes: [tab: string, key: string][] = []
+  const tabs = new Set<{ receive(key: string, value: string | null): void }>()
+  const storageFor = (name: string, self: () => { receive(key: string, value: string | null): void }): Storage => {
+    const tell = (key: string, value: string | null) => {
+      for (const tab of [...tabs]) if (tab !== self()) tab.receive(key, value)
+    }
+    return {
       ...shared,
       setItem(key, value) {
-        writes.push(me)
-        if (writes.length > 50) throw new Error('저장이 되풀이됨')
+        writes.push([name, key])
+        if (writes.length > 60) throw new Error('저장이 되풀이됨')
         shared.setItem(key, value)
-        for (const other of tabs) if (other !== tab) other.onStorage(value)
+        tell(key, value)
+      },
+      removeItem(key) {
+        shared.removeItem(key)
+        tell(key, null)
       },
     }
-    const autosave = createAutosave(storage, initial)
+  }
+
+  /** 새 버전의 탭. App처럼 받은 값도 곧바로 자동 저장에 넘긴다 */
+  const openNew = (name: string) => {
     const tab = {
       data: initial,
+      storage: null as never as Storage,
       edit(action: Action) {
         tab.data = reducer(tab.data, action)
         return autosave.save(tab.data)
       },
-      onStorage(text: string) {
-        const received = autosave.receive(text, tab.data)
-        if (!received) return
-        tab.data = reducer(tab.data, { type: 'replace', data: received })
+      importAll(data: AppData) {
+        if (!autosave.saveAll(data)) return false
+        tab.data = data
+        return true
+      },
+      receive(key: string, value: string | null) {
+        if (key === DATA_KEY && value !== null) {
+          const received = autosave.receiveGrades(value)
+          if (received) tab.data = reducer(tab.data, { type: 'replaceGrades', grades: received })
+        }
+        if (key === COLLEGE_KEY) {
+          const received = autosave.receiveCollege(value)
+          if (received) tab.data = reducer(tab.data, { type: 'setCollege', college: received })
+        }
         autosave.save(tab.data)
       },
+      close: () => void tabs.delete(tab),
     }
+    tab.storage = storageFor(name, () => tab)
+    const loaded = loadData(tab.storage)
+    if (loaded.kind === 'ok') tab.data = loaded.data
+    const autosave = createAutosave(tab.storage, loaded.kind === 'ok' && !loaded.split ? null : tab.data)
+    autosave.save(tab.data)
+    tabs.add(tab)
     return tab
+  }
+
+  /** 공개된 버전의 탭: 성적 칸의 버전 1만 읽고, 고치면 자기 성적 전체를 버전 1로 쓴다 */
+  const openOld = () => {
+    type V1 = Omit<AppData, 'version' | 'college'> & { version: number }
+    const parse = (text: string | null): V1 | null => {
+      const v = text === null ? null : (JSON.parse(text) as V1)
+      return v?.version === 1 ? v : null
+    }
+    const { college: _, ...rest } = initial
+    const tab = {
+      data: parse(shared.getItem(DATA_KEY)) ?? { ...rest, version: 1 },
+      edit(i: number, grade: 1 | 2 | 3 | 4 | 5) {
+        tab.data = { ...tab.data, courses: tab.data.courses.map((c, k) => (k === i ? { ...c, grade } : c)) }
+        storage.setItem(DATA_KEY, JSON.stringify(tab.data))
+      },
+      reset() {
+        storage.removeItem(DATA_KEY)
+        storage.removeItem(COLLEGE_KEY)
+        tab.data = { ...rest, version: 1 }
+        storage.setItem(DATA_KEY, JSON.stringify(tab.data))
+      },
+      receive(key: string, value: string | null) {
+        const received = key === DATA_KEY ? parse(value) : null
+        if (received) tab.data = received
+      },
+    }
+    const storage = storageFor('old', () => tab)
+    tabs.add(tab)
+    return tab
+  }
+  return { shared, writes, openNew, openOld }
+}
+
+describe('새 탭끼리', () => {
+  test('번갈아 고쳐도 고친 횟수만큼만 저장하고 변경이 모두 남는다', () => {
+    const { shared, writes, openNew } = browser()
+    const [one, two] = [openNew('one'), openNew('two')]
+    expect(writes).toEqual([])
+    one.edit(gradeOf(0, 1))
+    two.edit(ajou)
+    one.edit(gradeOf(1, 2))
+    two.edit({ type: 'setBasis', basis: 'rank' })
+    // 고친 칸만 쓴다
+    expect(writes).toEqual([['one', DATA_KEY], ['two', COLLEGE_KEY], ['one', DATA_KEY], ['two', COLLEGE_KEY]])
+    expect(one.data).toEqual(two.data)
+    expect(read(shared)).toEqual(one.data)
+    expect(grades(one.data)).toEqual([1, 2, null, null])
+    expect(list(one.data)).toEqual(['ajou'])
   })
-  return { tabs, writes, shared }
-}
 
-test('두 탭에서 번갈아 고쳐도 고친 횟수만큼만 저장하고 변경이 모두 남는다', () => {
-  const { tabs, writes, shared } = openTabs(2)
-  const [one, two] = tabs
-  const ids = initial.courses.map(c => c.id)
-  one.edit({ type: 'updateCourse', id: ids[0], patch: { grade: 1 } })
-  two.edit({ type: 'updateCourse', id: ids[1], patch: { grade: 2 } })
-  one.edit({ type: 'updateCourse', id: ids[2], patch: { grade: 3 } })
-  two.edit({ type: 'updateCourse', id: ids[3], patch: { grade: 4 } })
-  expect(writes).toEqual([0, 1, 0, 1])
-  expect(one.data).toEqual(two.data)
-  expect(one.data.courses.slice(0, 4).map(c => c.grade)).toEqual([1, 2, 3, 4])
-  expect(parseData(shared.getItem(DATA_KEY)!)).toEqual({ ok: true, migrated: false, data: one.data })
+  test('불러오기는 두 칸을 모두 바꾸고 다른 탭도 그 값을 받는다', () => {
+    const { shared, writes, openNew } = browser()
+    const [one, two] = [openNew('one'), openNew('two')]
+    const backup = reducer(reducer(createDefaultData(), gradeOf(0, 5)), ajou)
+    expect(one.importAll(backup)).toBe(true)
+    expect(two.data).toEqual(backup)
+    expect(read(shared)).toEqual(backup)
+    expect(writes).toHaveLength(2)
+  })
 })
 
-test('처음 읽은 데이터는 다시 저장하지 않는다', () => {
-  expect(createAutosave(makeStorage(), initial).save(initial)).toBe('skipped')
-  expect(createAutosave(makeStorage(), null).save(initial)).toBe('saved')
+describe('공개된 버전의 탭과 함께', () => {
+  test('번갈아 고쳐도 성적과 대학 목록이 모두 남는다', () => {
+    const { shared, openNew, openOld } = browser()
+    const old = openOld()
+    const tab = openNew('new')
+    tab.edit(gradeOf(0, 1))
+    tab.edit(ajou)
+    old.edit(1, 2)
+    tab.edit(gradeOf(2, 3))
+    old.edit(3, 4)
+    expect(grades(tab.data)).toEqual([1, 2, 3, 4])
+    expect(old.data.courses.slice(0, 4).map(c => c.grade)).toEqual([1, 2, 3, 4])
+    expect(list(tab.data)).toEqual(['ajou'])
+    expect(read(shared)).toEqual(tab.data)
+  })
+
+  test('새 탭을 닫은 뒤 옛 탭이 저장해도 다시 열면 대학 목록이 남아 있다', () => {
+    const { openNew, openOld } = browser()
+    const old = openOld()
+    const tab = openNew('new')
+    tab.edit(ajou)
+    tab.edit(gradeOf(0, 1))
+    tab.close()
+    old.edit(1, 2)
+    const again = openNew('again')
+    expect(list(again.data)).toEqual(['ajou'])
+    expect(grades(again.data)).toEqual([1, 2, null, null])
+  })
+
+  test('옛 탭에서 초기화하면 새 탭도 비고, 지운 목록을 되살려 쓰지 않는다', () => {
+    const { shared, writes, openNew, openOld } = browser()
+    const old = openOld()
+    const tab = openNew('new')
+    tab.edit(ajou)
+    tab.edit(gradeOf(0, 1))
+    writes.length = 0
+    old.reset()
+    expect(tab.data).toEqual(initial)
+    expect(writes).toEqual([['old', DATA_KEY]])
+    expect(shared.getItem(COLLEGE_KEY)).toBeNull()
+  })
 })
 
-test('받은 값을 이 탭에서 고치면 저장한다', () => {
-  const s = makeStorage()
-  const autosave = createAutosave(s, initial)
-  const received = autosave.receive(JSON.stringify(initial), initial)!
-  expect(autosave.save(received)).toBe('skipped')
-  expect(s.getItem(DATA_KEY)).toBeNull()
-  expect(autosave.save(reducer(received, { type: 'setGoal', patch: { target: 1.5 } }))).toBe('saved')
+describe('한 칸에 저장된 버전 2 옮기기', () => {
+  const oneCell = reducer(reducer(initial, ajou), gradeOf(0, 1))
+  const text = JSON.stringify(oneCell)
+
+  test('열면 두 칸으로 옮기고 잃는 것이 없다', () => {
+    const { shared, writes, openNew } = browser({ [DATA_KEY]: text })
+    const tab = openNew('new')
+    expect(tab.data).toEqual(oneCell)
+    expect(writes).toEqual([['new', COLLEGE_KEY], ['new', DATA_KEY]])
+    expect(loadData(shared)).toEqual({ kind: 'ok', data: oneCell, split: true, collegeCorrupt: null })
+  })
+
+  test('옮기다 실패하면 원래 데이터를 남기고, 성적만 고쳐도 두 칸을 함께 다시 쓴다', () => {
+    const s = makeStorage({ [DATA_KEY]: text })
+    let full = true
+    const storage: Storage = {
+      ...s,
+      setItem(k, v) {
+        if (full && k === DATA_KEY) throw new Error('full')
+        s.setItem(k, v)
+      },
+    }
+    const autosave = createAutosave(storage, null)
+    expect(autosave.save(oneCell)).toBe('failed')
+    expect([s.getItem(DATA_KEY), s.getItem(COLLEGE_KEY)]).toEqual([text, null])
+    full = false
+    const edited = reducer(oneCell, gradeOf(1, 2))
+    expect(autosave.save(edited)).toBe('saved')
+    expect(read(s)).toEqual(edited)
+  })
 })
 
-test('깨진 값을 받으면 무시한다', () => {
-  const s = makeStorage()
-  const autosave = createAutosave(s, initial)
-  expect(autosave.receive('{', initial)).toBeNull()
-  expect(autosave.save(initial)).toBe('skipped')
-  expect(s.length).toBe(0)
-})
+describe('저장과 받기', () => {
+  test('처음 읽은 데이터는 다시 저장하지 않는다', () => {
+    expect(createAutosave(makeStorage(), initial).save(initial)).toBe('skipped')
+    expect(createAutosave(makeStorage(), null).save(initial)).toBe('saved')
+  })
 
-test('저장에 실패하면 failed이고, 다음에 다시 시도한다', () => {
-  let full = true
-  const s = makeStorage()
-  const storage: Storage = {
-    ...s,
-    setItem(k, v) {
-      if (full) throw new Error('full')
-      s.setItem(k, v)
-    },
-  }
-  const autosave = createAutosave(storage, null)
-  expect(autosave.save(initial)).toBe('failed')
-  full = false
-  expect(autosave.save(initial)).toBe('saved')
-})
+  test('화면에 반영하기 전에 변경이 잇달아 와도 먼저 받은 값을 되저장하지 않는다', () => {
+    const s = makeStorage()
+    const autosave = createAutosave(s, initial)
+    const send = (target: number) => {
+      const other = makeStorage()
+      saveBoth(other, reducer(reducer(initial, { type: 'setGoal', patch: { target } }), ajou))
+      const g = autosave.receiveGrades(other.getItem(DATA_KEY)!)!
+      const college = autosave.receiveCollege(other.getItem(COLLEGE_KEY)!)!
+      return reducer(reducer(initial, { type: 'replaceGrades', grades: g }), { type: 'setCollege', college })
+    }
+    const [first, second] = [send(2), send(3)]
+    expect(autosave.save(first)).toBe('skipped')
+    expect(autosave.save(second)).toBe('skipped')
+    expect(s.length).toBe(0)
+  })
 
-test('화면에 반영하기 전에 변경이 잇달아 와도 먼저 받은 값을 되저장하지 않는다', () => {
-  const s = makeStorage()
-  const autosave = createAutosave(s, initial)
-  const first = autosave.receive(JSON.stringify(reducer(initial, { type: 'setGoal', patch: { target: 2 } })), initial)!
-  const second = autosave.receive(JSON.stringify(reducer(initial, { type: 'setGoal', patch: { target: 3 } })), initial)!
-  expect(autosave.save(first)).toBe('skipped')
-  expect(autosave.save(second)).toBe('skipped')
-  expect(s.length).toBe(0)
-})
+  test('깨진 값을 받으면 무시한다', () => {
+    const autosave = createAutosave(makeStorage(), initial)
+    expect(autosave.receiveGrades('{')).toBeNull()
+    expect(autosave.receiveCollege('{')).toBeNull()
+  })
 
-/** 업데이트 전부터 열려 있던 탭이 저장하는 버전 1 글자 */
-function asV1(data: AppData) {
-  const { college: _, ...rest } = data
-  return JSON.stringify({ ...rest, version: 1 })
-}
+  test('저장에 실패하면 failed이고, 다음에 다시 시도한다', () => {
+    let full = true
+    const s = makeStorage()
+    const storage: Storage = {
+      ...s,
+      setItem(k, v) {
+        if (full) throw new Error('full')
+        s.setItem(k, v)
+      },
+    }
+    const autosave = createAutosave(storage, initial)
+    const edited = reducer(initial, gradeOf(0, 1))
+    expect(autosave.save(edited)).toBe('failed')
+    full = false
+    expect(autosave.save(edited)).toBe('saved')
+    expect(s.getItem(COLLEGE_KEY)).toBeNull()
+  })
 
-test('예전 탭이 버전 1로 저장한 값을 받으면 성적은 받고 대학 목록은 지키며 한 번만 저장한다', () => {
-  const s = makeStorage()
-  const mine = reducer(initial, { type: 'addUniversity', universityId: 'ajou' })
-  const autosave = createAutosave(s, mine)
-  const edited = reducer(initial, { type: 'setGoal', patch: { target: 2 } })
-  const received = autosave.receive(asV1(edited), mine)!
-  expect(received.goal.target).toBe(2)
-  expect(received.courses).toEqual(edited.courses)
-  expect(received.college).toEqual(mine.college)
-  expect(autosave.save(received)).toBe('saved')
-  expect(autosave.save(received)).toBe('skipped')
-  expect(parseData(s.getItem(DATA_KEY)!)).toEqual({ ok: true, migrated: false, data: received })
-})
-
-test('새 탭 둘과 예전 탭이 함께 열려 있어도 저장이 되풀이되지 않고 목록이 남는다', () => {
-  const { tabs, writes, shared } = openTabs(2)
-  const [one, two] = tabs
-  one.edit({ type: 'addUniversity', universityId: 'ajou' })
-  expect(writes).toEqual([0])
-  // 예전 탭: 버전 2를 읽지 못해 자기 성적만 버전 1로 쓴다
-  const old = asV1(reducer(initial, { type: 'setGoal', patch: { target: 2 } }))
-  shared.setItem(DATA_KEY, old)
-  one.onStorage(old)
-  two.onStorage(old)
-  expect(writes.length).toBeLessThanOrEqual(3)
-  for (const tab of tabs) {
-    expect(tab.data.goal.target).toBe(2)
-    expect(tab.data.college.list.map(e => e.universityId)).toEqual(['ajou'])
-  }
-  expect(parseData(shared.getItem(DATA_KEY)!)).toMatchObject({ ok: true, migrated: false })
+  test('깨진 대학 칸은 불러오기 전까지 덮어쓰지 않고, 성적은 저장한다', () => {
+    const s = makeStorage({ [COLLEGE_KEY]: '{' })
+    const autosave = createAutosave(s, initial, { holdCollege: true })
+    const edited = reducer(reducer(initial, gradeOf(0, 1)), ajou)
+    expect(autosave.save(edited)).toBe('saved')
+    expect(s.getItem(COLLEGE_KEY)).toBe('{')
+    expect(s.getItem(DATA_KEY)).not.toBeNull()
+    expect(autosave.saveAll(edited)).toBe(true)
+    expect(read(s)).toEqual(edited)
+    expect(autosave.save(reducer(edited, { type: 'setBasis', basis: 'rank' }))).toBe('saved')
+    expect(read(s).college.basis).toBe('rank')
+  })
 })

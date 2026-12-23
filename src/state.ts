@@ -7,6 +7,7 @@ import type {
   ExamArea,
   Goal,
   Grade5,
+  Grades,
   Overrides,
   ScenarioId,
   SemesterId,
@@ -26,6 +27,8 @@ export type Action =
   | { type: 'addCustomTrack'; universityId: string }
   | { type: 'updateCustomTrack'; universityId: string; id: string; patch: Partial<Omit<CustomTrack, 'id'>> }
   | { type: 'removeCustomTrack'; universityId: string; id: string }
+  | { type: 'replaceGrades'; grades: Grades }
+  | { type: 'setCollege'; college: College }
   | { type: 'replace'; data: AppData }
 
 function without(overrides: Overrides, id: string): Overrides {
@@ -113,6 +116,10 @@ export function reducer(state: AppData, action: Action): AppData {
       )
     case 'removeCustomTrack':
       return withCustom(state, action.universityId, custom => custom.filter(t => t.id !== action.id))
+    case 'replaceGrades':
+      return { ...state, ...action.grades }
+    case 'setCollege':
+      return { ...state, college: action.college }
     case 'replace':
       return action.data
   }

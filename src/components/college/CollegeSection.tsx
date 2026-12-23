@@ -9,6 +9,7 @@ import { UniversityItem } from './UniversityItem'
 import { UniversitySearch } from './UniversitySearch'
 
 const BASES: [College['basis'], string][] = [
+  ['auto', '자동'],
   ['average', '평균 기준'],
   ['rank', '석차 기준'],
 ]

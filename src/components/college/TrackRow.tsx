@@ -1,3 +1,4 @@
+import { resolveBasis } from '../../lib/college/basis'
 import { compareTrack, myNineGrade, type Comparison, type MyNineGrade } from '../../lib/college/compare'
 import { admissions, extraCoursesOf, type Minimum, type Result, type Track } from '../../lib/college/data'
 import { evaluateMinimum } from '../../lib/college/minimum'
@@ -96,7 +97,8 @@ function SourceLink({ id, page }: { id: string; page: number | null }) {
 
 export function TrackRow({ track, data }: { track: Track; data: AppData }) {
   const { result, subjects, minimum } = track
-  const { basis, exam } = data.college
+  const { exam } = data.college
+  const basis = resolveBasis(data.courses, data.college.basis)
   const mine = myNineGrade(data.courses, subjects, basis, extraCoursesOf(track.id))
   const comparison = compareTrack({
     type: track.type,

@@ -1,3 +1,4 @@
+import { resolveBasis } from '../../lib/college/basis'
 import { compareTrack, myNineGrade } from '../../lib/college/compare'
 import { parseCut, parseInteger } from '../../lib/storage'
 import { TRACK_TYPES, type CollegeEntry, type CustomTrack, type TrackType } from '../../lib/types'
@@ -14,7 +15,7 @@ interface Props extends CollegeProps {
 
 export function CustomTracks({ entry, data, canAdd, dispatch, confirm }: Props) {
   const { universityId, custom } = entry
-  const { basis } = data.college
+  const basis = resolveBasis(data.courses, data.college.basis)
   const mine = myNineGrade(data.courses, null, basis)
 
   const remove = (track: CustomTrack) =>

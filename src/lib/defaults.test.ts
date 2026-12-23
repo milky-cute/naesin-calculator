@@ -29,6 +29,6 @@ test('시나리오와 목표는 비어 있다', () => {
     version: 2,
     scenarios: { A: {}, B: {} },
     goal: { target: null, thirdYearCredits: null },
-    college: { list: [], basis: 'average', exam: { 국어: null, 수학: null, 영어: null, 사회탐구: null, 과학탐구: null, 한국사: null } },
+    college: { list: [], basis: 'auto', starred: [], exam: { 국어: null, 수학: null, 영어: null, 사회탐구: null, 과학탐구: null, 한국사: null } },
   })
 })

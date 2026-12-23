@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import { BreakdownChart } from './components/BreakdownChart'
 import { CollegeSection } from './components/college/CollegeSection'
 import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog'
@@ -12,7 +12,7 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { TrendChart } from './components/TrendChart'
 import { createAutosave } from './lib/autosave'
 import { createDefaultData } from './lib/defaults'
-import { clearOwnKeys, DATA_KEY, loadData } from './lib/storage'
+import { clearOwnKeys, COLLEGE_KEY, DATA_KEY, loadData } from './lib/storage'
 import type { AppData } from './lib/types'
 import { reducer } from './state'
 import { useTheme } from './theme'
@@ -33,6 +33,8 @@ interface Boot {
   autosave: ReturnType<typeof createAutosave> | null
   /** 저장된 데이터를 읽지 못한 이유. 있으면 자동 저장을 멈춘다 */
   corrupt: string | null
+  /** 대학 칸만 읽지 못한 이유. 성적은 저장하고 대학 칸은 그대로 둔다 */
+  collegeCorrupt: string | null
 }
 
 function boot(): Boot {
@@ -41,35 +43,36 @@ function boot(): Boot {
   try {
     storage = window.localStorage
   } catch {
-    return { data: fallback, autosave: null, corrupt: null }
+    return { data: fallback, autosave: null, corrupt: null, collegeCorrupt: null }
   }
   const loaded = loadData(storage)
   switch (loaded.kind) {
     case 'ok':
-      return { data: loaded.data, autosave: createAutosave(storage, loaded.data), corrupt: null }
+      return {
+        data: loaded.data,
+        // 한 칸에 든 버전 2는 아직 저장하지 않은 것으로 보고, 첫 자동 저장이 두 칸으로 옮긴다
+        autosave: createAutosave(storage, loaded.split ? loaded.data : null, { holdCollege: loaded.collegeCorrupt !== null }),
+        corrupt: null,
+        collegeCorrupt: loaded.collegeCorrupt,
+      }
     case 'empty':
-      return { data: fallback, autosave: createAutosave(storage, fallback), corrupt: null }
+      return { data: fallback, autosave: createAutosave(storage, fallback), corrupt: null, collegeCorrupt: null }
     case 'corrupt':
-      return { data: fallback, autosave: createAutosave(storage, null), corrupt: loaded.reason }
+      return { data: fallback, autosave: createAutosave(storage, null), corrupt: loaded.reason, collegeCorrupt: null }
     case 'unavailable':
-      return { data: fallback, autosave: null, corrupt: null }
+      return { data: fallback, autosave: null, corrupt: null, collegeCorrupt: null }
   }
 }
 
 export function App() {
-  const [{ data: initial, autosave, corrupt }] = useState(boot)
+  const [{ data: initial, autosave, corrupt, collegeCorrupt }] = useState(boot)
   const [data, dispatch] = useReducer(reducer, initial)
   const [corruptReason, setCorruptReason] = useState(corrupt)
+  const [collegeReason, setCollegeReason] = useState(collegeCorrupt)
   /** lost는 저장하지 못한 입력이 다른 탭에서 받은 값으로 바뀐 상태 */
   const [saveState, setSaveState] = useState<'ok' | 'failed' | 'lost'>(autosave === null ? 'failed' : 'ok')
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [theme, setTheme] = useTheme()
-
-  /** 다른 탭의 값을 받을 때 이 탭의 최신 대학 정보를 넘기기 위해 둔다 */
-  const latest = useRef(data)
-  useEffect(() => {
-    latest.current = data
-  }, [data])
 
   useEffect(() => {
     if (!autosave || corruptReason !== null) return
@@ -79,21 +82,34 @@ export function App() {
 
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key !== DATA_KEY || e.newValue === null) return
-      const received = autosave?.receive(e.newValue, latest.current)
-      if (!received) return
-      dispatch({ type: 'replace', data: received })
-      setCorruptReason(null)
+      if (e.key === DATA_KEY && e.newValue !== null) {
+        const grades = autosave?.receiveGrades(e.newValue)
+        if (!grades) return
+        dispatch({ type: 'replaceGrades', grades })
+        setCorruptReason(null)
+      } else if (e.key === COLLEGE_KEY) {
+        const college = autosave?.receiveCollege(e.newValue)
+        if (!college) return
+        dispatch({ type: 'setCollege', college })
+        setCollegeReason(null)
+      } else return
       setSaveState(state => (state === 'failed' ? 'lost' : state))
     }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [autosave])
 
-  /** 바꾼 데이터는 위의 자동 저장이 바로 저장하고, 다른 탭도 그 값을 받는다 */
   const replaceAll = (next: AppData) => {
     dispatch({ type: 'replace', data: next })
     setCorruptReason(null)
+    setCollegeReason(null)
+  }
+
+  /** 두 칸이 모두 저장된 뒤에만 화면을 바꾼다. 저장소를 아예 쓸 수 없으면 이번 화면에서만 바꾼다 */
+  const importData = (next: AppData): boolean => {
+    if (autosave && !autosave.saveAll(next)) return false
+    replaceAll(next)
+    return true
   }
 
   const reset = () => {
@@ -103,7 +119,9 @@ export function App() {
       // 저장소가 막혀 있으면 지울 것도 없다. 화면만 처음으로 돌린다.
     }
     setTheme('system')
-    replaceAll(createDefaultData())
+    const next = createDefaultData()
+    if (autosave) setSaveState(autosave.saveAll(next) ? 'ok' : 'failed')
+    replaceAll(next)
   }
 
   return (
@@ -124,6 +142,12 @@ export function App() {
           <p className="notice" role="alert">
             저장된 성적을 읽을 수 없어요. {corruptReason} 원래 값을 지우지 않으려고 자동 저장을 멈췄어요. {' '}
             <a href="#data">저장과 백업</a>에서 초기화하거나 백업 파일을 불러오면 다시 저장해요.
+          </p>
+        )}
+        {collegeReason !== null && (
+          <p className="notice" role="alert">
+            저장된 대학 정보를 읽을 수 없어요. {collegeReason} 원래 값을 지우지 않으려고 대학 정보만 저장을 멈췄어요. 성적은 그대로
+            저장돼요. 초기화하거나 백업 파일을 불러오면 다시 저장해요.
           </p>
         )}
         {saveState === 'lost' && (
@@ -147,7 +171,7 @@ export function App() {
         </section>
         <NineGradePanel courses={data.courses} />
         <CollegeSection data={data} dispatch={dispatch} confirm={setConfirmation} />
-        <DataControls data={data} confirm={setConfirmation} onImport={replaceAll} onReset={reset} />
+        <DataControls data={data} confirm={setConfirmation} onImport={importData} onReset={reset} />
       </main>
       <footer>
         글꼴 Pretendard는 SIL Open Font License 1.1을 따라요.{' '}
