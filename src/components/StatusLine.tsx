@@ -1,5 +1,5 @@
 import { average } from '../lib/average'
-import { overallNine, resolveBasis } from '../lib/college/basis'
+import { basisText, overallNine, resolveBasis } from '../lib/college/basis'
 import { formatAverage } from '../lib/format'
 import type { AppData } from '../lib/types'
 
@@ -14,7 +14,7 @@ export function StatusLine({ data }: { data: AppData }) {
       </span>
       <span>
         9등급 환산 <b>{nine.outOfRange ? '범위 밖' : formatAverage(nine.value)}</b>{' '}
-        <small>{basis === 'rank' ? `석차 ${nine.used}/${nine.total}과목` : '평균 기준'}</small>
+        <small>{basisText(basis, nine)}</small>
       </span>
     </p>
   )

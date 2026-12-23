@@ -51,8 +51,19 @@ export function CollegeTab({ data, dispatch, confirm, detail, onOpen, onClose }:
   useEffect(() => {
     const closed = lastOpen.current
     lastOpen.current = openId
-    if (closed !== null && openId === null) focusLine(closed, 'open')
-  }, [openId])
+    // 편집 중에는 전형 줄이 없다. 초점은 누른 단추나 Reorder가 정한 곳에 둔다
+    if (closed !== null && openId === null && !editing) focusLine(closed, 'open')
+  }, [openId, editing])
+
+  // 목록에 없는 전형의 주소가 남아 있으면 나중에 그 대학을 넣을 때 창이 저절로 열린다
+  useEffect(() => {
+    if (detail !== null && openId === null) onClose()
+  }, [detail, openId, onClose])
+
+  const toggleEditing = () => {
+    setEditing(!editing)
+    if (open) onClose()
+  }
 
   const line = (item: Item, isStarred: boolean) => (
     <TrackLine
@@ -88,7 +99,7 @@ export function CollegeTab({ data, dispatch, confirm, detail, onOpen, onClose }:
             </button>
           ))}
         </div>
-        <button type="button" className="text" disabled={isEmpty} aria-expanded={editing && !isEmpty} onClick={() => setEditing(!editing)}>
+        <button type="button" className="text" disabled={isEmpty} aria-expanded={editing && !isEmpty} onClick={toggleEditing}>
           {editing && !isEmpty ? '편집 끝' : '편집'}
         </button>
         <button ref={addButton} type="button" className={adding ? undefined : 'primary'} aria-expanded={adding} onClick={() => setAdding(!adding)}>

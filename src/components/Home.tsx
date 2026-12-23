@@ -1,6 +1,6 @@
-import type { Dispatch } from 'react'
+import { useRef, type Dispatch } from 'react'
 import { average, isGraded, SETS, type SetId } from '../lib/average'
-import { overallNine, resolveBasis } from '../lib/college/basis'
+import { basisText, overallNine, resolveBasis } from '../lib/college/basis'
 import { buildList } from '../lib/college/list'
 import { formatAverage } from '../lib/format'
 import type { Route } from '../lib/route'
@@ -29,6 +29,7 @@ interface Props {
 
 export function Home({ data, dispatch, go }: Props) {
   const { courses, college } = data
+  const picks = useRef<HTMLElement>(null)
   if (!courses.some(isGraded)) {
     return (
       <div className="steps">
@@ -49,9 +50,20 @@ export function Home({ data, dispatch, go }: Props) {
   }
 
   const all = average(courses)
-  const nine = overallNine(courses, resolveBasis(courses, college.basis))
+  const basis = resolveBasis(courses, college.basis)
+  const nine = overallNine(courses, basis)
   const { starred } = buildList(college, '전체')
   const openCollege = () => go({ tab: 'college', detail: null })
+
+  /** 별을 끄면 줄이 사라지므로 키보드를 다음 줄로 옮긴다 */
+  const unstar = (id: string, index: number) => {
+    dispatch({ type: 'toggleStar', id })
+    setTimeout(() => {
+      const stars = picks.current?.querySelectorAll<HTMLElement>('.star') ?? []
+      const target = stars[Math.min(index, stars.length - 1)] ?? picks.current?.querySelector<HTMLElement>('.head button')
+      target?.focus()
+    })
+  }
 
   return (
     <>
@@ -68,7 +80,10 @@ export function Home({ data, dispatch, go }: Props) {
                   <NineGradePanel courses={courses} />
                 </Info>
               </dt>
-              <dd>{nine.outOfRange ? '범위 밖' : formatAverage(nine.value)}</dd>
+              <dd>
+                {nine.outOfRange ? '범위 밖' : formatAverage(nine.value)}
+                <small>{basisText(basis, nine)}</small>
+              </dd>
             </div>
             {OTHERS.map(set => (
               <div key={set}>
@@ -81,7 +96,7 @@ export function Home({ data, dispatch, go }: Props) {
         <TrendChart courses={courses} />
       </div>
 
-      <section className="picks" aria-labelledby="picks-title">
+      <section className="picks" ref={picks} aria-labelledby="picks-title">
         <div className="head">
           <h2 id="picks-title">관심 전형</h2>
           <button type="button" className="text" onClick={openCollege}>
@@ -92,14 +107,14 @@ export function Home({ data, dispatch, go }: Props) {
           <p className="empty">대학 탭에서 별을 누른 전형이 여기에 모여요.</p>
         ) : (
           <ul className="lines">
-            {starred.map(item => (
+            {starred.map((item, i) => (
               <TrackLine
                 key={item.id}
                 item={item}
                 data={data}
                 starred
                 withUniversity
-                onStar={() => dispatch({ type: 'toggleStar', id: item.id })}
+                onStar={() => unstar(item.id, i)}
                 // 뒤로 가기를 누르면 상세 창만 닫히고 대학 목록이 남도록 두 번에 나눠 옮긴다
                 onOpen={() => {
                   openCollege()

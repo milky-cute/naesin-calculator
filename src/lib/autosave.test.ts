@@ -273,3 +273,30 @@ describe('저장과 받기', () => {
     expect(read(s).college.basis).toBe('rank')
   })
 })
+
+test('성적 칸만 깨졌을 때 다른 탭이 성적을 저장해도 대학 칸은 그대로다', () => {
+  const mine = [ajou, { type: 'toggleStar', id: 'sogang-1' } as Action].reduce(reducer, initial)
+  const s = makeStorage()
+  saveBoth(s, mine)
+  s.setItem(DATA_KEY, '{깨짐')
+  const before = s.getItem(COLLEGE_KEY)
+
+  const loaded = loadData(s)
+  if (loaded.kind !== 'corrupt') throw new Error(loaded.kind)
+  expect(loaded.data.college).toEqual(mine.college)
+  const autosave = createAutosave(s, loaded.data, { holdCollege: loaded.collegeCorrupt !== null })
+
+  const { courses, scenarios, goal } = reducer(initial, gradeOf(0, 2))
+  const text = JSON.stringify({ version: 1, courses, scenarios, goal })
+  s.setItem(DATA_KEY, text)
+  const shown = reducer(loaded.data, { type: 'replaceGrades', grades: autosave.receiveGrades(text)! })
+  expect(autosave.save(shown)).toBe('skipped')
+  expect(s.getItem(COLLEGE_KEY)).toBe(before)
+})
+
+test('두 칸이 모두 깨졌으면 성적을 받은 뒤에도 대학 칸을 덮어쓰지 않는다', () => {
+  const s = makeStorage({ [DATA_KEY]: '{깨짐', [COLLEGE_KEY]: '{깨짐' })
+  const loaded = loadData(s)
+  if (loaded.kind !== 'corrupt') throw new Error(loaded.kind)
+  expect(loaded.collegeCorrupt).toEqual(expect.any(String))
+})

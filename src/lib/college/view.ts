@@ -27,6 +27,9 @@ export interface TrackView {
 
 export const unitOf = (track: Track) => (track.campus === null ? track.unit : `${track.unit} ${track.campus}캠퍼스`)
 
+export const subjectsText = ({ subjects, status }: Track): string =>
+  subjects?.text ?? (status === 'unknown' ? '확인 필요' : '서류를 종합해서 평가해 정해진 반영 교과가 없어요.')
+
 export function viewItem(item: Item, data: AppData): TrackView {
   const { exam, basis: setting } = data.college
   const basis = resolveBasis(data.courses, setting)

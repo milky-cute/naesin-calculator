@@ -46,7 +46,13 @@ function boot(): Boot {
     case 'empty':
       return { data: fallback, autosave: createAutosave(storage, fallback), corrupt: null, collegeCorrupt: null }
     case 'corrupt':
-      return { data: fallback, autosave: createAutosave(storage, null), corrupt: loaded.reason, collegeCorrupt: null }
+      return {
+        data: loaded.data,
+        // 다른 탭의 성적을 받아 저장이 다시 시작돼도 멀쩡한 대학 칸을 덮어쓰지 않게, 읽은 값을 이미 저장된 것으로 본다
+        autosave: createAutosave(storage, loaded.data, { holdCollege: loaded.collegeCorrupt !== null }),
+        corrupt: loaded.reason,
+        collegeCorrupt: loaded.collegeCorrupt,
+      }
     case 'unavailable':
       return { data: fallback, autosave: null, corrupt: null, collegeCorrupt: null }
   }

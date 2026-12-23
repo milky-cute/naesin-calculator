@@ -3,7 +3,8 @@ import { createDefaultData } from '../defaults'
 import { makeCourse } from '../testCourse'
 import type { AppData, CustomTrack } from '../types'
 import { findItem } from './list'
-import { viewItem } from './view'
+import { admissions } from './data'
+import { subjectsText, viewItem } from './view'
 
 const custom: CustomTrack = { id: 'x1', unit: '가상학과', name: '', type: '교과', cut50: 2.4, cut70: 2.7, resultYear: 2026, minimumMemo: '3합 7' }
 const base = createDefaultData()
@@ -60,4 +61,11 @@ test('직접 입력한 전형은 전 과목으로 비교한다', () => {
 test('직접 고른 기준이 자동보다 우선한다', () => {
   // 5등급 평균 2.00은 환산표에서 3.16이다
   expect(view('sogang-1', data({ basis: 'average' })).mine).toMatchObject({ kind: 'ok', value: 3.16 })
+})
+
+test('원문을 찾지 못한 전형은 반영 교과가 없다고 단정하지 않는다', () => {
+  const text = (id: string) => subjectsText(admissions.tracks.find(t => t.id === id)!)
+  expect(text('kaist-1')).toBe('확인 필요')
+  expect(text('snu-1')).toBe('서류를 종합해서 평가해 정해진 반영 교과가 없어요.')
+  expect(text('sogang-1')).toContain('전 과목')
 })

@@ -463,6 +463,12 @@ legend {
   font-weight: 650;
 }
 
+.averages dd small {
+  display: block;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
 .verdicts {
   display: flex;
   flex-wrap: wrap;
@@ -1852,8 +1858,8 @@ dialog::backdrop {
 
   /* 상세 창이 열리면 목록이 왼쪽으로 비켜서 계속 누를 수 있다 */
   .with-detail {
-    max-width: calc(100vw - var(--panel) - 3rem);
-    margin-left: min(0px, calc((100vw - 66rem) / -2 + 8rem));
+    /* 목록이 시작하는 자리부터 상세 창까지. 스크롤 막대가 차지하는 폭까지 남겨 둔다 */
+    max-width: calc(100vw - var(--panel) - 3.5rem - max(0px, (100vw - 66rem) / 2));
   }
 
   #summary {
@@ -1910,7 +1916,7 @@ dialog::backdrop {
   }
 }
 
-@media (min-width: 48rem) and (max-width: 82rem) {
+@media (min-width: 48rem) and (max-width: 100rem) {
   .with-detail .open {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.125rem 0.5rem;

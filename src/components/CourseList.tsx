@@ -21,6 +21,12 @@ export function CourseList({ courses, dispatch, confirm }: Props) {
   const gradable = listed.filter(c => c.grade !== 'none')
   const graded = gradable.filter(isGraded).length
 
+  /** 펼친 채 두면 돌아왔을 때 초점이 다시 입력칸으로 튄다 */
+  const changeSemester = (next: typeof semester) => {
+    setSemester(next)
+    setExpanded(null)
+  }
+
   const remove = (course: Course) =>
     confirm({
       title: '과목을 삭제할까요?',
@@ -41,7 +47,7 @@ export function CourseList({ courses, dispatch, confirm }: Props) {
         성적
       </h2>
       <div className="grades-head">
-        <SemesterTabs label="입력할 학기" value={semester} onChange={setSemester} />
+        <SemesterTabs label="입력할 학기" value={semester} onChange={changeSemester} />
         <p className="semester-average">
           <span>
             {semester} 평균 <strong>{formatAverage(average(listed))}</strong>

@@ -195,7 +195,8 @@ type Loaded =
       collegeCorrupt: string | null
     }
   | { kind: 'empty' }
-  | { kind: 'corrupt'; reason: string }
+  /** 성적 칸을 읽지 못함. data에는 기본 성적과, 대학 칸이 멀쩡하면 그 대학 정보가 있다 */
+  | { kind: 'corrupt'; reason: string; data: AppData; collegeCorrupt: string | null }
   | { kind: 'unavailable' }
 
 export function loadData(s: Storage): Loaded {
@@ -211,19 +212,14 @@ export function loadData(s: Storage): Loaded {
 
   const parsed: ReturnType<typeof parseData> =
     text === null ? { ok: true, data: createDefaultData() } : parseData(text)
-  if (!parsed.ok) return { kind: 'corrupt', reason: parsed.reason }
-  const { data } = parsed
-  if (collegeText === null) {
-    const oneCell = text !== null && (JSON.parse(text) as Dict).version === 2
-    return { kind: 'ok', data, split: !oneCell, collegeCorrupt: null }
-  }
-  const college = parseCollege(collegeText)
-  return {
-    kind: 'ok',
-    data: { ...data, college: college.ok ? college.college : createEmptyCollege() },
-    split: true,
-    collegeCorrupt: college.ok ? null : college.reason,
-  }
+  const college = collegeText === null ? null : parseCollege(collegeText)
+  const base = parsed.ok ? parsed.data : createDefaultData()
+  const data = college === null ? base : { ...base, college: college.ok ? college.college : createEmptyCollege() }
+  const collegeCorrupt = college === null || college.ok ? null : college.reason
+  if (!parsed.ok) return { kind: 'corrupt', reason: parsed.reason, data, collegeCorrupt }
+
+  const oneCell = text !== null && college === null && (JSON.parse(text) as Dict).version === 2
+  return { kind: 'ok', data, split: !oneCell, collegeCorrupt }
 }
 
 function write(s: Storage, key: string, value: object): boolean {

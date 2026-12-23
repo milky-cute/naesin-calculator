@@ -4,7 +4,7 @@ import { COMFORTABLE_MAX, SIMILAR_MAX } from '../../lib/college/criteria'
 import { admissions, type Track } from '../../lib/college/data'
 import type { Item } from '../../lib/college/list'
 import { evaluateMinimum } from '../../lib/college/minimum'
-import { viewItem, type TrackView } from '../../lib/college/view'
+import { subjectsText, viewItem, type TrackView } from '../../lib/college/view'
 import { formatAverage, formatDiff } from '../../lib/format'
 import type { AppData } from '../../lib/types'
 import type { Action } from '../../state'
@@ -185,7 +185,7 @@ function TrackFacts({ track, view, exam }: { track: Track; view: TrackView; exam
       </div>
       <div>
         <dt>반영 교과</dt>
-        <dd>{subjects?.text ?? '서류를 종합해서 평가해 정해진 반영 교과가 없어요.'}</dd>
+        <dd>{subjectsText(track)}</dd>
       </div>
       {result && (
         <div>

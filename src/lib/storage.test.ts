@@ -76,7 +76,7 @@ describe('읽기와 쓰기', () => {
 
   test('깨진 값은 알리고 그대로 둔다', () => {
     const s = makeStorage({ [DATA_KEY]: '{' })
-    expect(loadData(s)).toEqual({ kind: 'corrupt', reason: expect.any(String) })
+    expect(loadData(s)).toMatchObject({ kind: 'corrupt', reason: expect.any(String) })
     expect(s.getItem(DATA_KEY)).toBe('{')
   })
 
