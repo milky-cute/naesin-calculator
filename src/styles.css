@@ -954,6 +954,7 @@ legend {
 .university a,
 .track a {
   display: inline-block;
+  min-width: 2.75rem;
   padding: 0.625rem 0;
   color: var(--accent);
 }
