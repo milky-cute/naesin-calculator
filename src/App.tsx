@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { BreakdownChart } from './components/BreakdownChart'
+import { CollegeSection } from './components/college/CollegeSection'
 import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog'
 import { CourseList } from './components/CourseList'
 import { DataControls } from './components/DataControls'
@@ -21,8 +22,9 @@ const SECTIONS = [
   ['input', '입력'],
   ['breakdown', '비교'],
   ['trend', '추이'],
-  ['plan', '예측·목표'],
+  ['plan', '예측'],
   ['nine', '환산'],
+  ['college', '대학'],
   ['data', '백업'],
 ] as const
 
@@ -144,6 +146,7 @@ export function App() {
           <GoalPanel data={data} dispatch={dispatch} />
         </section>
         <NineGradePanel courses={data.courses} />
+        <CollegeSection data={data} dispatch={dispatch} confirm={setConfirmation} />
         <DataControls data={data} confirm={setConfirmation} onImport={replaceAll} onReset={reset} />
       </main>
       <footer>

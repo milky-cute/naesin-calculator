@@ -47,7 +47,7 @@ export function DataControls({ data, confirm, onImport, onReset }: Props) {
     if (!parsed.ok) return say(`불러오지 못했어요. ${parsed.reason} 지금 성적은 그대로예요.`, true)
     confirm({
       title: '백업 파일을 불러올까요?',
-      body: `지금 성적을 모두 바꿉니다. 파일에는 ${parsed.data.courses.length}과목이 있어요.`,
+      body: `지금 성적과 대학 목록을 모두 바꿉니다. 파일에는 ${parsed.data.courses.length}과목과 대학 ${parsed.data.college.list.length}곳이 있어요.`,
       confirmLabel: '불러오기',
       onConfirm: () => {
         onImport(parsed.data)
@@ -59,7 +59,7 @@ export function DataControls({ data, confirm, onImport, onReset }: Props) {
   const reset = () =>
     confirm({
       title: '모두 초기화할까요?',
-      body: '입력한 성적, 예측, 목표를 지우고 기본 과목으로 돌아가요. 되돌릴 수 없으니 필요하면 먼저 내보내세요.',
+      body: '입력한 성적, 예측, 목표, 대학 목록, 수능 예상 등급을 지우고 기본 과목으로 돌아가요. 되돌릴 수 없으니 필요하면 먼저 내보내세요.',
       confirmLabel: '초기화',
       onConfirm: () => {
         onReset()
