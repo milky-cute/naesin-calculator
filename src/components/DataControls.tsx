@@ -3,7 +3,7 @@ import { parseData } from '../lib/storage'
 import type { AppData } from '../lib/types'
 import type { Confirmation } from './ConfirmDialog'
 
-interface Props {
+export interface DataControlsProps {
   data: AppData
   confirm(confirmation: Confirmation): void
   /** false면 저장하지 못해 아무것도 바꾸지 않았다는 뜻이다 */
@@ -24,7 +24,7 @@ function today() {
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-')
 }
 
-export function DataControls({ data, confirm, onImport, onReset }: Props) {
+export function DataControls({ data, confirm, onImport, onReset }: DataControlsProps) {
   const file = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null)
   const [drawing, setDrawing] = useState(false)
@@ -90,8 +90,8 @@ export function DataControls({ data, confirm, onImport, onReset }: Props) {
   }
 
   return (
-    <section id="data" aria-labelledby="data-title">
-      <h2 id="data-title">저장과 백업</h2>
+    <>
+      <h3>저장과 백업</h3>
       <div className="backup">
         <div className="backup-buttons">
           <button type="button" className="primary" onClick={exportFile}>
@@ -128,6 +128,6 @@ export function DataControls({ data, confirm, onImport, onReset }: Props) {
       <p className={message?.error ? 'message error' : 'message'} role="status">
         {message?.text}
       </p>
-    </section>
+    </>
   )
 }

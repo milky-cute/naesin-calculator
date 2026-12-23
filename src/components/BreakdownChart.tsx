@@ -12,7 +12,7 @@ const KINDS: [BreakdownKind, string][] = [
 export function BreakdownChart({ courses }: { courses: Course[] }) {
   const [kind, setKind] = useState<BreakdownKind>('year')
   return (
-    <section id="breakdown" aria-labelledby="breakdown-title">
+    <section aria-labelledby="breakdown-title">
       <h2 id="breakdown-title">등급 비교</h2>
       <div className="semesters" role="group" aria-label="비교 기준">
         {KINDS.map(([value, label]) => (

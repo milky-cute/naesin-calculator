@@ -1,32 +1,20 @@
-import { useEffect, useReducer, useState } from 'react'
-import { BreakdownChart } from './components/BreakdownChart'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import { CollegeSection } from './components/college/CollegeSection'
 import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog'
 import { CourseList } from './components/CourseList'
-import { DataControls } from './components/DataControls'
 import { GoalPanel } from './components/GoalPanel'
-import { NineGradePanel } from './components/NineGradePanel'
+import { Home } from './components/Home'
 import { ScenarioPanel } from './components/ScenarioPanel'
+import { SettingsDialog } from './components/SettingsDialog'
 import { Summary } from './components/Summary'
-import { ThemeToggle } from './components/ThemeToggle'
-import { TrendChart } from './components/TrendChart'
+import { TopBar } from './components/TopBar'
 import { createAutosave } from './lib/autosave'
 import { createDefaultData } from './lib/defaults'
 import { clearOwnKeys, COLLEGE_KEY, DATA_KEY, loadData } from './lib/storage'
 import type { AppData } from './lib/types'
 import { reducer } from './state'
 import { useTheme } from './theme'
-
-const SECTIONS = [
-  ['summary', '요약'],
-  ['input', '입력'],
-  ['breakdown', '비교'],
-  ['trend', '추이'],
-  ['plan', '예측'],
-  ['nine', '환산'],
-  ['college', '대학'],
-  ['data', '백업'],
-] as const
+import { useRoute } from './useRoute'
 
 interface Boot {
   data: AppData
@@ -73,6 +61,15 @@ export function App() {
   const [saveState, setSaveState] = useState<'ok' | 'failed' | 'lost'>(autosave === null ? 'failed' : 'ok')
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [theme, setTheme] = useTheme()
+  const { route, go } = useRoute()
+  const [settingsOpen, setSettingsOpen] = useState(false)
+
+  const shownTab = useRef(route.tab)
+  useEffect(() => {
+    if (shownTab.current === route.tab) return
+    shownTab.current = route.tab
+    window.scrollTo(0, 0)
+  }, [route.tab])
 
   useEffect(() => {
     if (!autosave || corruptReason !== null) return
@@ -126,28 +123,17 @@ export function App() {
 
   return (
     <>
-      <header className="top">
-        <h1>내신 계산기</h1>
-        <ThemeToggle theme={theme} onChange={setTheme} />
-      </header>
-      <nav className="sections" aria-label="구역 이동">
-        {SECTIONS.map(([id, label]) => (
-          <a key={id} href={`#${id}`}>
-            {label}
-          </a>
-        ))}
-      </nav>
+      <TopBar tab={route.tab} data={data} onSettings={() => setSettingsOpen(true)} />
       <main>
         {corruptReason !== null && (
           <p className="notice" role="alert">
-            저장된 성적을 읽을 수 없어요. {corruptReason} 원래 값을 지우지 않으려고 자동 저장을 멈췄어요. {' '}
-            <a href="#data">저장과 백업</a>에서 초기화하거나 백업 파일을 불러오면 다시 저장해요.
+            저장된 성적을 읽을 수 없어요. {corruptReason} 원래 값을 지우지 않으려고 자동 저장을 멈췄어요. 설정에서 초기화하거나 백업 파일을 불러오면 다시 저장해요.
           </p>
         )}
         {collegeReason !== null && (
           <p className="notice" role="alert">
             저장된 대학 정보를 읽을 수 없어요. {collegeReason} 원래 값을 지우지 않으려고 대학 정보만 저장을 멈췄어요. 성적은 그대로
-            저장돼요. 초기화하거나 백업 파일을 불러오면 다시 저장해요.
+            저장돼요. 설정에서 초기화하거나 백업 파일을 불러오면 다시 저장해요.
           </p>
         )}
         {saveState === 'lost' && (
@@ -160,23 +146,34 @@ export function App() {
             저장되지 않습니다. 브라우저의 저장 공간이 막혔거나 가득 찼어요. 창을 닫으면 입력한 성적이 사라져요.
           </p>
         )}
-        <Summary courses={data.courses} />
-        <CourseList courses={data.courses} dispatch={dispatch} confirm={setConfirmation} />
-        <BreakdownChart courses={data.courses} />
-        <TrendChart courses={data.courses} />
-        <section id="plan" aria-labelledby="plan-title">
-          <h2 id="plan-title">예측·목표</h2>
-          <ScenarioPanel data={data} dispatch={dispatch} />
+        {/* 다른 탭을 보는 동안에도 고른 학기와 열어 둔 과목이 남도록 숨기기만 한다 */}
+        <div hidden={route.tab !== 'home'}>
+          <Home data={data} dispatch={dispatch} go={go} />
+        </div>
+        <div hidden={route.tab !== 'grades'}>
+          <CourseList courses={data.courses} dispatch={dispatch} confirm={setConfirmation} />
+        </div>
+        <div hidden={route.tab !== 'goal'}>
           <GoalPanel data={data} dispatch={dispatch} />
-        </section>
-        <NineGradePanel courses={data.courses} />
-        <CollegeSection data={data} dispatch={dispatch} confirm={setConfirmation} />
-        <DataControls data={data} confirm={setConfirmation} onImport={importData} onReset={reset} />
+          <ScenarioPanel data={data} dispatch={dispatch} />
+        </div>
+        <div hidden={route.tab !== 'college'}>
+          <CollegeSection data={data} dispatch={dispatch} confirm={setConfirmation} />
+        </div>
       </main>
-      <footer>
-        글꼴 Pretendard는 SIL Open Font License 1.1을 따라요.{' '}
-        <a href={`${import.meta.env.BASE_URL}pretendard-LICENSE.txt`}>라이선스 전문</a>
-      </footer>
+      <div className="picture" aria-hidden="true" inert>
+        <Summary courses={data.courses} />
+      </div>
+      <SettingsDialog
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        theme={theme}
+        onTheme={setTheme}
+        data={data}
+        confirm={setConfirmation}
+        onImport={importData}
+        onReset={reset}
+      />
       <ConfirmDialog
         open={confirmation !== null}
         title={confirmation?.title ?? ''}
